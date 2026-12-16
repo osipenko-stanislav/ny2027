@@ -112,7 +112,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
               else event.currentTarget.click()
             } : undefined}
           >
-            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (object.asset.file.endsWith('.webp') ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (!image.src.endsWith(original)) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
+            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (/\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (!image.src.endsWith(original)) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
           </div>
         )
         const clipped = (movingClip ? [] : object.clipIds).reduceRight(
