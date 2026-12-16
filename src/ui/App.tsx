@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { playObjectClick, playSound } from '../audio/player'
+import { playObjectClick, playSound, prepareMapAudio } from '../audio/player'
 import { SoundToggle } from './SoundToggle'
 import { Scene } from '../scene/Scene'
 import { loadManifest, type SceneManifest } from '../scene/manifest'
 import { useMapDrag } from '../interactions/useMapDrag'
 import { useSceneHover } from '../interactions/useSceneHover'
-import { MotionPlayground } from '../motion-playground/MotionPlayground'
+const MotionPlayground = lazy(() => import('../motion-playground/MotionPlayground').then(({ MotionPlayground }) => ({ default: MotionPlayground })))
 import { type Session } from '../teams/api'
 import { GiftDialog } from './GiftDialog'
 import { Login } from './Login'
@@ -91,7 +91,10 @@ export default function App() {
   }, [phase])
 
   useEffect(() => {
-    if (phase === 'entered') destination.current?.querySelector<HTMLElement>('.map-viewport')?.focus({ preventScroll: true })
+    if (phase === 'entered') {
+      prepareMapAudio()
+      destination.current?.querySelector<HTMLElement>('.map-viewport')?.focus({ preventScroll: true })
+    }
   }, [phase])
 
   useEffect(() => {
@@ -112,7 +115,7 @@ export default function App() {
         if (event.target === event.currentTarget && event.animationName === 'scenario-enter') setPhase(current => current === 'arriving' ? 'entered' : current)
       }}>
       {window.location.pathname === '/motion-playground'
-        ? <MotionPlayground manifest={manifest} />
+        ? <Suspense fallback={null}><MotionPlayground manifest={manifest} /></Suspense>
         : <Map manifest={manifest} session={session} />}
     </div>}
     {(phase === 'login' || phase === 'leaving') && <div className="login-screen" data-leaving={phase === 'leaving'} inert={phase === 'leaving'}
