@@ -105,7 +105,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
         const movingClip = motion?.type === 'ornament' && object.clipIds.length === 1
           ? manifest.clips[object.clipIds[0]]
           : undefined
-        const localClip = mobile && !movingClip && object.clipIds.length === 1
+        const localClip = !movingClip && object.clipIds.length === 1
           ? localClipPolygon(manifest.clips[object.clipIds[0]], object) : undefined
         const placed = (
           <div
