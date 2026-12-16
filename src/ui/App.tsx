@@ -81,6 +81,15 @@ export default function App() {
     return () => { active = false; window.clearTimeout(timeout) }
   }, [manifest])
 
+  // Keep navigation functional if a browser cancels CSS animations.
+  useEffect(() => {
+    if (phase !== 'leaving' && phase !== 'arriving') return
+    const timeout = window.setTimeout(() => {
+      setPhase(current => current === phase ? (phase === 'leaving' ? 'arriving' : 'entered') : current)
+    }, phase === 'leaving' ? 1200 : 2500)
+    return () => window.clearTimeout(timeout)
+  }, [phase])
+
   useEffect(() => {
     if (phase === 'entered') destination.current?.querySelector<HTMLElement>('.map-viewport')?.focus({ preventScroll: true })
   }, [phase])
@@ -111,7 +120,7 @@ export default function App() {
     <SoundToggle />
     {session && manifest && <div ref={destination} className="scenario-screen" data-phase={phase} inert={phase !== 'entered'}
       onAnimationEnd={event => {
-        if (event.target === event.currentTarget && event.animationName === 'scenario-enter') setPhase('entered')
+        if (event.target === event.currentTarget && event.animationName === 'scenario-enter') setPhase(current => current === 'arriving' ? 'entered' : current)
       }}>
       {window.location.pathname === '/motion-playground'
         ? <MotionPlayground manifest={manifest} />
@@ -121,7 +130,7 @@ export default function App() {
       onAnimationEnd={event => {
         if (event.target !== event.currentTarget || event.animationName !== 'login-screen-exit') return
         playSound('arrival')
-        setPhase('arriving')
+        setPhase(current => current === 'leaving' ? 'arriving' : current)
       }}>
       <Login onSuccess={setSession} />
     </div>}
