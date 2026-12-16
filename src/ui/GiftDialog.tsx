@@ -4,7 +4,7 @@ import { reducedMotionQuery } from '../motion/tokens'
 import { getGift, type Gift } from '../teams/api'
 import './gift-dialog.css'
 
-function GiftCode({ code }: { code: string }) {
+export function GiftCode({ code }: { code: string }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const value = useRef<HTMLElement>(null)
   const reset = useRef<number | undefined>(undefined)
