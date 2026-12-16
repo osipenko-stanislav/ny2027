@@ -1,0 +1,25 @@
+.sound-toggle {
+  position: fixed;
+  z-index: 3;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  background: #1f1f1ff2;
+  color: white;
+  cursor: pointer;
+  transition: background var(--motion-fast), scale var(--motion-press) var(--motion-press-ease, var(--motion-out));
+}
+.sound-toggle[aria-pressed="false"] { color: #b0b0b0; }
+.sound-toggle:focus-visible { outline: 2px solid #f2364f; outline-offset: 3px; }
+@media (hover: hover) {
+  .sound-toggle:hover { background: #333; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sound-toggle:active { scale: var(--motion-press-scale); }
+}

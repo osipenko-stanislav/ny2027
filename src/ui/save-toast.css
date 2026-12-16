@@ -1,0 +1,45 @@
+.save-toast-region {
+  position: fixed;
+  z-index: 110;
+  inset: max(16px, env(safe-area-inset-top)) 16px auto;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.save-toast {
+  --toast-point: inset(calc(50% - 4px) calc(50% - 4px) round 999px);
+  max-width: 100%;
+  padding: 9px 16px 9px 10px;
+  border: 1px solid #454545;
+  border-radius: 999px;
+  background: #1f1f1f;
+  color: #fff;
+  font: 600 14px/20px Graphik, sans-serif;
+  opacity: 0;
+  clip-path: var(--toast-point);
+  transform: translateY(-10px);
+}
+
+.save-toast-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.save-toast-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #272727;
+  color: #a9e9bd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-toast, .save-toast-content { transform: none; clip-path: none; }
+}

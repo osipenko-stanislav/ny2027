@@ -1,0 +1,65 @@
+import { z } from 'zod'
+import { isInfoOnlyTeam } from './team-map.mjs'
+
+const plainText = z.string().max(20000)
+const user = z.string().trim().min(1, 'Укажите аккаунт').max(64)
+const leaderFields = {
+  leaderName: z.string().max(160),
+  role: z.string().max(160),
+  user,
+}
+
+export const teamNodeSchema = z.object({
+  id: z.string().min(1).max(80),
+  name: z.string().trim().min(1).max(160),
+  category: z.string().max(160).optional(),
+  description: plainText,
+  ...leaderFields,
+  children: z.lazy(() => z.array(teamNodeSchema).max(100)),
+}).strict()
+
+export const achievementSchema = z.object({
+  id: z.string().min(1).max(80),
+  title: z.string().trim().min(1).max(240),
+  description: plainText,
+}).strict()
+
+export const teamSchema = z.object({
+  id: z.string().min(1).max(80),
+  name: z.string().trim().min(1).max(160),
+  ...leaderFields,
+  user: z.string().trim().max(64),
+  about: plainText,
+  requests: plainText,
+  superpower: plainText,
+  space: plainText,
+  contacts: plainText,
+  children: z.array(teamNodeSchema).max(100),
+  achievements: z.array(achievementSchema).max(250),
+}).strict().superRefine((team, context) => {
+  if (!isInfoOnlyTeam(team.id) && !team.user) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['user'], message: 'Укажите аккаунт' })
+  }
+  const visit = (nodes, level, path) => {
+    for (const [index, node] of nodes.entries()) {
+      const nodePath = [...path, index]
+      if (level >= 3 && node.children.length > 0) {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: [...nodePath, 'children'],
+          message: 'Вложенность команд ограничена тремя уровнями',
+        })
+      } else if (node.children.length > 0) {
+        visit(node.children, level + 1, [...nodePath, 'children'])
+      }
+    }
+  }
+  visit(team.children, 2, ['children'])
+})
+
+export const teamPatchSchema = z.object({
+  revision: z.number().int().positive(),
+  team: teamSchema,
+}).strict()
+
+export const loginSchema = z.object({ password: z.string().min(1).max(256) }).strict()

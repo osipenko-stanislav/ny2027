@@ -1,0 +1,111 @@
+import { Fragment, type RefObject } from 'react'
+import { assetBase, type SceneManifest } from './manifest'
+import { motionForObject, suspensionById } from '../motion/presets'
+import { giftAtPoint } from '../interactions/useSceneHover'
+import { teamIdForMapObject } from '../../shared/team-map.mjs'
+
+function clipPolygon({ transform: [a, b, c, d, x, y], width, height }: SceneManifest['clips'][string]) {
+  const corners = [[0, 0], [width, 0], [width, height], [0, height]]
+  const points = corners.map(([u, v]) => `${a * u + c * v + x}px ${b * u + d * v + y}px`)
+  return `polygon(${points.join(', ')})`
+}
+
+function localClipPolygon(clip: SceneManifest['clips'][string], object: SceneManifest['objects'][number]) {
+  const [a, b, c, d, tx, ty] = object.transform
+  const [ca, cb, cc, cd, cx, cy] = clip.transform
+  const determinant = a * d - b * c
+  const placement = object.placement!
+  const points = [[0, 0], [clip.width, 0], [clip.width, clip.height], [0, clip.height]].map(([u, v]) => {
+    const worldX = ca * u + cc * v + cx - tx
+    const worldY = cb * u + cd * v + cy - ty
+    return `${(d * worldX - c * worldY) / determinant - placement.x}px ${(-b * worldX + a * worldY) / determinant - placement.y}px`
+  })
+  return `polygon(${points.join(', ')})`
+}
+
+function SceneGrid({ grid }: { grid: SceneManifest['grid'] }) {
+  const x = ((grid.x + grid.firstCenter[0]) % grid.step + grid.step) % grid.step
+  const y = ((grid.y + grid.firstCenter[1]) % grid.step + grid.step) % grid.step
+  return <div className="scene-grid" style={{
+    inset: 0,
+    backgroundImage: `radial-gradient(circle at ${x}px ${y}px, ${grid.color} ${grid.radius - 0.5}px, transparent ${grid.radius + 0.5}px)`,
+    backgroundSize: `${grid.step}px ${grid.step}px`,
+  }} />
+}
+
+export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }: {
+  sceneRef: RefObject<HTMLDivElement | null>
+  manifest: SceneManifest
+  giftLabels: Record<string, string>
+  onOpenGift: (id: string) => void
+  onOpenTeam?: (teamId: string) => void
+}) {
+  return (
+    <div ref={sceneRef} className="scene" style={{
+      width: manifest.world.width,
+      height: manifest.world.height,
+      backgroundColor: manifest.world.background,
+    }}>
+      <SceneGrid grid={manifest.grid} />
+      {manifest.objects.map(object => {
+        if (!object.asset || !object.placement) return null
+        const { x, y, width, height } = object.placement
+        const [a, b, c, d, tx, ty] = object.transform
+        const [originX, originY] = object.transformOrigin
+        const left = tx + a * originX + c * originY - originX
+        const top = ty + b * originX + d * originY - originY
+        const motion = motionForObject(object)
+        const teamId = teamIdForMapObject(object)
+        const group = suspensionById.get(object.id)
+        const giftId = group ? group.ids.find(id => giftLabels[id]) : giftLabels[object.id] && object.id
+        const giftTrigger = giftId === object.id
+        const interactive = Boolean(teamId || giftTrigger)
+        function activate() {
+          if (teamId) onOpenTeam?.(teamId)
+          else if (giftId) onOpenGift(giftId)
+        }
+        const movingClip = motion?.type === 'ornament' && object.clipIds.length === 1
+          ? manifest.clips[object.clipIds[0]]
+          : undefined
+        const placed = (
+          <div
+            className="scene-placement"
+            data-object={object.id}
+            data-hover={motion ? true : undefined}
+            data-motion={motion?.type}
+            data-team-id={teamId}
+            data-gift-id={giftId}
+            data-matrix={motion ? `matrix(${object.transform.join(', ')})` : undefined}
+            style={{
+              left: x, top: y, width, height,
+              transformOrigin: `${originX - x}px ${originY - y}px`,
+              transform: `matrix(${a}, ${b}, ${c}, ${d}, ${left}, ${top})`,
+            }}
+            role={interactive ? 'button' : undefined}
+            tabIndex={interactive ? 0 : undefined}
+            aria-label={teamId ? `Открыть команду: ${object.name.replace(/^(Карточка •|Конверт •)\s*/, '')}` : giftLabels[object.id]}
+            aria-hidden={!interactive}
+            onClick={teamId || giftId ? event => {
+              if (teamId || event.detail === 0) return activate()
+              if (!sceneRef.current) return
+              const hit = giftAtPoint(sceneRef.current, event.clientX, event.clientY)
+              if (hit) onOpenGift(hit)
+            } : undefined}
+            onKeyDown={interactive ? event => {
+              if (event.key !== 'Enter' && event.key !== ' ') return
+              event.preventDefault()
+              activate()
+            } : undefined}
+          >
+            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={assetBase + object.asset.file} alt="" draggable={false} decoding="async" />
+          </div>
+        )
+        const clipped = (movingClip ? [] : object.clipIds).reduceRight(
+          (child, id) => <div className="scene-clip" style={{ clipPath: clipPolygon(manifest.clips[id]) }}>{child}</div>,
+          placed,
+        )
+        return <Fragment key={object.id}>{clipped}</Fragment>
+      })}
+    </div>
+  )
+}

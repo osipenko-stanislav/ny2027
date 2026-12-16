@@ -1,0 +1,25 @@
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Excerpts trimmed, faded, level matched and converted to mono MP3.
+
+UI SFX 0.4.0 — https://uisfx.com/
+key       mechanical/unlock
+latch     mechanical/lock
+chess     organic/drop
+pearl     glass/hover
+gift      dreamy/bonus
+ink       organic/select
+
+Freesound
+horn      https://freesound.org/people/nanoPlink/sounds/148645/
+ticket    https://freesound.org/people/puppetmaster685719/sounds/627059/
+paper     https://freesound.org/people/Spaghetto87/sounds/731484/
+pool      https://freesound.org/people/Hankof/sounds/655629/
+toast     https://freesound.org/people/olehenriksen/sounds/771254/
+train     https://freesound.org/people/gladkiy/sounds/333364/
+station   https://freesound.org/people/JotrainG/sounds/651590/
+bells     https://freesound.org/people/Wastefield/sounds/691327/
+record    https://freesound.org/people/holizna/sounds/629178/
+
+Synthesized in the browser
+Bencho — Glint and Crinkle adapted from https://bencho.dev/sounds (MIT, ../bencho-license.txt)
+beUI — https://beui.dev/sounds (MIT, ../beui-license.txt)

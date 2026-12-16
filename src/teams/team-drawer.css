@@ -1,0 +1,186 @@
+.td-layer { position: fixed; inset: 0; z-index: 100; font-family: Graphik, sans-serif; color: #fff; }
+.td-backdrop { position: absolute; inset: 0; border: 0; background: #0009; }
+.td-panel { --inset: 48px; --viewport-gap: 16px; --surface: #151515; --card: #1f1f1f; --nested: #272727; --accent: #f2364f; --muted: #b5b5b5; position: absolute; inset: var(--viewport-gap) var(--viewport-gap) var(--viewport-gap) auto; width: min(600px, calc(100% - 2 * var(--viewport-gap))); background: var(--surface); border-radius: 32px; overflow: hidden; display: flex; flex-direction: column; touch-action: pan-y; outline: none; }
+.td-top-actions { flex: 0 0 60px; position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 20px 21px 0 var(--inset); }
+.td-close-button { margin-inline-start: auto; }
+.td-close-button, .td-icon-button { border: 0; background: transparent; padding: 8px; cursor: pointer; display: grid; place-items: center; }
+.td-close-button img, .td-icon-button img, .td-section-heading img { width: 24px; height: 24px; }
+.td-edit-trigger, .td-tab { height: 38px; border: 1px solid #542027; border-radius: 8px; color: #fff; cursor: pointer; font: 600 14px/20px Graphik, sans-serif; text-transform: uppercase; }
+.td-edit-trigger { background: transparent; padding: 0 17px; }
+.td-scroll-area { min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px var(--inset) 88px; flex: 1 1 0; }
+.is-editing .td-scroll-area { padding-bottom: 24px; }
+.td-ticket { position: relative; height: 173.177px; margin-bottom: 32px; }
+.is-editing .td-ticket { margin-bottom: 40px; }
+.td-ticket-art { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; }
+.td-ticket-shape { position: absolute; top: 0; left: 0; width: 173.177px; height: 107.34127cqw; max-width: none; transform-origin: top left; transform: translateY(173.177px) rotate(-90deg); }
+.td-ticket-divider { position: absolute; top: 24px; bottom: 21px; left: 80.87%; width: 2px; background: repeating-linear-gradient(to bottom, var(--surface) 0 8px, transparent 8px 16px); }
+.td-ticket-title { position: relative; top: 48px; margin-inline: 32px calc(19.13% + 8px); display: grid; overflow-wrap: anywhere; }
+.td-ticket-title span { color: var(--accent); font: 600 16px/19px Graphik, sans-serif; }
+.td-ticket-title strong { font: 600 24px/29px Graphik, sans-serif; }
+.td-sparkle { position: absolute; z-index: 1; width: 52px; left: 6px; top: -33px; pointer-events: none; }
+.td-sparkle-small { left: 42px; top: -25px; width: 28px; }
+.td-tabs { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-bottom: 32px; }
+.td-tab { display: flex; align-items: center; justify-content: center; gap: 4px; background: #28181a; }
+.td-tab { position: relative; }
+.td-tab-indicator { position: absolute; top: 0; bottom: 0; left: 0; width: calc((100% - 4px) / 2); z-index: 1; background: var(--accent); border-radius: 8px; pointer-events: none; }
+.td-tab-content { position: relative; z-index: 2; display: flex; align-items: center; gap: 4px; }
+.td-tab.has-sparkle { text-shadow: 0 0 5px #fff; }
+.td-tab-sparkles { position: relative; width: 24px; height: 24px; }
+.td-tab-sparkles img { position: absolute; width: 26px; left: -6px; top: -7px; }
+.td-tab-sparkles img + img { width: 15px; left: 10px; top: -3px; }
+.td-view-content { display: grid; gap: 32px; }
+.td-edit-form { display: grid; gap: 40px; }
+.td-team-lead { display: grid; justify-items: start; gap: 4px; }
+.td-team-lead strong { font: 600 20px/24px Graphik, sans-serif; }
+.td-team-role { color: var(--accent); font-size: 14px; line-height: 17px; }
+.td-account-badge { background: #381e21; color: #ff536a; border-radius: 4px; padding: 4px 6px; font: 600 12px/16px Graphik, sans-serif; overflow-wrap: anywhere; max-width: 100%; }
+.td-about-text h2, .td-achievement-view h2 { font: 600 20px/20px Graphik, sans-serif; margin: 0 0 8px; }
+.td-about-text p, .td-achievement-view p, .td-about-text a, .td-subteam p { margin: 0; color: var(--muted); white-space: pre-wrap; font: 400 16px/19px Graphik, sans-serif; overflow-wrap: anywhere; }
+.td-about-text a { display: block; text-decoration: none; }
+.td-about-text a:hover { text-decoration: underline; }
+.td-subteams-view, .td-subteam-children, .td-subteam-list, .td-team-node-children, .td-achievement-list { display: grid; gap: 12px; }
+.td-subteam, .td-team-node { background: var(--nested); border-radius: 16px; padding: 16px; min-width: 0; overflow-wrap: anywhere; }
+.td-subteams-view { gap: 32px; }
+.td-subteam h3 { margin: 0 0 12px; font: 600 24px/29px Graphik, sans-serif; }
+.td-subteam-children { margin-top: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.td-subteam-level-3 { height: 100%; }
+.td-subteam-level-3 h3 { font: 600 18px/21px Graphik, sans-serif; }
+.td-subteam-level-3 .td-team-lead strong { font: 600 16px/20px Graphik, sans-serif; }
+.td-team-node-level-3 { border: 1px solid #454545; }
+.td-achievement-card, .td-root-team-card { background: var(--card); border-radius: 24px; padding: 24px; }
+.td-achievement-card { padding: 16px; }
+.td-form-title h1 { font-size: 24px; line-height: 24px; margin: 0; }
+.td-form-title p { color: var(--muted); line-height: 20px; margin: 8px 0 0; }
+.td-form-section { display: grid; gap: 16px; }
+.td-section-heading { width: 100%; min-height: 40px; color: white; background: transparent; border: 0; display: flex; align-items: center; justify-content: space-between; font: 600 24px/24px Graphik, sans-serif; padding: 0 8px 0 0; cursor: pointer; }
+.td-root-team-card { border-radius: 24px; }
+.td-root-team-card, .td-node-fields, .td-achievement-fields, .td-leader-fields, .td-edit-copy-fields { display: grid; gap: 16px; }
+.td-node-heading, .td-achievement-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; min-height: 40px; }
+.td-node-actions { display: flex; gap: 8px; }
+.td-tooltip-anchor { position: relative; display: inline-flex; }
+.td-tooltip-position { position: absolute; z-index: 3; inset: 100% 0 auto auto; pointer-events: none; }
+.td-tooltip { display: block; padding: 4px 12px; border: 1px solid #454545; border-radius: 13px; background: var(--surface); color: #fff; font: 400 12px/16px Graphik, sans-serif; max-width: 200px; width: max-content; overflow-wrap: anywhere; transform-origin: top right; }
+.is-collapsed > header { margin-bottom: 0; }
+.td-achievement-list { gap: 16px; }
+.td-leader-fields, .td-achievement-fields { gap: 8px; }
+.td-root-team-card, .td-edit-copy-fields, .td-node-fields { gap: 12px; }
+.td-input, .td-textarea { display: grid; position: relative; color: var(--muted); font-size: 12px; line-height: 16px; }
+.td-input-label, .td-textarea-label { position: absolute; top: 6px; left: 12px; right: 12px; pointer-events: none; transition: transform .15s ease; transform-origin: left top; }
+.td-input:has(input:placeholder-shown:not(:focus)) .td-input-label {
+  transform: translateY(10px) scale(1.333333);
+  transform-origin: left center;
+  right: 25%;
+}
+.td-input-label { transform-origin: left center; }
+.td-textarea:has(textarea:placeholder-shown:not(:focus)) .td-textarea-label { transform: translateY(10px) scale(1.3333); right: 25%; }
+.td-input input, .td-textarea textarea { width: 100%; min-width: 0; border: 1px solid #454545; border-radius: 8px; background: transparent; color: white; padding: 21px 11px 5px; font: 400 16px/20px Graphik, sans-serif; }
+.td-input input { height: 48px; }
+.td-textarea textarea { min-height: 84px; resize: vertical; }
+.td-textarea.is-large textarea, .td-achievement-fields textarea { min-height: 143px; }
+.td-edit-copy-fields > :nth-child(-n+2) textarea, .td-edit-copy-fields > :nth-child(4) textarea { min-height: 143px; }
+.td-edit-copy-fields > :nth-child(3) textarea { min-height: 94px; }
+.td-panel button:focus-visible { outline: 2px solid var(--td-button-focus, #fff); outline-offset: 2px; }
+.td-input input:not(:focus)::placeholder { color: transparent; }
+.td-input input:focus, .td-textarea textarea:focus { outline: none; background: var(--surface); border-color: #fff; box-shadow: inset 0 0 0 1px #fff; }
+.td-input.is-error input, .td-textarea.is-error textarea { border-color: var(--accent); }
+.td-input.is-error input:focus, .td-textarea.is-error textarea:focus { box-shadow: inset 0 0 0 1px var(--accent); }
+.td-field-error, .td-status.is-error { color: #ff7788; }
+.td-button { min-height: 48px; border-radius: 8px; padding: 12px 16px; font: 600 15px Graphik, sans-serif; cursor: pointer; }
+.td-button-outline { background: transparent; color: white; border: 1px solid #454545; }
+.td-button-light { background: white; color: #171717; border: 1px solid white; }
+.td-button-outline {
+  --td-button-hover: #343434;
+  --td-button-pressed: #424242;
+  --td-button-hover-border: #777;
+  --td-button-pressed-border: #999;
+}
+.td-button-light {
+  --td-button-hover: #e1e1e1;
+  --td-button-pressed: #c9c9c9;
+  --td-button-hover-border: var(--td-button-hover);
+  --td-button-pressed-border: var(--td-button-pressed);
+}
+.td-edit-trigger, .td-tab {
+  --td-button-hover: #3e1e24;
+  --td-button-pressed: #51232c;
+  --td-button-hover-border: #a93648;
+  --td-button-pressed-border: #c8465b;
+  --td-button-focus: #ff8799;
+}
+.td-close-button, .td-icon-button {
+  --td-button-hover: #ffffff14;
+  --td-button-pressed: #ffffff26;
+  border-radius: 8px;
+}
+.td-panel button:disabled { opacity: .5; cursor: default; }
+.td-button[aria-busy="true"] {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  opacity: 1;
+  cursor: progress;
+}
+.td-button-spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: td-button-spin .75s linear infinite;
+}
+@keyframes td-button-spin { to { transform: rotate(1turn); } }
+@media (hover: hover) {
+  .td-panel :is(.td-button, .td-edit-trigger, .td-close-button, .td-icon-button):hover:not(:active):not(:disabled) {
+    background-color: var(--td-button-hover);
+    border-color: var(--td-button-hover-border, transparent);
+  }
+  .td-input:hover input:not(:disabled):not(:focus),
+  .td-textarea:hover textarea:not(:disabled):not(:focus) {
+    background-color: #ffffff08;
+  }
+  .td-input:not(.is-error):hover input:not(:disabled):not(:focus),
+  .td-textarea:not(.is-error):hover textarea:not(:disabled):not(:focus) {
+    border-color: #777;
+  }
+}
+.td-panel :is(.td-button, .td-edit-trigger, .td-close-button, .td-icon-button):active:not(:disabled) {
+  background-color: var(--td-button-pressed);
+  border-color: var(--td-button-pressed-border, transparent);
+}
+.td-add-button { width: 100%; min-height: 40px; padding-block: 8px; }
+.td-edit-footer { flex: 0 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 24px var(--inset) max(24px, env(safe-area-inset-bottom)); background: var(--surface); }
+.td-confirm-scrim { position: absolute; inset: 0; background: #000b; display: grid; place-items: center; padding: 24px; }
+.td-confirm { background: #303030; border-radius: 16px; padding: 24px; max-width: 450px; }
+.td-confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 600px) {
+  .td-panel { --inset: 20px; --viewport-gap: 0px; border-radius: 0; }
+  .td-scroll-area { padding-bottom: 32px; }
+  .td-edit-footer { padding-block: 12px max(12px, env(safe-area-inset-bottom)); }
+  .td-root-team-card { padding: 16px; }
+  .td-ticket-title { margin-inline-start: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .td-input-label, .td-textarea-label { transition: none; }
+  .td-button-spinner { animation: none; }
+}
+
+.td-panel button {
+  transition: background-color var(--motion-fast) var(--motion-out),
+    border-color var(--motion-fast) var(--motion-out), color var(--motion-fast) var(--motion-out);
+}
+.td-panel .td-tab { transition: none; }
+.td-input input, .td-textarea textarea {
+  transition: background-color var(--motion-fast) var(--motion-out),
+    border-color var(--motion-fast) var(--motion-out), box-shadow var(--motion-fast) var(--motion-out);
+}
+.td-input-label, .td-textarea-label { transition-timing-function: var(--motion-out); }
+.motion-disclosure { overflow: hidden; }
+.td-form-section > .motion-disclosure { margin-top: -16px; }
+.td-form-section > .motion-disclosure > div { display: flow-root; }
+.td-form-section > .motion-disclosure > div > div { margin-top: 16px; }
+.td-account-badge { position: relative; overflow: hidden; }
+.td-account-badge > span { display: block; }
+.td-subteam-list, .td-team-node-children, .td-achievement-list-edit { position: relative; }
+.td-subteam-list:not(:has(> article:not([inert]))), .td-team-node-children:not(:has(> article:not([inert]))) { height: 0; margin-block-end: -12px; }

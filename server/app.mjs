@@ -1,0 +1,270 @@
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import Fastify from 'fastify'
+import cookie from '@fastify/cookie'
+import fastifyStatic from '@fastify/static'
+import { loginSchema, teamPatchSchema } from '../shared/team-schema.mjs'
+
+const SESSION_COOKIE = 'ny2027_session'
+const SESSION_TTL_SECONDS = 12 * 60 * 60
+const MAX_LOGIN_ATTEMPTS = 8
+const LOGIN_WINDOW_MS = 15 * 60 * 1000
+const seed = JSON.parse(fs.readFileSync(new URL('./seed/teams.json', import.meta.url), 'utf8'))
+
+const gifts = JSON.parse(fs.readFileSync(new URL('./seed/gifts.json', import.meta.url), 'utf8'))
+
+function initializeDatabase(db) {
+  db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;')
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS schema_migrations (
+      version INTEGER PRIMARY KEY,
+      applied_at TEXT NOT NULL
+    );
+  `)
+  const version = db.prepare('SELECT MAX(version) AS version FROM schema_migrations').get().version ?? 0
+  if (version < 1) {
+    db.exec(`
+      BEGIN IMMEDIATE;
+      CREATE TABLE teams (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        data_json TEXT NOT NULL,
+        revision INTEGER NOT NULL CHECK (revision > 0),
+        updated_at TEXT NOT NULL
+      );
+      CREATE TABLE team_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        team_id TEXT NOT NULL REFERENCES teams(id),
+        revision INTEGER NOT NULL,
+        old_json TEXT NOT NULL,
+        new_json TEXT NOT NULL,
+        changed_at TEXT NOT NULL
+      );
+      CREATE INDEX team_history_by_team ON team_history(team_id, revision DESC);
+      INSERT INTO schema_migrations (version, applied_at) VALUES (1, datetime('now'));
+      COMMIT;
+    `)
+  }
+  const insert = db.prepare('INSERT OR IGNORE INTO teams (id, name, data_json, revision, updated_at) VALUES (?, ?, ?, 1, ?)')
+  const seedDate = new Date().toISOString()
+  db.exec('BEGIN IMMEDIATE')
+  try {
+    for (const team of seed) insert.run(team.id, team.name, JSON.stringify(team), seedDate)
+    db.exec('COMMIT')
+  } catch (error) {
+    db.exec('ROLLBACK')
+    throw error
+  }
+}
+
+function safeSecretEqual(candidate, expected) {
+  const left = crypto.createHash('sha256').update(candidate).digest()
+  const right = crypto.createHash('sha256').update(expected).digest()
+  return crypto.timingSafeEqual(left, right)
+}
+
+function signSession(payload, secret) {
+  const value = Buffer.from(JSON.stringify(payload)).toString('base64url')
+  const signature = crypto.createHmac('sha256', secret).update(value).digest('base64url')
+  return `${value}.${signature}`
+}
+
+function readSession(value, secret) {
+  if (!value) return undefined
+  const [encoded, signature] = value.split('.')
+  if (!encoded || !signature) return undefined
+  const expected = crypto.createHmac('sha256', secret).update(encoded).digest()
+  let actual
+  try { actual = Buffer.from(signature, 'base64url') } catch { return undefined }
+  if (actual.length !== expected.length || !crypto.timingSafeEqual(actual, expected)) return undefined
+  try {
+    const payload = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8'))
+    return payload.expires > Date.now() ? payload : undefined
+  } catch {
+    return undefined
+  }
+}
+
+export function createApp({
+  dataDir = process.env.DATA_DIR ?? path.resolve('data'),
+  password = process.env.APP_PASSWORD,
+  sessionSecret = process.env.SESSION_SECRET,
+  cookieSecure = process.env.COOKIE_SECURE === 'true',
+  giftCodes = JSON.parse(process.env.GIFT_CODES || '{}'),
+  staticDir,
+  logger = false,
+} = {}) {
+  if (!password) throw new Error('APP_PASSWORD is required')
+  if (!sessionSecret || Buffer.byteLength(sessionSecret) < 32) throw new Error('SESSION_SECRET must contain at least 32 bytes')
+  const availableGifts = new Map()
+  const usedCodes = new Set()
+  for (const [id, code] of Object.entries(giftCodes)) {
+    if (!Object.hasOwn(gifts, id) || typeof code !== 'string' || !code.trim() || usedCodes.has(code)) {
+      throw new Error('Invalid gift assignment in GIFT_CODES')
+    }
+    usedCodes.add(code)
+    availableGifts.set(id, { description: gifts[id].description, code })
+  }
+  const giftLabels = Object.fromEntries(Array.from(availableGifts.keys(), id => [id, gifts[id].label]))
+  const sessionKey = crypto.createHmac('sha256', sessionSecret).update(password).digest()
+  fs.mkdirSync(dataDir, { recursive: true })
+  const db = new DatabaseSync(path.join(dataDir, 'teams.sqlite'))
+  initializeDatabase(db)
+  const app = Fastify({ logger, bodyLimit: 1024 * 1024, trustProxy: false })
+  const loginAttempts = new Map()
+
+  app.register(cookie)
+
+  app.addHook('onRequest', async (request, reply) => {
+    if (staticDir && request.url.split('?')[0].startsWith('/assets/ny2027/') && !sessionFor(request)) {
+      return reply.code(401).send({ error: 'authentication_required' })
+    }
+  })
+
+  function originAllowed(request, reply) {
+    const origin = request.headers.origin
+    if (!origin) {
+      reply.code(403).send({ error: 'origin_required' })
+      return false
+    }
+    try {
+      if (new URL(origin).host !== request.headers.host) {
+        reply.code(403).send({ error: 'origin_mismatch' })
+        return false
+      }
+    } catch {
+      reply.code(403).send({ error: 'origin_invalid' })
+      return false
+    }
+    return true
+  }
+
+  function sessionFor(request) {
+    return readSession(request.cookies?.[SESSION_COOKIE], sessionKey)
+  }
+
+  async function requireSession(request, reply) {
+    if (!sessionFor(request)) return reply.code(401).send({ error: 'authentication_required' })
+  }
+
+  async function requireMutation(request, reply) {
+    if (!originAllowed(request, reply)) return
+    const session = sessionFor(request)
+    if (!session) return reply.code(401).send({ error: 'authentication_required' })
+    if (!request.headers['x-csrf-token'] || request.headers['x-csrf-token'] !== session.csrf) {
+      return reply.code(403).send({ error: 'csrf_validation_failed' })
+    }
+  }
+
+  app.get('/api/health', async () => ({ ok: true }))
+
+  function issueSession(reply) {
+    const csrf = crypto.randomBytes(32).toString('base64url')
+    const expires = Date.now() + SESSION_TTL_SECONDS * 1000
+    reply.setCookie(SESSION_COOKIE, signSession({ csrf, expires }, sessionKey), {
+      httpOnly: true,
+      secure: cookieSecure,
+      sameSite: 'strict',
+      path: '/',
+      maxAge: SESSION_TTL_SECONDS,
+    })
+    reply.header('Cache-Control', 'no-store')
+    return { authenticated: true, csrfToken: csrf, giftLabels }
+  }
+
+  app.get('/api/session', async (request, reply) => {
+    reply.header('Cache-Control', 'no-store')
+    const session = sessionFor(request)
+    if (session) return { authenticated: true, csrfToken: session.csrf, giftLabels }
+    return { authenticated: false }
+  })
+
+  app.post('/api/session', async (request, reply) => {
+    if (!originAllowed(request, reply)) return
+    const now = Date.now()
+    const ip = request.ip
+    const current = loginAttempts.get(ip) ?? { count: 0, startedAt: now }
+    if (now - current.startedAt > LOGIN_WINDOW_MS) {
+      current.count = 0
+      current.startedAt = now
+    }
+    if (current.count >= MAX_LOGIN_ATTEMPTS) return reply.code(429).send({ error: 'too_many_attempts' })
+    const parsed = loginSchema.safeParse(request.body)
+    if (!parsed.success || !safeSecretEqual(parsed.data.password, password)) {
+      current.count += 1
+      loginAttempts.set(ip, current)
+      return reply.code(401).send({ error: 'invalid_password' })
+    }
+    loginAttempts.delete(ip)
+    return issueSession(reply)
+  })
+
+  app.delete('/api/session', { preHandler: requireMutation }, async (_request, reply) => {
+    reply.clearCookie(SESSION_COOKIE, { path: '/', secure: cookieSecure, sameSite: 'strict', httpOnly: true })
+    return { authenticated: false }
+  })
+
+  app.get('/api/gifts/:id', { preHandler: requireSession }, async (request, reply) => {
+    reply.header('Cache-Control', 'no-store')
+    const gift = availableGifts.get(request.params.id)
+    if (!gift) return reply.code(404).send({ error: 'gift_not_found' })
+    return gift
+  })
+
+  app.get('/api/teams', { preHandler: requireSession }, async () => {
+    const rows = db.prepare('SELECT id, name, revision FROM teams ORDER BY name COLLATE NOCASE, id').all()
+    return { teams: rows }
+  })
+
+  app.get('/api/teams/:id', { preHandler: requireSession }, async (request, reply) => {
+    const row = db.prepare('SELECT data_json, revision, updated_at FROM teams WHERE id = ?').get(request.params.id)
+    if (!row) return reply.code(404).send({ error: 'team_not_found' })
+    return { team: JSON.parse(row.data_json), revision: row.revision, updatedAt: row.updated_at }
+  })
+
+  app.patch('/api/teams/:id', { preHandler: requireMutation }, async (request, reply) => {
+    const parsed = teamPatchSchema.safeParse(request.body)
+    if (!parsed.success) return reply.code(400).send({ error: 'validation_failed', issues: parsed.error.issues })
+    const { revision, team } = parsed.data
+    if (team.id !== request.params.id) return reply.code(400).send({ error: 'team_id_mismatch' })
+    const serialized = JSON.stringify(team)
+    const updatedAt = new Date().toISOString()
+    db.exec('BEGIN IMMEDIATE')
+    try {
+      const current = db.prepare('SELECT data_json, revision FROM teams WHERE id = ?').get(request.params.id)
+      if (!current) {
+        db.exec('ROLLBACK')
+        return reply.code(404).send({ error: 'team_not_found' })
+      }
+      if (current.revision !== revision) {
+        db.exec('ROLLBACK')
+        return reply.code(409).send({ error: 'revision_conflict', currentRevision: current.revision })
+      }
+      const nextRevision = current.revision + 1
+      db.prepare('UPDATE teams SET name = ?, data_json = ?, revision = ?, updated_at = ? WHERE id = ?')
+        .run(team.name, serialized, nextRevision, updatedAt, team.id)
+      db.prepare('INSERT INTO team_history (team_id, revision, old_json, new_json, changed_at) VALUES (?, ?, ?, ?, ?)')
+        .run(team.id, nextRevision, current.data_json, serialized, updatedAt)
+      db.prepare('DELETE FROM team_history WHERE id IN (SELECT id FROM team_history WHERE team_id = ? ORDER BY revision DESC LIMIT -1 OFFSET 100)')
+        .run(team.id)
+      db.exec('COMMIT')
+      return { team, revision: nextRevision, updatedAt }
+    } catch (error) {
+      try { db.exec('ROLLBACK') } catch {}
+      throw error
+    }
+  })
+
+  if (staticDir) {
+    app.register(fastifyStatic, { root: staticDir, prefix: '/' })
+    app.setNotFoundHandler((request, reply) => {
+      if (request.method === 'GET' && !request.url.startsWith('/api/')) return reply.sendFile('index.html')
+      return reply.code(404).send({ error: 'not_found' })
+    })
+  }
+
+  app.addHook('onClose', async () => db.close())
+  return app
+}

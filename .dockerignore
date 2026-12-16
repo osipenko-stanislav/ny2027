@@ -1,0 +1,13 @@
+node_modules
+dist
+data
+.env
+.env.*
+!.env.example
+.git
+audit
+.impeccable
+**/.DS_Store
+*.zip
+*.tgz
+*.tsbuildinfo

@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "4173:4173"
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+    volumes:
+      - team-data:/data
+volumes:
+  team-data:
