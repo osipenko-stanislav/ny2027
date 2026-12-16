@@ -43,16 +43,40 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
   const mobile = matchMedia('(pointer: coarse)').matches
   useLayoutEffect(() => {
     const scene = sceneRef.current
-    if (!mobile || !scene) return
+    if (!scene) return
     const images = Array.from(scene.querySelectorAll<HTMLImageElement>('img[data-mobile-src]'))
+    let active = true
+    let running = 0
+    const queue = new Set<HTMLImageElement>()
+    const pump = () => {
+      while (active && running < (mobile ? 3 : 6) && queue.size) {
+        const image = queue.values().next().value!
+        queue.delete(image)
+        if (image.hasAttribute('src')) continue
+        running++
+        image.src = image.dataset.mobileSrc!
+        void image.decode().catch(() => {}).finally(() => { running--; pump() })
+      }
+    }
     const load = (image: HTMLImageElement) => {
-      if (!image.hasAttribute('src')) image.src = image.dataset.mobileSrc!
+      if (!image.hasAttribute('src')) queue.add(image)
+    }
+    const viewport = scene.parentElement!.getBoundingClientRect()
+    for (const image of images) {
+      const rect = image.getBoundingClientRect()
+      if (rect.right > viewport.left && rect.left < viewport.right && rect.bottom > viewport.top && rect.top < viewport.bottom) {
+        image.src = image.dataset.mobileSrc!
+      }
     }
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) load(entry.target as HTMLImageElement)
+      for (const entry of entries) {
+        if (entry.isIntersecting) load(entry.target as HTMLImageElement)
+        else queue.delete(entry.target as HTMLImageElement)
+      }
+      pump()
     }, { root: scene.parentElement, rootMargin: '350px' })
     images.forEach(image => observer.observe(image))
-    return () => observer.disconnect()
+    return () => { active = false; queue.clear(); observer.disconnect() }
   }, [mobile, manifest, sceneRef])
   return (
     <div ref={sceneRef} className="scene" style={{
@@ -115,7 +139,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
               else event.currentTarget.click()
             } : undefined}
           >
-            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (/\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
+            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} data-mobile-src={assetBase + (mobile && /\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
           </div>
         )
         const clipped = (movingClip || localClip ? [] : object.clipIds).reduceRight(
