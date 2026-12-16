@@ -132,7 +132,11 @@ export default function App() {
         playSound('arrival')
         setPhase(current => current === 'leaving' ? 'arriving' : current)
       }}>
-      <Login onSuccess={setSession} />
+      {session ? <div role="status" aria-live="polite" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center', fontFamily: 'Graphik, system-ui, sans-serif', fontSize: 16 }}>
+        <span key={phase === 'leaving' ? 'welcome' : manifest ? 'telegram' : 'connection'} style={{ animation: 'motion-fade-in var(--motion-swap) var(--motion-out) both' }}>
+          {phase === 'leaving' ? 'Добро пожаловать!' : manifest ? 'Принимаем телеграмму…' : 'Устанавливаем связь…'}
+        </span>
+      </div> : <Login onSuccess={setSession} />}
     </div>}
   </>
 }
