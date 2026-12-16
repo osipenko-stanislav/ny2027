@@ -194,10 +194,14 @@
     border-color var(--motion-fast) var(--motion-out), box-shadow var(--motion-fast) var(--motion-out);
 }
 .td-input-label, .td-textarea-label { transition-timing-function: var(--motion-out); }
-.motion-disclosure { overflow: hidden; }
+.motion-disclosure { display: grid; grid-template-rows: 0fr; min-height: 0; overflow: hidden; transition: grid-template-rows 220ms ease; }
+.motion-disclosure[data-open="true"] { grid-template-rows: 1fr; }
+.motion-disclosure-inner { min-height: 0; overflow: hidden; }
+.motion-disclosure-inner > div { display: flow-root; }
+@media (prefers-reduced-motion: reduce) { .motion-disclosure { transition: none; } }
 .td-form-section > .motion-disclosure { margin-top: -16px; }
-.td-form-section > .motion-disclosure > div { display: flow-root; }
-.td-form-section > .motion-disclosure > div > div { margin-top: 16px; }
+
+.td-form-section > .motion-disclosure > div > div { padding-top: 16px; }
 .td-account-badge { position: relative; overflow: hidden; }
 .td-account-badge > span { display: block; }
 .td-subteam-list, .td-team-node-children, .td-achievement-list-edit { position: relative; }
