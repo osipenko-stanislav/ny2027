@@ -1,0 +1,13 @@
+:root {
+  --ui-surface: #151515;
+  --ui-card: #1f1f1f;
+  --ui-nested: #272727;
+  --ui-accent: #f2364f;
+  --ui-accent-glow: #f2364f80;
+  --ui-border: #454545;
+  --ui-muted: #b5b5b5;
+  --ui-font: Graphik, sans-serif;
+  --ui-control-radius: 8px;
+  --ui-card-radius: 24px;
+  --ui-nested-radius: 16px;
+}
