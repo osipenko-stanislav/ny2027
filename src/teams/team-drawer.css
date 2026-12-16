@@ -5,7 +5,7 @@
 .td-close-button { margin-inline-start: auto; }
 .td-close-button, .td-icon-button { border: 0; background: transparent; padding: 8px; cursor: pointer; display: grid; place-items: center; }
 .td-close-button img, .td-icon-button img, .td-section-heading img { width: 24px; height: 24px; }
-.td-edit-trigger, .td-tab { height: 38px; border: 1px solid #542027; border-radius: var(--ui-control-radius); color: #fff; cursor: pointer; font: 600 14px/20px var(--ui-font); text-transform: uppercase; }
+.td-edit-trigger, .td-tab { height: 38px; border: 1px solid #542027; border-radius: var(--ui-control-radius); color: #fff; cursor: pointer; font: var(--ui-pill); text-transform: uppercase; }
 .td-edit-trigger { background: transparent; padding: 0 17px; }
 .td-scroll-area { min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px var(--inset) 88px; flex: 1 1 0; }
 .is-editing .td-scroll-area { padding-bottom: 24px; }
@@ -16,7 +16,7 @@
 .td-ticket-divider { position: absolute; top: 24px; bottom: 21px; left: 80.87%; width: 2px; background: repeating-linear-gradient(to bottom, var(--surface) 0 8px, transparent 8px 16px); }
 .td-ticket-title { position: relative; top: 48px; margin-inline: 32px calc(19.13% + 8px); display: grid; overflow-wrap: anywhere; }
 .td-ticket-title span { color: var(--accent); font: 600 16px/19px var(--ui-font); }
-.td-ticket-title strong { font: 600 24px/29px var(--ui-font); }
+.td-ticket-title strong { font: var(--ui-heading); }
 .td-sparkle { position: absolute; z-index: 1; width: 52px; left: 6px; top: -33px; pointer-events: none; }
 .td-sparkle-small { left: 42px; top: -25px; width: 28px; }
 .td-tabs { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-bottom: 32px; }
@@ -35,25 +35,25 @@
 .td-team-role { color: var(--accent); font-size: 14px; line-height: 17px; }
 .td-account-badge { background: #381e21; color: #ff536a; border-radius: 4px; padding: 4px 6px; font: 600 12px/16px var(--ui-font); overflow-wrap: anywhere; max-width: 100%; }
 .td-about-text h2, .td-achievement-view h2 { font: 600 20px/20px var(--ui-font); margin: 0 0 8px; }
-.td-about-text p, .td-achievement-view p, .td-about-text a, .td-subteam p { margin: 0; color: var(--muted); white-space: pre-wrap; font: 400 16px/19px var(--ui-font); overflow-wrap: anywhere; }
+.td-about-text p, .td-achievement-view p, .td-about-text a, .td-subteam p { margin: 0; color: var(--muted); white-space: pre-wrap; font: var(--ui-body); overflow-wrap: anywhere; }
 .td-about-text a { display: block; text-decoration: none; }
 .td-about-text a:hover { text-decoration: underline; }
 .td-subteams-view, .td-subteam-children, .td-subteam-list, .td-team-node-children, .td-achievement-list { display: grid; gap: 12px; }
-.td-subteam, .td-team-node { background: var(--nested); border-radius: 16px; padding: 16px; min-width: 0; overflow-wrap: anywhere; }
+.td-subteam, .td-team-node { background: var(--nested); border-radius: var(--ui-nested-radius); padding: 16px; min-width: 0; overflow-wrap: anywhere; }
 .td-subteams-view { gap: 32px; }
-.td-subteam h3 { margin: 0 0 12px; font: 600 24px/29px var(--ui-font); }
+.td-subteam h3 { margin: 0 0 12px; font: var(--ui-heading); }
 .td-subteam-children { margin-top: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .td-subteam-level-3 { height: 100%; }
 .td-subteam-level-3 h3 { font: 600 18px/21px var(--ui-font); }
 .td-subteam-level-3 .td-team-lead strong { font: 600 16px/20px var(--ui-font); }
 .td-team-node-level-3 { border: 1px solid var(--ui-border); }
-.td-achievement-card, .td-root-team-card { background: var(--card); border-radius: 24px; padding: 24px; }
+.td-achievement-card, .td-root-team-card { background: var(--card); border-radius: var(--ui-card-radius); padding: 24px; }
 .td-achievement-card { padding: 16px; }
 .td-form-title h1 { font-size: 24px; line-height: 24px; margin: 0; }
 .td-form-title p { color: var(--muted); line-height: 20px; margin: 8px 0 0; }
 .td-form-section { display: grid; gap: 16px; }
 .td-section-heading { width: 100%; min-height: 40px; color: white; background: transparent; border: 0; display: flex; align-items: center; justify-content: space-between; font: 600 24px/24px var(--ui-font); padding: 0 8px 0 0; cursor: pointer; }
-.td-root-team-card { border-radius: 24px; }
+.td-root-team-card { border-radius: var(--ui-card-radius); }
 .td-root-team-card, .td-node-fields, .td-achievement-fields, .td-leader-fields, .td-edit-copy-fields { display: grid; gap: 16px; }
 .td-node-heading, .td-achievement-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; min-height: 40px; }
 .td-node-actions { display: flex; gap: 8px; }
@@ -152,7 +152,7 @@
 .td-add-button { width: 100%; min-height: 40px; padding-block: 8px; }
 .td-edit-footer { flex: 0 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 24px var(--inset) max(24px, env(safe-area-inset-bottom)); background: var(--surface); }
 .td-confirm-scrim { position: absolute; inset: 0; background: #000b; display: grid; place-items: center; padding: 24px; }
-.td-confirm { background: #303030; border-radius: 16px; padding: 24px; max-width: 450px; }
+.td-confirm { background: #303030; border-radius: var(--ui-nested-radius); padding: 24px; max-width: 450px; }
 .td-confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 600px), (max-width: 900px) and (max-height: 500px) and (pointer: coarse) {
   .td-layer { top: var(--td-viewport-top, 0px); bottom: auto; height: var(--td-viewport-height, 100%); }
