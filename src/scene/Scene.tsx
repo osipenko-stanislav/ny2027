@@ -74,7 +74,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
         else queue.delete(entry.target as HTMLImageElement)
       }
       pump()
-    }, { root: scene.parentElement, rootMargin: '350px' })
+    }, { root: scene.parentElement, rootMargin: mobile ? '650px' : '350px' })
     images.forEach(image => observer.observe(image))
     return () => { active = false; queue.clear(); observer.disconnect() }
   }, [mobile, manifest, sceneRef])
@@ -139,7 +139,12 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
               else event.currentTarget.click()
             } : undefined}
           >
-            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} data-mobile-src={assetBase + (mobile && /\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} onLoad={event => { event.currentTarget.dataset.loaded = 'true' }} alt="" draggable={false} decoding="async" />
+            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} data-mobile-src={assetBase + (mobile && /\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} onLoad={event => {
+              const image = event.currentTarget
+              void image.decode().then(() => {
+                requestAnimationFrame(() => requestAnimationFrame(() => { image.dataset.loaded = 'true' }))
+              }).catch(() => { image.dataset.loaded = 'true' })
+            }} alt="" draggable={false} decoding="async" />
           </div>
         )
         const clipped = (movingClip || localClip ? [] : object.clipIds).reduceRight(
