@@ -1924,5 +1924,47 @@
     "contacts": "",
     "children": [],
     "achievements": []
+  },
+  {
+    "id": "11:114",
+    "name": "Предпринимательство",
+    "leaderName": "",
+    "role": "",
+    "user": "",
+    "about": "",
+    "requests": "",
+    "superpower": "",
+    "space": "",
+    "contacts": "",
+    "children": [],
+    "achievements": []
+  },
+  {
+    "id": "11:121",
+    "name": "Центр партнерства и карьеры",
+    "leaderName": "",
+    "role": "",
+    "user": "",
+    "about": "",
+    "requests": "",
+    "superpower": "",
+    "space": "",
+    "contacts": "",
+    "children": [],
+    "achievements": []
+  },
+  {
+    "id": "11:128",
+    "name": "Наука",
+    "leaderName": "",
+    "role": "",
+    "user": "",
+    "about": "",
+    "requests": "",
+    "superpower": "",
+    "space": "",
+    "contacts": "",
+    "children": [],
+    "achievements": []
   }
 ]
