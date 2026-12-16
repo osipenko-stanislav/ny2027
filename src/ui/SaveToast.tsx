@@ -79,7 +79,7 @@ export function SaveToast({ notice }: { notice: number }) {
   }, [notice])
 
   return (
-    <div ref={shellRef} className="save-toast" data-phase="visible">
+    <div ref={shellRef} className="ui-pill save-toast" data-phase="visible">
       <span ref={contentRef} className="save-toast-content">
         <span className="save-toast-icon" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
