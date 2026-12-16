@@ -9,7 +9,7 @@ const paragraphs = [
 ]
 
 // Word mode of beUI Text Reveal. Keep nonbreaking spaces from the Figma copy.
-function Reveal({ text, delay, stagger = 0.021 }: { text: string; delay: number; stagger?: number }) {
+export function Reveal({ text, delay, stagger = 0.021 }: { text: string; delay: number; stagger?: number }) {
   const reduced = useReducedMotion()
   return <>{text.split(' ').map((word, index) => {
     const start = delay + index * stagger
