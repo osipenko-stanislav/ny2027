@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { playObjectClick, playSound, prepareMapAudio } from '../audio/player'
+import { playObjectClick, playSound } from '../audio/player'
 import { SoundToggle } from './SoundToggle'
 import { Scene } from '../scene/Scene'
 import { loadManifest, type SceneManifest } from '../scene/manifest'
 import { useMapDrag } from '../interactions/useMapDrag'
 import { useSceneHover } from '../interactions/useSceneHover'
-const MotionPlayground = lazy(() => import('../motion-playground/MotionPlayground').then(({ MotionPlayground }) => ({ default: MotionPlayground })))
+import { MotionPlayground } from '../motion-playground/MotionPlayground'
 import { type Session } from '../teams/api'
 import { GiftDialog } from './GiftDialog'
 import { Login } from './Login'
@@ -73,18 +73,8 @@ export default function App() {
       setPhase('leaving')
     }
     // An unresponsive illustration must not keep an authenticated visitor on the login screen.
-    const timeout = window.setTimeout(show, 1800)
-    Promise.allSettled(visible.map(async image => {
-      if (!image.hasAttribute('src')) return
-      try { await image.decode() } catch {
-        if (image.hasAttribute('src') && !image.complete) {
-          await new Promise<void>(resolve => {
-            image.addEventListener('load', () => resolve(), { once: true })
-            image.addEventListener('error', () => resolve(), { once: true })
-          })
-        }
-      }
-    })).then(() => {
+    const timeout = window.setTimeout(show, 1500)
+    Promise.allSettled(visible.map(image => image.decode())).then(() => {
       window.clearTimeout(timeout)
       show()
     })
@@ -101,10 +91,7 @@ export default function App() {
   }, [phase])
 
   useEffect(() => {
-    if (phase === 'entered') {
-      prepareMapAudio()
-      destination.current?.querySelector<HTMLElement>('.map-viewport')?.focus({ preventScroll: true })
-    }
+    if (phase === 'entered') destination.current?.querySelector<HTMLElement>('.map-viewport')?.focus({ preventScroll: true })
   }, [phase])
 
   useEffect(() => {
@@ -125,7 +112,7 @@ export default function App() {
         if (event.target === event.currentTarget && event.animationName === 'scenario-enter') setPhase(current => current === 'arriving' ? 'entered' : current)
       }}>
       {window.location.pathname === '/motion-playground'
-        ? <Suspense fallback={null}><MotionPlayground manifest={manifest} /></Suspense>
+        ? <MotionPlayground manifest={manifest} />
         : <Map manifest={manifest} session={session} />}
     </div>}
     {(phase === 'login' || phase === 'leaving') && <div className="login-screen" data-leaving={phase === 'leaving'} inert={phase === 'leaving'}
