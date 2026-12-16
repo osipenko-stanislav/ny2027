@@ -206,3 +206,6 @@
 .td-account-badge > span { display: block; }
 .td-subteam-list, .td-team-node-children, .td-achievement-list-edit { position: relative; }
 .td-subteam-list:not(:has(> article:not([inert]))), .td-team-node-children:not(:has(> article:not([inert]))) { height: 0; margin-block-end: -12px; }
+
+/* Separate team description from the leader identity, only when both exist. */
+.td-subteam > p + .td-team-lead:not(:empty) { margin-top: 12px; }
