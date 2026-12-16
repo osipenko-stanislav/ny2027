@@ -14,6 +14,17 @@ import { SaveToast } from './SaveToast'
 const TeamDrawer = lazy(() => import('../teams/TeamDrawer').then(({ TeamDrawer }) => ({ default: TeamDrawer })))
 
 function Map({ manifest, session }: { manifest: SceneManifest; session: Session }) {
+  const [foundGifts, setFoundGifts] = useState<string[]>(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem('ny2027-found-gifts') ?? '[]')
+      return Array.isArray(saved) ? [...new Set(saved.filter((id): id is string => typeof id === 'string'))] : []
+    } catch { return [] }
+  })
+  const giftTotal = Object.keys(session.giftLabels).length
+  const giftCount = foundGifts.filter(id => Object.prototype.hasOwnProperty.call(session.giftLabels, id)).length
+  useEffect(() => {
+    try { localStorage.setItem('ny2027-found-gifts', JSON.stringify(foundGifts)) } catch { /* storage unavailable */ }
+  }, [foundGifts])
   const [giftId, setGiftId] = useState<string>()
   const viewportRef = useRef<HTMLElement>(null)
   const sceneRef = useRef<HTMLDivElement>(null)
@@ -42,10 +53,13 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
         <Scene sceneRef={sceneRef} manifest={manifest} giftLabels={session.giftLabels}
           onOpenGift={openGift} onOpenTeam={openTeam} />
       </main>
-      {giftId && <GiftDialog id={giftId} onClose={closeGift} />}
+      {giftId && <GiftDialog id={giftId} onClose={closeGift} onFound={id => setFoundGifts(previous => previous.includes(id) ? previous : [...previous, id])} />}
       <Suspense fallback={null}>
         {selected && <TeamDrawer key={selected.id} teamId={selected.id} csrfToken={session.csrfToken} trigger={selected.trigger} onClose={() => setSelected(undefined)} onSaved={() => setSaveNotice(notice => notice + 1)} />}
       </Suspense>
+      <div className="gift-progress-region" role="status" aria-live="polite">
+        <div className="gift-progress-pill">Подарки <span>{giftCount}/{giftTotal}</span></div>
+      </div>
       <div className="save-toast-region" role="status" aria-live="polite" aria-atomic="true">
         {saveNotice > 0 && <SaveToast notice={saveNotice} />}
       </div>
