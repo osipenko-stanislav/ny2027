@@ -17,8 +17,8 @@ async function request<T>(url: string, init: RequestInit = {}): Promise<T> {
   return payload as T
 }
 
-export function getSession() {
-  return request<{ authenticated: boolean; csrfToken?: string }>('/api/session')
+export function getSession(signal?: AbortSignal) {
+  return request<Session | { authenticated: false }>('/api/session', { signal, cache: 'no-store' })
 }
 
 export type Session = { authenticated: true; csrfToken: string; giftLabels: Record<string, string> }

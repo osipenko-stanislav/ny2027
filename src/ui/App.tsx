@@ -6,7 +6,7 @@ import { loadManifest, type SceneManifest } from '../scene/manifest'
 import { useMapDrag } from '../interactions/useMapDrag'
 import { useSceneHover } from '../interactions/useSceneHover'
 import { MotionPlayground } from '../motion-playground/MotionPlayground'
-import type { Session } from '../teams/api'
+import { getSession, type Session } from '../teams/api'
 import { GiftDialog } from './GiftDialog'
 import { Login } from './Login'
 import { SaveToast } from './SaveToast'
@@ -67,7 +67,11 @@ export default function App() {
       const rect = image.getBoundingClientRect()
       return rect.right > 0 && rect.bottom > 0 && rect.left < innerWidth && rect.top < innerHeight
     })
-    const show = () => { if (active) setPhase('leaving') }
+    const show = () => {
+      if (!active) return
+      active = false
+      setPhase('leaving')
+    }
     // An unresponsive illustration must not keep an authenticated visitor on the login screen.
     const timeout = window.setTimeout(show, 1500)
     Promise.allSettled(visible.map(image => image.decode())).then(() => {
@@ -80,6 +84,17 @@ export default function App() {
   useEffect(() => {
     if (phase === 'entered') destination.current?.querySelector<HTMLElement>('.map-viewport')?.focus({ preventScroll: true })
   }, [phase])
+
+  useEffect(() => {
+    // A mobile browser can reload the tab while rendering the scene.
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (navigation?.type !== 'reload') return
+    const controller = new AbortController()
+    getSession(controller.signal).then(current => {
+      if (current.authenticated && !controller.signal.aborted) setSession(previous => previous ?? current)
+    }).catch(() => { /* Keep manual sign-in available if the session check fails. */ })
+    return () => controller.abort()
+  }, [])
 
   useEffect(() => {
     if (!session) return
