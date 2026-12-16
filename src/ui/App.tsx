@@ -128,7 +128,7 @@ export default function App() {
       {session ? <div role="status" aria-live="polite" className="telegram-loader">
         <div className="telegram-loader-content">
         <div className="telegram-sparkles" aria-hidden="true">
-          {[0, 1, 2].map(index => <img key={index} src={assetBase + '0-1918.svg'} alt="" />)}
+          {[1, 2, 3].map(index => <img key={index} src={assetBase + `0-2354-${index}.svg`} alt="" />)}
         </div>
         <span key={phase === 'leaving' ? 'welcome' : manifest ? 'telegram' : 'connection'} style={{ animation: 'motion-fade-in var(--motion-swap) var(--motion-out) both' }}>
           {phase === 'leaving' ? 'Добро пожаловать!' : manifest ? 'Принимаем телеграмму…' : 'Устанавливаем связь…'}
