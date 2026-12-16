@@ -43,3 +43,7 @@
 @media (prefers-reduced-motion: reduce) {
   .save-toast, .save-toast-content { transform: none; clip-path: none; }
 }
+
+.gift-progress-region { position: fixed; z-index: 20; inset: auto 16px max(16px, env(safe-area-inset-bottom)); display: grid; justify-items: center; pointer-events: none; }
+.gift-progress-pill { border: 1px solid #454545; border-radius: 999px; background: #1f1f1f; color: #fff; padding: 13px 16px; font: 600 14px/20px Graphik, sans-serif; }
+.gift-progress-pill span { font-variant-numeric: tabular-nums; }
