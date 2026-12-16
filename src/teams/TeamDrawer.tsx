@@ -1,5 +1,5 @@
 import { playSound } from '../audio/player'
-import { forwardRef, useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, animate, LayoutGroup, motion, useDragControls, useIsPresent, useReducedMotion } from 'motion/react'
 import { AccountBadge, Chevron, Disclosure, DrawerButton, FieldError, TabContent, TooltipButton } from './beui-motion'
@@ -91,10 +91,36 @@ function TextArea({ label, value, onChange, error, size = 'regular' }: {
   size?: 'regular' | 'large'
 }) {
   const errorId = useId()
+  const field = useRef<HTMLTextAreaElement>(null)
+  const caption = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const area = field.current!
+    const title = caption.current!
+    let width = -1
+    let labelHeight = -1
+    const fit = () => {
+      if (width === area.clientWidth && labelHeight === title.offsetHeight) return
+      width = area.clientWidth
+      labelHeight = title.offsetHeight
+      area.style.paddingTop = `${labelHeight + 9}px`
+      area.style.height = 'auto'
+      area.style.height = `${area.scrollHeight + area.offsetHeight - area.clientHeight}px`
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(area)
+    observer.observe(title)
+    const fontsChanged = () => { width = -1; fit() }
+    document.fonts.addEventListener('loadingdone', fontsChanged)
+    return () => {
+      observer.disconnect()
+      document.fonts.removeEventListener('loadingdone', fontsChanged)
+    }
+  }, [value])
   return (
     <label className={`td-textarea${size === 'large' ? ' is-large' : ''}${error ? ' is-error' : ''}`}>
-      <span className="td-textarea-label">{nonBreakingText(label)}</span>
-      <textarea value={value} placeholder=" " onChange={event => onChange(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} />
+      <span ref={caption} className="td-textarea-label">{nonBreakingText(label)}</span>
+      <textarea ref={field} value={value} placeholder=" " onChange={event => onChange(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined} />
       <FieldError id={errorId} message={error} />
     </label>
   )

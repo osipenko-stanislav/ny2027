@@ -75,7 +75,7 @@
 .td-textarea:has(textarea:placeholder-shown:not(:focus)) .td-textarea-label { transform: translateY(10px) scale(1.3333); right: 25%; }
 .td-input input, .td-textarea textarea { width: 100%; min-width: 0; border: 1px solid #454545; border-radius: 8px; background: transparent; color: white; padding: 21px 11px 5px; font: 400 16px/20px Graphik, sans-serif; }
 .td-input input { height: 48px; }
-.td-textarea textarea { min-height: 84px; resize: vertical; }
+.td-textarea textarea { min-height: 84px; resize: none; overflow: hidden; }
 .td-textarea.is-large textarea, .td-achievement-fields textarea { min-height: 143px; }
 .td-edit-copy-fields > :nth-child(-n+2) textarea, .td-edit-copy-fields > :nth-child(4) textarea { min-height: 143px; }
 .td-edit-copy-fields > :nth-child(3) textarea { min-height: 94px; }

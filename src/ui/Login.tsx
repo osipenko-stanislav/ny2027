@@ -20,6 +20,38 @@ export function Login({ onSuccess }: {
   const inputRef = useRef<HTMLInputElement>(null)
   const timer = useRef<number | undefined>(undefined)
   const pending = useRef(false)
+  useEffect(() => {
+    const input = inputRef.current
+    const viewport = window.visualViewport
+    const login = input?.closest<HTMLElement>('.login')
+    if (!input || !viewport || !login) return
+
+    const revealCode = () => {
+      if (document.activeElement !== input || viewport.scale !== 1) {
+        login.style.removeProperty('padding-bottom')
+        return
+      }
+      const bottom = viewport.offsetTop + viewport.height
+      const covered = Math.max(0, login.getBoundingClientRect().bottom - bottom)
+      login.style.paddingBottom = covered ? `${covered}px` : ''
+      const rect = input.getBoundingClientRect()
+      const margin = Math.min(20, Math.max(0, (viewport.height - rect.height) / 2))
+      const below = rect.bottom + margin - bottom
+      const above = rect.top - margin - viewport.offsetTop
+      if (below > 0 || above < 0) login.scrollTop += below > 0 ? below : above
+    }
+
+    input.addEventListener('focus', revealCode)
+    input.addEventListener('blur', revealCode)
+    viewport.addEventListener('resize', revealCode)
+    viewport.addEventListener('scroll', revealCode)
+    return () => {
+      input.removeEventListener('focus', revealCode)
+      input.removeEventListener('blur', revealCode)
+      viewport.removeEventListener('resize', revealCode)
+      viewport.removeEventListener('scroll', revealCode)
+    }
+  }, [])
   const mounted = useRef(false)
   useEffect(() => {
     mounted.current = true
