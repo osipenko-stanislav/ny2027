@@ -80,7 +80,7 @@ export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => voi
         onPointerDown={event => { if (event.isPrimary && event.button === 0) dragControls.start(event) }} />}
       <header className="td-top-actions found-gifts-heading">
         <h1 id="found-gifts-title">Найденные подарки</h1>
-        <DrawerButton className="td-close-button" type="button" aria-label="Закрыть" onClick={dismiss}><img src="/assets/team-drawer/close.svg" alt="" /></DrawerButton>
+        <DrawerButton className="ui-icon-button td-close-button" type="button" aria-label="Закрыть" onClick={dismiss}><img src="/assets/team-drawer/close.svg" alt="" /></DrawerButton>
       </header>
       <div className="td-scroll-area found-gifts-list">
         {!ids.length && <p className="found-gifts-empty">Пока нет найденных подарков. Исследуйте карту!</p>}
