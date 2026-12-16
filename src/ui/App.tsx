@@ -11,6 +11,7 @@ import { GiftDialog } from './GiftDialog'
 import { Login } from './Login'
 import { SaveToast } from './SaveToast'
 
+const FoundGifts = lazy(() => import('./FoundGifts').then(({ FoundGifts }) => ({ default: FoundGifts })))
 const TeamDrawer = lazy(() => import('../teams/TeamDrawer').then(({ TeamDrawer }) => ({ default: TeamDrawer })))
 
 function Map({ manifest, session }: { manifest: SceneManifest; session: Session }) {
@@ -20,6 +21,7 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
       return Array.isArray(saved) ? [...new Set(saved.filter((id): id is string => typeof id === 'string'))] : []
     } catch { return [] }
   })
+  const [showFoundGifts, setShowFoundGifts] = useState(false)
   const giftTotal = Object.keys(session.giftLabels).length
   const giftCount = foundGifts.filter(id => Object.prototype.hasOwnProperty.call(session.giftLabels, id)).length
   useEffect(() => {
@@ -58,8 +60,11 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
         {selected && <TeamDrawer key={selected.id} teamId={selected.id} csrfToken={session.csrfToken} trigger={selected.trigger} onClose={() => setSelected(undefined)} onSaved={() => setSaveNotice(notice => notice + 1)} />}
       </Suspense>
       <div className="gift-progress-region" role="status" aria-live="polite">
-        <div className="gift-progress-pill">Подарки <span>{giftCount}/{giftTotal}</span></div>
+        <button type="button" className="gift-progress-pill" aria-haspopup="dialog" onClick={() => setShowFoundGifts(true)}>Подарки <span>{giftCount}/{giftTotal}</span></button>
       </div>
+      <Suspense fallback={null}>
+        {showFoundGifts && <FoundGifts ids={foundGifts.filter(id => Object.prototype.hasOwnProperty.call(session.giftLabels, id))} onClose={() => setShowFoundGifts(false)} />}
+      </Suspense>
       <div className="save-toast-region" role="status" aria-live="polite" aria-atomic="true">
         {saveNotice > 0 && <SaveToast notice={saveNotice} />}
       </div>
