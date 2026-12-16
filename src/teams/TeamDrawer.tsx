@@ -364,7 +364,7 @@ const TeamNodeEditor = forwardRef<HTMLElement, TeamNodeEditorProps>(function Tea
   const label = depth === 2 ? 'Команда' : 'Подкоманда'
   const collapsed = collapsedIds.has(node.id)
   return (
-    <motion.article ref={ref} layout={reduce ? false : 'position'} inert={!present} initial={{ opacity: 0 }}
+    <motion.article ref={ref} layout={false} inert={!present} initial={{ opacity: 0 }}
       animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12, ease: easeOut } }}
       transition={{ opacity: { duration: 0.18, ease: easeOut }, layout: layoutSpring }}
       className={`td-team-node td-team-node-level-${depth}${collapsed ? ' is-collapsed' : ''}`}>
@@ -501,7 +501,7 @@ function TeamEditor({
             <AnimatePresence initial={false} mode="popLayout">{team.achievements.map((achievement, index) => {
               const collapsed = collapsedCards.has(achievement.id)
               return (
-                <motion.article layout={reduce ? false : "position"} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                <motion.article layout={false} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                   exit={{ opacity: 0, transition: { duration: 0.12, ease: easeOut } }}
                   transition={{ opacity: { duration: 0.18, ease: easeOut }, layout: layoutSpring }}
                   className={`td-achievement-card${collapsed ? ' is-collapsed' : ''}`} key={achievement.id}>
