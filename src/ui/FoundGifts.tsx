@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence, useReducedMotion, useDragControls } from 'motion/react'
 import { slideIn, slideOut, easeOut, layoutSpring } from '../motion/tokens'
 import { DrawerButton } from '../teams/beui-motion'
@@ -9,7 +10,7 @@ import '../teams/team-drawer.css'
 import './found-gifts.css'
 
 export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
+  const trigger = useRef(document.activeElement as HTMLElement | null)
   const [items, setItems] = useState<Record<string, Gift>>({})
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -31,36 +32,46 @@ export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => voi
     return () => media.removeEventListener('change', update)
   }, [])
   useLayoutEffect(() => {
-    const node = dialog.current!
-    node.showModal()
-    node.focus({ preventScroll: true })
+    panel.current?.focus({ preventScroll: true })
     playSound('drawer')
-    return () => node.close()
   }, [])
   useEffect(() => {
     const controller = new AbortController()
     setFailed(false)
     void (async () => {
+      const loaded: Record<string, Gift> = {}
       for (const id of ids) {
         try {
           const gift = await getGift(id, controller.signal)
-          if (!controller.signal.aborted) setItems(previous => ({ ...previous, [id]: gift }))
+          if (!controller.signal.aborted) loaded[id] = gift
         } catch {
           if (controller.signal.aborted) return
           setFailed(true)
         }
       }
+      if (!controller.signal.aborted) setItems(previous => ({ ...previous, ...loaded }))
     })()
     return () => controller.abort()
   }, [ids, attempt])
-  return <dialog ref={dialog} tabIndex={-1} className="found-gifts-dialog td-layer" aria-labelledby="found-gifts-title"
-    onCancel={event => { event.preventDefault(); dismiss() }}
-    onClick={event => { if (event.target === event.currentTarget) dismiss() }}>
-    <AnimatePresence onExitComplete={onClose}>
-    {!closing && <motion.section key="panel" ref={panel} className="td-panel found-gifts-panel"
-      initial={reduce ? { opacity: 0 } : compact ? { y: '100%' } : { x: '110%' }}
+  return createPortal(<div className="td-layer found-gifts-dialog">
+    <AnimatePresence onExitComplete={() => { onClose(); trigger.current?.focus({ preventScroll: true }) }}>
+    {!closing && <motion.button key="backdrop" className="td-backdrop" type="button" aria-label="Закрыть" tabIndex={-1} onClick={dismiss}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: .2, ease: easeOut } }}
+      transition={{ duration: .25, ease: easeOut }} />}
+    {!closing && <motion.section key="panel" layoutRoot ref={panel} role="dialog" aria-modal="true" aria-labelledby="found-gifts-title" tabIndex={-1}
+      transformTemplate={compact ? undefined : ({ x }, transform) => typeof x === 'string' && x.endsWith('%') ? `translateX(calc(${x} + ${parseFloat(x)/100} * var(--viewport-gap)))` : transform}
+      onKeyDown={event => {
+        if (event.key === 'Escape') { event.preventDefault(); dismiss() }
+        if (event.key !== 'Tab') return
+        const controls = Array.from(panel.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]') ?? [])
+        const first = controls[0], last = controls[controls.length - 1]
+        if (!first) { event.preventDefault(); return }
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) { event.preventDefault(); last.focus() }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+      }} className="td-panel found-gifts-panel"
+      initial={reduce ? { opacity: 0, x: 0, y: 0 } : compact ? { y: '100%' } : { x: '100%' }}
       animate={{ opacity: 1, x: 0, y: 0 }}
-      exit={reduce ? { opacity: 0, transition: { duration: .15, ease: easeOut } } : compact ? { y: '100%', transition: slideOut } : { x: '110%', transition: slideOut }}
+      exit={reduce ? { opacity: 0, transition: { duration: .15, ease: easeOut } } : compact ? { y: '100%', transition: slideOut } : { x: '100%', transition: slideOut }}
       transition={reduce ? { duration: .2, ease: easeOut } : slideIn}
       drag={compact ? 'y' : 'x'} dragControls={dragControls} dragListener={false}
       dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
@@ -83,14 +94,14 @@ export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => voi
         <h1 id="found-gifts-title">Найденные подарки</h1>
         <DrawerButton className="ui-icon-button td-close-button" type="button" aria-label="Закрыть" onClick={dismiss}><img src="/assets/team-drawer/close.svg" alt="" /></DrawerButton>
       </header>
-      <div className="td-scroll-area found-gifts-list">
+      <motion.div layoutScroll className="td-scroll-area found-gifts-list">
         {!ids.length && <p className="found-gifts-empty">Пока нет найденных подарков. Исследуйте карту!</p>}
         {ids.map(id => items[id] ? <article className="td-achievement-card found-gift-item" key={id}>
           <p>{items[id].description}</p><GiftCode code={items[id].code} />
         </article> : null)}
         {ids.some(id => !items[id]) && (failed ? <DrawerButton className="td-button td-button-outline" onClick={() => { playSound('tap'); setAttempt(n => n + 1) }}>Попробовать ещё раз</DrawerButton> : <p role="status">Загружаем подарки…</p>)}
-      </div>
+      </motion.div>
     </motion.section>}
     </AnimatePresence>
-  </dialog>
+  </div>, document.body)
 }
