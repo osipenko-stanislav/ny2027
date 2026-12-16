@@ -52,6 +52,29 @@ function initializeDatabase(db) {
   db.exec('BEGIN IMMEDIATE')
   try {
     for (const team of seed) insert.run(team.id, team.name, JSON.stringify(team), seedDate)
+    if (!db.prepare('SELECT version FROM schema_migrations WHERE version = 2').get()) {
+      const read = db.prepare('SELECT data_json, revision FROM teams WHERE id = ?')
+      const update = db.prepare('UPDATE teams SET data_json = ?, revision = ?, updated_at = ? WHERE id = ?')
+      const history = db.prepare('INSERT INTO team_history (team_id, revision, old_json, new_json, changed_at) VALUES (?, ?, ?, ?, ?)')
+      for (const team of seed) {
+        const row = read.get(team.id)
+        if (!row) continue
+        const current = JSON.parse(row.data_json)
+        let changed = false
+        for (const item of current.achievements ?? []) {
+          const revised = team.achievements.find(a => a.id === item.id)
+          if (!revised?.description || item.description || item.title !== revised.description) continue
+          item.description = revised.description
+          item.title = revised.title
+          changed = true
+        }
+        if (!changed) continue
+        const serialized = JSON.stringify(current)
+        update.run(serialized, row.revision + 1, seedDate, team.id)
+        history.run(team.id, row.revision + 1, row.data_json, serialized, seedDate)
+      }
+      db.prepare('INSERT INTO schema_migrations (version, applied_at) VALUES (2, ?)').run(seedDate)
+    }
     db.exec('COMMIT')
   } catch (error) {
     db.exec('ROLLBACK')
