@@ -1,3 +1,4 @@
+import { DrawerButton } from '../teams/beui-motion'
 import { playSound } from '../audio/player'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { reducedMotionQuery } from '../motion/tokens'
@@ -56,6 +57,7 @@ export function GiftDialog({ id, onClose, onFound }: { id: string; onClose: () =
   useLayoutEffect(() => {
     const element = dialog.current!
     element.showModal()
+    element.focus({ preventScroll: true })
     // Establish the folded position before starting the transition.
     element.getBoundingClientRect()
     element.dataset.visible = ''
@@ -104,7 +106,7 @@ export function GiftDialog({ id, onClose, onFound }: { id: string; onClose: () =
   }
 
   return (
-    <dialog ref={dialog} className="gift-dialog" aria-labelledby="gift-heading"
+    <dialog ref={dialog} tabIndex={-1} className="gift-dialog" aria-labelledby="gift-heading"
       onCancel={event => { event.preventDefault(); dismiss() }}
       onClick={event => { if (event.target === event.currentTarget) dismiss() }}>
       <div className="gift-panel">
@@ -125,9 +127,9 @@ export function GiftDialog({ id, onClose, onFound }: { id: string; onClose: () =
           onPointerUp={event => finishDrag(event)}
           onLostPointerCapture={event => finishDrag(event, true)}
         />
-        <button type="button" className="ui-icon-button gift-close" aria-label="Закрыть" onClick={dismiss}>
+        <DrawerButton type="button" className="ui-icon-button gift-close" aria-label="Закрыть" onClick={dismiss}>
           <img src="/assets/team-drawer/close.svg" width="24" height="24" alt="" />
-        </button>
+        </DrawerButton>
         <h2 id="gift-heading">Промокод найден!</h2>
         <div className="gift-ticket" role="status" aria-atomic="true">
           {gift ? <>
