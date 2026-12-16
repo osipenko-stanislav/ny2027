@@ -343,7 +343,7 @@ function ActionIconButton({ label, src, onClick, expanded }: {
   expanded?: boolean
 }) {
   return (
-    <TooltipButton className="td-icon-button" type="button" label={label} aria-expanded={expanded} onClick={onClick}>
+    <TooltipButton className="ui-icon-button td-icon-button" type="button" label={label} aria-expanded={expanded} onClick={onClick}>
       {expanded === undefined ? <img src={`${drawerAsset}${src}`} alt="" /> : <Chevron expanded={expanded} src={`${drawerAsset}${src}`} />}
     </TooltipButton>
   )
@@ -831,7 +831,7 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
           }} />}
         <div className="td-top-actions" inert={Boolean(confirmAction)}>
           {!editing && record && <DrawerButton className="td-edit-trigger" type="button" onClick={beginEdit}>Редактировать</DrawerButton>}
-          <DrawerButton className="td-close-button" type="button" aria-label="Закрыть" onClick={requestClose}>
+          <DrawerButton className="ui-icon-button td-close-button" type="button" aria-label="Закрыть" onClick={requestClose}>
             <img src={`${drawerAsset}close.svg`} alt="" />
           </DrawerButton>
         </div>
