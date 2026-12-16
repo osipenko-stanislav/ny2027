@@ -51,7 +51,7 @@
   min-height: 173px;
   padding: 12px 16px;
   gap: 12px;
-  font: 600 24px/29px var(--ui-font);
+  font: var(--ui-heading);
   overflow-wrap: anywhere;
   background: url('/assets/gift-ticket.svg') center / 100% 100% no-repeat;
 }
