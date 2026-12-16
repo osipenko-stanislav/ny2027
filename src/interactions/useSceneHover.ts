@@ -5,7 +5,8 @@ import { createSparkle } from '../motion/sparkle'
 import { motionForObject, suspensionById } from '../motion/presets'
 import type { SceneManifest } from '../scene/manifest'
 
-const masks = new WeakMap<HTMLImageElement, ImageData | null>()
+type AlphaMask = { width: number; height: number; data: Uint8Array }
+const masks = new WeakMap<HTMLImageElement, AlphaMask | null>()
 
 function maskFor(image: HTMLImageElement) {
   if (masks.has(image)) return masks.get(image)
@@ -18,10 +19,16 @@ function maskFor(image: HTMLImageElement) {
   let mask = null
   try {
     context?.drawImage(image, 0, 0, canvas.width, canvas.height)
-    mask = context?.getImageData(0, 0, canvas.width, canvas.height) ?? null
+    const pixels = context?.getImageData(0, 0, canvas.width, canvas.height)
+    if (pixels) {
+      const alpha = new Uint8Array(pixels.width * pixels.height)
+      for (let i = 0; i < alpha.length; i++) alpha[i] = pixels.data[i * 4 + 3]
+      mask = { width: pixels.width, height: pixels.height, data: alpha }
+    }
   } catch {
     // A browser may disallow reading pixels from an SVG. Keep its geometric hit area.
   }
+  canvas.width = canvas.height = 0
   masks.set(image, mask)
   return mask
 }
@@ -46,7 +53,7 @@ function hitsObject(element: HTMLElement, worldX: number, worldY: number, tolera
   const y = Math.floor(v * mask.height)
   for (let row = Math.max(0, y - tolerance); row <= Math.min(mask.height - 1, y + tolerance); row++) {
     for (let col = Math.max(0, x - tolerance); col <= Math.min(mask.width - 1, x + tolerance); col++) {
-      if (mask.data[(row * mask.width + col) * 4 + 3] > 12) return true
+      if (mask.data[row * mask.width + col] > 12) return true
     }
   }
   return false
@@ -105,7 +112,7 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
       if (pendingMasks.size) idleTask = requestIdleCallback(prepareMasks)
     }
 
-    const visibility = 'requestIdleCallback' in window ? new IntersectionObserver(entries => {
+    const visibility = finePointer.matches && 'requestIdleCallback' in window ? new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting || !(entry.target instanceof HTMLImageElement)) continue
         pendingMasks.add(entry.target)
