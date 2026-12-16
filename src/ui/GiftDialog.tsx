@@ -29,7 +29,7 @@ export function GiftCode({ code }: { code: string }) {
   return <>
     <div className="gift-code">
       <strong ref={value}>{code}</strong>
-      <button className="gift-copy" type="button" aria-label="Скопировать промокод"
+      <button className="ui-icon-button gift-copy" type="button" aria-label="Скопировать промокод"
         title={state === 'copied' ? 'Скопировано' : 'Скопировать промокод'} onClick={copy}>
         {state === 'copied'
           ? <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -125,7 +125,7 @@ export function GiftDialog({ id, onClose, onFound }: { id: string; onClose: () =
           onPointerUp={event => finishDrag(event)}
           onLostPointerCapture={event => finishDrag(event, true)}
         />
-        <button type="button" className="gift-close" aria-label="Закрыть" onClick={dismiss}>
+        <button type="button" className="ui-icon-button gift-close" aria-label="Закрыть" onClick={dismiss}>
           <img src="/assets/team-drawer/close.svg" width="24" height="24" alt="" />
         </button>
         <h2 id="gift-heading">Промокод найден!</h2>
