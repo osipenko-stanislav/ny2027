@@ -14,7 +14,7 @@
   border-radius: 32px;
   background: #141414;
   color: white;
-  font-family: Graphik, sans-serif;
+  font-family: var(--ui-font);
   text-align: center;
   overscroll-behavior: contain;
   clip-path: inset(48% round 32px);
@@ -32,16 +32,16 @@
 .gift-dialog[data-visible]::backdrop { opacity: 1; transition-duration: 280ms; }
 .gift-handle { display: none; }
 .gift-panel { padding: 59px 48px 32px; position: relative; }
-.gift-panel h2 { margin: 0 0 15px; font: 600 32px/38px Graphik, sans-serif; text-wrap: balance; }
+.gift-panel h2 { margin: 0 0 15px; font: 600 32px/38px var(--ui-font); text-wrap: balance; }
 .gift-panel button {
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--ui-control-radius);
   transition: scale var(--motion-press) var(--motion-press-ease, var(--motion-out)), background var(--motion-fast);
 }
 .gift-panel button:enabled { cursor: pointer; }
-.gift-panel button:focus-visible { outline: 2px solid #f2364f; outline-offset: 2px; }
+.gift-panel button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
 .gift-close { position: absolute; top: 21px; right: 21px; padding: 8px; background: transparent; display: grid; }
-.gift-action { margin-top: 35px; width: 100%; min-height: 48px; background: white; color: #141414; font: 500 16px/24px Graphik, sans-serif; }
+.gift-action { margin-top: 35px; width: 100%; min-height: 48px; background: white; color: #141414; font: 500 16px/24px var(--ui-font); }
 .gift-action:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
 .gift-ticket {
   display: flex;
@@ -51,12 +51,12 @@
   min-height: 173px;
   padding: 12px 16px;
   gap: 12px;
-  font: 600 24px/29px Graphik, sans-serif;
+  font: 600 24px/29px var(--ui-font);
   overflow-wrap: anywhere;
   background: url('/assets/gift-ticket.svg') center / 100% 100% no-repeat;
 }
 .gift-ticket p { margin: 0; text-wrap: balance; }
-.gift-ticket strong { font-weight: inherit; color: #f2364f; text-shadow: 0 0 64px #f2364f80; }
+.gift-ticket strong { font-weight: inherit; color: var(--ui-accent); text-shadow: 0 0 64px var(--ui-accent-glow); }
 @media (hover: hover) {
   .gift-close:hover { background: #ffffff14; }
   .gift-action:enabled:hover { background: #eee; }
@@ -133,7 +133,7 @@
   background: transparent;
 }
 .gift-copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.gift-copy-error { font: 400 14px/18px Graphik, sans-serif; }
+.gift-copy-error { font: 400 14px/18px var(--ui-font); }
 @media (hover: hover) {
   .gift-copy:hover { background: #ffffff12; }
 }
