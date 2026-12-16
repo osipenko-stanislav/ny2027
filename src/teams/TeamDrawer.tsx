@@ -359,7 +359,6 @@ const TeamNodeEditor = forwardRef<HTMLElement, TeamNodeEditorProps>(function Tea
   onChange,
   onDelete,
 }, ref) {
-  const reduce = useReducedMotion()
   const present = useIsPresent()
   const label = depth === 2 ? 'Команда' : 'Подкоманда'
   const collapsed = collapsedIds.has(node.id)
@@ -442,7 +441,6 @@ function TeamEditor({
   onToggleCard: (id: string) => void
   onChange: (update: (team: Team) => Team) => void
 }) {
-  const reduce = useReducedMotion()
   const infoOnly = isInfoOnlyTeam(team.id)
   const updateRootText = (key: 'about' | 'requests' | 'superpower' | 'space' | 'contacts', value: string) => {
     onChange(current => ({ ...current, [key]: value }))
