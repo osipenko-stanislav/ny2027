@@ -1,4 +1,4 @@
-import { Fragment, type RefObject } from 'react'
+import { Fragment, useLayoutEffect, type RefObject } from 'react'
 import { assetBase, type SceneManifest } from './manifest'
 import { motionForObject, suspensionById } from '../motion/presets'
 import { giftAtPoint } from '../interactions/useSceneHover'
@@ -40,6 +40,20 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
   onOpenGift: (id: string) => void
   onOpenTeam?: (teamId: string) => void
 }) {
+  const mobile = matchMedia('(pointer: coarse)').matches
+  useLayoutEffect(() => {
+    const scene = sceneRef.current
+    if (!mobile || !scene) return
+    const images = Array.from(scene.querySelectorAll<HTMLImageElement>('img[data-mobile-src]'))
+    const load = (image: HTMLImageElement) => {
+      if (!image.hasAttribute('src')) image.src = image.dataset.mobileSrc!
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) load(entry.target as HTMLImageElement)
+    }, { root: scene.parentElement, rootMargin: '350px' })
+    images.forEach(image => observer.observe(image))
+    return () => observer.disconnect()
+  }, [mobile, manifest, sceneRef])
   return (
     <div ref={sceneRef} className="scene" style={{
       width: manifest.world.width,
@@ -98,7 +112,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
               else event.currentTarget.click()
             } : undefined}
           >
-            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={assetBase + object.asset.file} alt="" draggable={false} decoding="async" />
+            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (object.asset.file.endsWith('.webp') ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (!image.src.endsWith(original)) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
           </div>
         )
         const clipped = (movingClip ? [] : object.clipIds).reduceRight(
