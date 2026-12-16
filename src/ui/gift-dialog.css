@@ -12,7 +12,7 @@
   padding: 0;
   border: 0;
   border-radius: 32px;
-  background: #141414;
+  background: var(--ui-surface);
   color: white;
   font-family: var(--ui-font);
   text-align: center;
@@ -39,7 +39,7 @@
   transition: scale var(--motion-press) var(--motion-press-ease, var(--motion-out)), background var(--motion-fast);
 }
 .gift-panel button:enabled { cursor: pointer; }
-.gift-panel button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.gift-panel button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 .gift-close { position: absolute; top: 21px; right: 21px; padding: 8px; background: transparent; display: grid; }
 .gift-action { margin-top: 35px; width: 100%; min-height: 48px; background: white; color: #141414; font: 500 16px/24px var(--ui-font); }
 .gift-action:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
@@ -64,7 +64,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .gift-panel button:enabled:active { scale: var(--motion-press-scale); }
 }
-@media (max-width: 630px), (max-width: 900px) and (max-height: 500px) and (pointer: coarse) {
+@media (max-width: 600px), (max-width: 900px) and (max-height: 500px) and (pointer: coarse) {
   .gift-dialog {
     width: 100%;
     margin: auto 0 0;
@@ -121,7 +121,7 @@
   width: 100%;
   padding-left: 20px;
 }
-.gift-code strong { min-width: 0; user-select: all; }
+.gift-code strong { min-width: 0; user-select: all; color: var(--ui-accent); text-shadow: 0 0 64px var(--ui-accent-glow); font: 600 18px/22px var(--ui-font); }
 .gift-copy {
   display: grid;
   place-items: center;
@@ -137,3 +137,6 @@
 @media (hover: hover) {
   .gift-copy:hover { background: #ffffff12; }
 }
+
+.gift-dialog:focus, .found-gifts-dialog:focus { outline: none; }
+.gift-close { width: 44px; height: 44px; place-items: center; }
