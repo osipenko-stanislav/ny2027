@@ -73,8 +73,18 @@ export default function App() {
       setPhase('leaving')
     }
     // An unresponsive illustration must not keep an authenticated visitor on the login screen.
-    const timeout = window.setTimeout(show, 1500)
-    Promise.allSettled(visible.map(image => image.decode())).then(() => {
+    const timeout = window.setTimeout(show, 12000)
+    Promise.allSettled(visible.map(async image => {
+      if (!image.hasAttribute('src') && image.dataset.mobileSrc) image.src = image.dataset.mobileSrc
+      try { await image.decode() } catch {
+        if (image.hasAttribute('src') && !image.complete) {
+          await new Promise<void>(resolve => {
+            image.addEventListener('load', () => resolve(), { once: true })
+            image.addEventListener('error', () => resolve(), { once: true })
+          })
+        }
+      }
+    })).then(() => {
       window.clearTimeout(timeout)
       show()
     })
