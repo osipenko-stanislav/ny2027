@@ -9,7 +9,7 @@ type SceneObject = {
   transformOrigin: [number, number]
   clipIds: string[]
   placement?: { x: number; y: number; width: number; height: number }
-  asset?: { file: string }
+  asset?: { file: string; pixels?: [number, number] }
 }
 
 export type SceneManifest = {
