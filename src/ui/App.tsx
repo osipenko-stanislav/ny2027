@@ -122,11 +122,17 @@ export default function App() {
     const image = title.querySelector('img')
     let visible = false
     let played = false
+    let revealTimer: number | undefined
+    title.dataset.titleReveal = 'waiting'
     const start = () => {
+      window.clearTimeout(revealTimer)
       if (!visible || played || !image?.complete || !image.naturalWidth) return
-      played = true
-      title.dataset.titleReveal = 'playing'
-      observer.disconnect()
+      revealTimer = window.setTimeout(() => {
+        if (!visible || played) return
+        played = true
+        title.dataset.titleReveal = 'playing'
+        observer.disconnect()
+      }, 350)
     }
     const observer = new IntersectionObserver(entries => {
       visible = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .45)
@@ -134,7 +140,7 @@ export default function App() {
     }, { root: viewport, threshold: [.45] })
     observer.observe(title)
     image?.addEventListener('load', start)
-    return () => { observer.disconnect(); image?.removeEventListener('load', start) }
+    return () => { window.clearTimeout(revealTimer); observer.disconnect(); image?.removeEventListener('load', start) }
   }, [phase])
 
   useEffect(() => {
