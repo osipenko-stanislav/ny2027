@@ -7,6 +7,11 @@ import { LoginIntro } from './LoginIntro'
 import './login.css'
 
 const codeLength = 4
+const easterEggs: Record<string, string> = {
+  '2077': 'Проснись, самурай, нам город надо сжечь',
+  '2007': 'в порезанные джинсы и кеды не по лукбуку',
+  '1984': 'большой брат следит за тобой',
+}
 type Phase = 'type' | 'check' | 'ok' | 'no'
 
 export function Login({ onSuccess }: {
@@ -84,7 +89,7 @@ export function Login({ onSuccess }: {
       afterCheck(() => {
         playSound('error')
         if (failure instanceof ApiError && failure.status === 401) {
-          setError('Неверный код')
+          setError(easterEggs[value] ?? 'Неверный код')
           setPhase('no')
           timer.current = window.setTimeout(() => {
             setCode('')
