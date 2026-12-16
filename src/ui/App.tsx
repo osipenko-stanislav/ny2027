@@ -60,7 +60,7 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
         {selected && <TeamDrawer key={selected.id} teamId={selected.id} csrfToken={session.csrfToken} trigger={selected.trigger} onClose={() => setSelected(undefined)} onSaved={() => setSaveNotice(notice => notice + 1)} />}
       </Suspense>
       <div className="gift-progress-region" role="status" aria-live="polite">
-        <button type="button" className="gift-progress-pill" aria-haspopup="dialog" onClick={() => setShowFoundGifts(true)}>Подарки <span>{giftCount}/{giftTotal}</span></button>
+        <button type="button" className="ui-pill gift-progress-pill" aria-haspopup="dialog" onClick={() => setShowFoundGifts(true)}>Подарки <span>{giftCount}/{giftTotal}</span></button>
       </div>
       <Suspense fallback={null}>
         {showFoundGifts && <FoundGifts ids={foundGifts.filter(id => Object.prototype.hasOwnProperty.call(session.giftLabels, id))} onClose={() => setShowFoundGifts(false)} />}
