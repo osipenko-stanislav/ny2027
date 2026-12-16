@@ -95,3 +95,10 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   .map-viewport { contain: paint; }
   @keyframes scenario-enter { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* Reveal streamed illustrations without empty image outlines or transform conflicts. */
+.scene img[data-mobile-src] { opacity: 0; transition: opacity 240ms ease-out; }
+.scene img[data-mobile-src][data-loaded="true"] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .scene img[data-mobile-src] { transition: none; }
+}
