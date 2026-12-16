@@ -27,7 +27,9 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   .map-viewport [data-hover] { pointer-events: auto; }
 }
 .map-viewport [role="button"]:focus { outline: none; }
-.map-viewport [role="button"]:focus-visible > .scene-motion { filter: brightness(1.2) drop-shadow(0 0 6px #ffffff90); }
+@media (hover: hover) and (pointer: fine) {
+  .map-viewport [role="button"]:focus-visible > .scene-motion { filter: brightness(1.2) drop-shadow(0 0 6px #ffffff90); }
+}
 .scene [data-team-id] > .scene-motion {
   transition: opacity var(--motion-fast) var(--motion-out), scale var(--motion-press) var(--motion-press-ease, var(--motion-out));
 }
