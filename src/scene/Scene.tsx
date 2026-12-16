@@ -47,6 +47,17 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
     const images = Array.from(scene.querySelectorAll<HTMLImageElement>('img[data-mobile-src]'))
     let active = true
     let running = 0
+    const eviction = new Map<HTMLImageElement, number>()
+    const sourceFor = (image: HTMLImageElement) => {
+      const original = image.dataset.mobileSrc!
+      const pixels = Number(image.dataset.pixelWidth)
+      const height = Number(image.dataset.pixelHeight)
+      if (!pixels || !height || !/\.(webp|png)$/i.test(original)) return original
+      const rect = image.getBoundingClientRect()
+      const ratio = Math.max(rect.width / pixels, rect.height / height) * devicePixelRatio
+      const tier = mobile ? 'mobile/' : ratio <= .5 ? 'mobile/' : ratio <= .75 ? 'desktop/' : ''
+      return assetBase + tier + original.slice(assetBase.length)
+    }
     const queue = new Set<HTMLImageElement>()
     const pump = () => {
       while (active && running < (mobile ? 3 : 6) && queue.size) {
@@ -54,7 +65,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
         queue.delete(image)
         if (image.hasAttribute('src')) continue
         running++
-        image.src = image.dataset.mobileSrc!
+        image.src = sourceFor(image)
         void image.decode().catch(() => {}).finally(() => { running--; pump() })
       }
     }
@@ -65,7 +76,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
     for (const image of images) {
       const rect = image.getBoundingClientRect()
       if (rect.right > viewport.left && rect.left < viewport.right && rect.bottom > viewport.top && rect.top < viewport.bottom) {
-        image.src = image.dataset.mobileSrc!
+        image.src = sourceFor(image)
       }
     }
     const observer = new IntersectionObserver(entries => {
@@ -76,7 +87,21 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
       pump()
     }, { root: scene.parentElement, rootMargin: '350px' })
     images.forEach(image => observer.observe(image))
-    return () => { active = false; queue.clear(); observer.disconnect() }
+    const retention = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const image = entry.target as HTMLImageElement
+        window.clearTimeout(eviction.get(image))
+        eviction.delete(image)
+        if (!entry.isIntersecting) eviction.set(image, window.setTimeout(() => {
+          eviction.delete(image)
+          if (image.parentElement?.contains(document.activeElement)) return
+          queue.delete(image)
+          image.removeAttribute('src')
+        }, 20000))
+      }
+    }, { root: scene.parentElement, rootMargin: mobile ? '1000px' : '1800px' })
+    images.forEach(image => retention.observe(image))
+    return () => { active = false; queue.clear(); observer.disconnect(); retention.disconnect(); eviction.forEach(timer => window.clearTimeout(timer)) }
   }, [mobile, manifest, sceneRef])
   return (
     <div ref={sceneRef} className="scene" style={{
@@ -139,7 +164,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
               else event.currentTarget.click()
             } : undefined}
           >
-            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} data-mobile-src={assetBase + (mobile && /\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
+            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} data-mobile-src={assetBase + object.asset.file} data-pixel-width={object.asset.pixels?.[0]} data-pixel-height={object.asset.pixels?.[1]} onError={event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } alt="" draggable={false} decoding="async" />
           </div>
         )
         const clipped = (movingClip || localClip ? [] : object.clipIds).reduceRight(
