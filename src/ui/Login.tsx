@@ -50,23 +50,27 @@ export function Login({ onSuccess }: {
       const covered = Math.max(0, login.getBoundingClientRect().bottom - bottom)
       login.style.paddingBottom = covered ? `${covered}px` : ''
       const rect = input.getBoundingClientRect()
+      const errorRect = login.querySelector('#login-error')?.getBoundingClientRect()
+      const targetBottom = Math.max(rect.bottom, errorRect?.bottom ?? rect.bottom)
       const margin = Math.min(20, Math.max(0, (viewport.height - rect.height) / 2))
-      const below = rect.bottom + margin - bottom
+      const below = targetBottom + margin - bottom
       const above = rect.top - margin - viewport.offsetTop
       if (below > 0 || above < 0) login.scrollTop += below > 0 ? below : above
     }
 
+    const frame = window.requestAnimationFrame(revealCode)
     input.addEventListener('focus', revealCode)
     input.addEventListener('blur', revealCode)
     viewport.addEventListener('resize', revealCode)
     viewport.addEventListener('scroll', revealCode)
     return () => {
+      window.cancelAnimationFrame(frame)
       input.removeEventListener('focus', revealCode)
       input.removeEventListener('blur', revealCode)
       viewport.removeEventListener('resize', revealCode)
       viewport.removeEventListener('scroll', revealCode)
     }
-  }, [])
+  }, [error])
   const mounted = useRef(false)
   useEffect(() => {
     mounted.current = true
