@@ -9,6 +9,7 @@ import { MotionPlayground } from '../motion-playground/MotionPlayground'
 import { type Session } from '../teams/api'
 import { GiftDialog } from './GiftDialog'
 import { Login } from './Login'
+import { Reveal } from './LoginIntro'
 import { SaveToast } from './SaveToast'
 
 const FoundGifts = lazy(() => import('./FoundGifts').then(({ FoundGifts }) => ({ default: FoundGifts })))
@@ -172,8 +173,8 @@ export default function App() {
         <div className="telegram-sparkles" aria-hidden="true">
           {[1, 2, 3].map(index => <img key={index} src={assetBase + `0-2354-${index}.svg`} alt="" />)}
         </div>
-        <span key={phase === 'leaving' ? 'welcome' : manifest ? 'telegram' : 'connection'} style={{ animation: 'motion-fade-in var(--motion-swap) var(--motion-out) both' }}>
-          {phase === 'leaving' ? 'Добро пожаловать!' : manifest ? 'Принимаем телеграмму…' : 'Устанавливаем связь…'}
+        <span key={phase === 'leaving' ? 'welcome' : manifest ? 'telegram' : 'connection'}>
+          <Reveal text={phase === 'leaving' ? 'Добро пожаловать!' : manifest ? 'Принимаем телеграмму…' : 'Устанавливаем связь…'} delay={0} stagger={0.09} />
         </span>
         </div>
       </div> : <Login onSuccess={setSession} />}
