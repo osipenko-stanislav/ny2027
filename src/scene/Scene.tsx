@@ -59,7 +59,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
         const group = suspensionById.get(object.id)
         const giftId = group ? group.ids.find(id => giftLabels[id]) : giftLabels[object.id] && object.id
         const giftTrigger = giftId === object.id
-        const interactive = Boolean(teamId || giftTrigger)
+        const interactive = Boolean(teamId || giftTrigger || (motion && !giftId))
         function activate() {
           if (teamId) onOpenTeam?.(teamId)
           else if (giftId) onOpenGift(giftId)
@@ -83,7 +83,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
             }}
             role={interactive ? 'button' : undefined}
             tabIndex={interactive ? 0 : undefined}
-            aria-label={teamId ? `Открыть команду: ${object.name.replace(/^(Карточка •|Конверт •)\s*/, '')}` : giftLabels[object.id]}
+            aria-label={teamId ? `Открыть команду: ${object.name.replace(/^(Карточка •|Конверт •)\s*/, '')}` : giftLabels[object.id] ?? object.name}
             aria-hidden={!interactive}
             onClick={teamId || giftId ? event => {
               if (teamId || event.detail === 0) return activate()
@@ -94,7 +94,8 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
             onKeyDown={interactive ? event => {
               if (event.key !== 'Enter' && event.key !== ' ') return
               event.preventDefault()
-              activate()
+              if (teamId || giftId) activate()
+              else event.currentTarget.click()
             } : undefined}
           >
             <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={assetBase + object.asset.file} alt="" draggable={false} decoding="async" />

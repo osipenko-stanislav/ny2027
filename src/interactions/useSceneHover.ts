@@ -72,6 +72,7 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
     if (!viewport || !scene) return
     const finePointer = matchMedia('(any-hover: hover) and (any-pointer: fine)')
     const controllers = new Map<HTMLElement, SpringMotion>()
+    const tapResets = new Map<SpringMotion, number>()
     const members = new Map<SpringMotion, HTMLElement[]>()
     const inView = new Set<HTMLElement>()
     const updateVisibility = () => members.forEach((elements, controller) => {
@@ -199,11 +200,22 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
 
     function click(event: MouseEvent) {
       const element = event.target
-      if (!(element instanceof HTMLElement) || !element.matches('[data-hover]:not([data-team-id], [data-gift-id])')) return
+      if (!(element instanceof HTMLElement) || !element.matches('[data-hover]')) return
       const rect = scene!.getBoundingClientRect()
       const scale = rect.width / scene!.offsetWidth
-      if (hitsObject(element, (event.clientX - rect.left) / scale, (event.clientY - rect.top) / scale)) {
+      if (event.detail !== 0 && !hitsObject(element, (event.clientX - rect.left) / scale, (event.clientY - rect.top) / scale)) return
+      if (!element.dataset.teamId && !element.dataset.giftId) {
         playObjectClick(element.dataset.object!, element.dataset.motion)
+      }
+      if (!finePointer.matches || (event as PointerEvent).pointerType === 'touch' || event.detail === 0) {
+        const controller = controllerFor(element)
+        if (!controller) return
+        window.clearTimeout(tapResets.get(controller))
+        controller.setHovered(true)
+        tapResets.set(controller, window.setTimeout(() => {
+          tapResets.delete(controller)
+          if (element !== hovered && element !== focused) controller.setHovered(false)
+        }, 180))
       }
     }
 
@@ -235,6 +247,7 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
       motionVisibility.disconnect()
       document.removeEventListener('visibilitychange', updateVisibility)
       if (idleTask !== undefined) cancelIdleCallback(idleTask)
+      tapResets.forEach(timeout => window.clearTimeout(timeout))
       members.forEach((_, controller) => controller.dispose())
       viewport.removeEventListener('pointermove', move)
       viewport.removeEventListener('pointerleave', clear)

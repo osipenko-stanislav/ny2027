@@ -79,7 +79,7 @@
 }
 .login-art-piece, .login-stars, .login-bell-group { position: absolute; display: block; }
 .login-art-piece img { display: block; width: 100%; }
-@media (any-hover: hover) { .login-art-piece[data-reactive] { pointer-events: auto; } }
+.login-art-piece[data-reactive] { pointer-events: auto; }
 .login-stars { left: 23.2%; top: 2%; width: 171px; aspect-ratio: 171 / 240; }
 .star-main { width: 82%; left: 7.6%; top: 13.5%; }
 .star-left { width: 40%; left: 0; top: 18%; }

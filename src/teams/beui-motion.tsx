@@ -44,8 +44,12 @@ export function TooltipButton({ label, children, ...props }: ComponentProps<type
   const [instant, setInstant] = useState(false)
   return (
     <span className="td-tooltip-anchor"
-      onMouseEnter={() => { setInstant(false); setOpen(true) }}
-      onMouseLeave={() => setOpen(false)}>
+      onPointerEnter={event => {
+        if (event.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) return
+        setInstant(false)
+        setOpen(true)
+      }}
+      onPointerLeave={() => setOpen(false)}>
       <DrawerButton {...props} aria-label={label}
         onFocus={event => { if (event.currentTarget.matches(':focus-visible')) { setInstant(true); setOpen(true) } }}
         onBlur={() => setOpen(false)}

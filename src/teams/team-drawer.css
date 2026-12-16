@@ -154,12 +154,30 @@
 .td-confirm-scrim { position: absolute; inset: 0; background: #000b; display: grid; place-items: center; padding: 24px; }
 .td-confirm { background: #303030; border-radius: 16px; padding: 24px; max-width: 450px; }
 .td-confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 600px) {
-  .td-panel { --inset: 20px; --viewport-gap: 0px; border-radius: 0; }
-  .td-scroll-area { padding-bottom: 32px; }
+@media (max-width: 600px), (max-width: 900px) and (max-height: 500px) and (pointer: coarse) {
+  .td-layer { top: var(--td-viewport-top, 0px); bottom: auto; height: var(--td-viewport-height, 100%); }
+  .td-panel {
+    --inset: 20px;
+    --viewport-gap: 0px;
+    inset: max(12px, env(safe-area-inset-top)) 0 0;
+    width: 100%;
+    border-radius: 24px 24px 0 0;
+    touch-action: auto;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .td-sheet-handle { flex: 0 0 28px; display: grid; place-items: center; touch-action: none; cursor: grab; }
+  .td-sheet-handle::before { content: ''; width: 40px; height: 4px; background: #ffffff52; border-radius: 4px; }
+  .td-top-actions { flex: 0 0 auto; min-height: 48px; padding: 0 12px 0 var(--inset); }
+  .td-close-button, .td-icon-button { min-width: 44px; min-height: 44px; }
+  .td-edit-trigger, .td-tab, .td-section-heading { min-height: 44px; height: auto; }
+  .td-tab { padding: 8px 4px; }
+  .td-scroll-area { padding-top: 20px; padding-bottom: max(32px, env(safe-area-inset-bottom)); scroll-padding-block: 20px; }
   .td-edit-footer { padding-block: 12px max(12px, env(safe-area-inset-bottom)); }
+  .td-edit-footer .td-button { padding-inline: 8px; }
   .td-root-team-card { padding: 16px; }
   .td-ticket-title { margin-inline-start: 24px; }
+  .td-subteam-children { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .td-input-label, .td-textarea-label { transition: none; }

@@ -19,12 +19,21 @@ function Art({ name, file, motion }: { name: string; file: string; motion?: Moti
       controller.setHovered(true)
       playHover(motion, name)
     }
-    const click = () => playObjectClick(name, motion)
+    let tapReset: number | undefined
+    const click = (event: MouseEvent) => {
+      playObjectClick(name, motion)
+      if ((event as PointerEvent).pointerType === 'touch' || !matchMedia('(any-hover: hover)').matches) {
+        window.clearTimeout(tapReset)
+        controller.setHovered(true)
+        tapReset = window.setTimeout(() => controller.setHovered(false), 180)
+      }
+    }
     wrapper.addEventListener('click', click)
     const leave = () => controller.setHovered(false)
     wrapper.addEventListener('pointerenter', enter)
     wrapper.addEventListener('pointerleave', leave)
     return () => {
+      window.clearTimeout(tapReset)
       wrapper.removeEventListener('click', click)
       wrapper.removeEventListener('pointerenter', enter)
       wrapper.removeEventListener('pointerleave', leave)

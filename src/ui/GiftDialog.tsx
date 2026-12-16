@@ -4,6 +4,45 @@ import { reducedMotionQuery } from '../motion/tokens'
 import { getGift, type Gift } from '../teams/api'
 import './gift-dialog.css'
 
+function GiftCode({ code }: { code: string }) {
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const value = useRef<HTMLElement>(null)
+  const reset = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(reset.current), [])
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code)
+      if (!value.current) return
+      setState('copied')
+      playSound('select')
+      window.clearTimeout(reset.current)
+      reset.current = window.setTimeout(() => setState('idle'), 1800)
+    } catch {
+      if (!value.current) return
+      window.clearTimeout(reset.current)
+      setState('failed')
+      window.getSelection()?.selectAllChildren(value.current)
+    }
+  }
+
+  return <>
+    <div className="gift-code">
+      <strong ref={value}>{code}</strong>
+      <button className="gift-copy" type="button" aria-label="Скопировать промокод"
+        title={state === 'copied' ? 'Скопировано' : 'Скопировать промокод'} onClick={copy}>
+        {state === 'copied'
+          ? <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 10l5 5 9-10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          : <img src="/assets/gift-copy.svg" width="20" height="20" alt="" />}
+      </button>
+      {state === 'copied' && <span className="gift-copy-status">Промокод скопирован</span>}
+    </div>
+    {state === 'failed' && <small className="gift-copy-error">Не удалось скопировать. Скопируй код вручную.</small>}
+  </>
+}
+
 export function GiftDialog({ id, onClose }: { id: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const closing = useRef(false)
@@ -90,7 +129,7 @@ export function GiftDialog({ id, onClose }: { id: string; onClose: () => void })
         <div className="gift-ticket" role="status" aria-atomic="true">
           {gift ? <>
             <p>{gift.description}</p>
-            <strong>{gift.code}</strong>
+            <GiftCode code={gift.code} />
           </> : failed ? 'Не удалось загрузить подарок' : 'Загружаем подарок…'}
         </div>
         {failed ? (

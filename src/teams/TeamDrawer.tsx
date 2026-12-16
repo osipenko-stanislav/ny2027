@@ -18,6 +18,7 @@ type FieldErrors = Record<string, string>
 
 const drawerAsset = '/assets/team-drawer/'
 const drawerOffscreen = '100%'
+const sheetQuery = '(max-width: 600px), (max-width: 900px) and (max-height: 500px) and (pointer: coarse)'
 
 function drawerTransform({ x }: { x?: string | number }, transform: string) {
   // On desktop the panel also has a gap between its right edge and the viewport.
@@ -536,6 +537,36 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
   const confirmTrigger = useRef<HTMLElement | null>(null)
   const reduce = useReducedMotion()
   const dragControls = useDragControls()
+  const [compact, setCompact] = useState(() => matchMedia(sheetQuery).matches)
+  useEffect(() => {
+    const query = matchMedia(sheetQuery)
+    const update = () => setCompact(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  useEffect(() => {
+    const viewport = window.visualViewport
+    const layer = panelRef.current?.parentElement
+    if (!compact || !viewport || !layer) return
+    // Keep the footer above the software keyboard without constraining browser zoom.
+    const reset = () => {
+      layer.style.removeProperty('--td-viewport-height')
+      layer.style.removeProperty('--td-viewport-top')
+    }
+    const resize = () => {
+      if (viewport.scale !== 1) return reset()
+      layer.style.setProperty('--td-viewport-height', `${viewport.height}px`)
+      layer.style.setProperty('--td-viewport-top', `${viewport.offsetTop}px`)
+    }
+    resize()
+    viewport.addEventListener('resize', resize)
+    viewport.addEventListener('scroll', resize)
+    return () => {
+      viewport.removeEventListener('resize', resize)
+      viewport.removeEventListener('scroll', resize)
+      reset()
+    }
+  }, [compact])
   const [record, setRecord] = useState<TeamRecord>()
   const [draft, setDraft] = useState<Team>()
   const [activeTab, setActiveTab] = useState<DrawerTab>('about')
@@ -733,25 +764,30 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
       {!closing && <motion.section key="panel" layoutRoot
         className={`td-panel${editing ? ' is-editing' : ''}`}
         ref={panelRef}
-        transformTemplate={drawerTransform}
-        initial={reduce ? { opacity: 0, x: 0 } : { x: drawerOffscreen }}
-        animate={{ opacity: 1, x: 0 }}
-        exit={reduce ? { opacity: 0, transition: { duration: 0.15, ease: easeOut } } : { x: drawerOffscreen, transition: slideOut }}
+        transformTemplate={compact ? undefined : drawerTransform}
+        initial={reduce ? { opacity: 0, x: 0, y: 0 } : compact ? { y: drawerOffscreen } : { x: drawerOffscreen }}
+        animate={{ opacity: 1, x: 0, y: 0 }}
+        exit={reduce ? { opacity: 0, transition: { duration: 0.15, ease: easeOut } } : compact ? { y: drawerOffscreen, transition: slideOut } : { x: drawerOffscreen, transition: slideOut }}
         transition={reduce ? { duration: 0.2, ease: easeOut } : slideIn}
-        drag={reduce || confirmAction || saving ? false : 'x'}
+        drag={confirmAction || saving ? false : compact ? 'y' : 'x'}
         dragControls={dragControls}
         dragListener={false}
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={{ left: 0.04, right: 1 }}
+        dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+        dragElastic={reduce ? 0 : compact ? { top: 0.04, bottom: 1 } : { left: 0.04, right: 1 }}
         dragMomentum={false}
         dragTransition={{ bounceStiffness: layoutSpring.stiffness, bounceDamping: layoutSpring.damping }}
         onPointerDown={event => {
+          if (compact) return
           if (reduce || confirmAction || saving || event.pointerType === 'mouse') return
           if (event.target instanceof Element && event.target.closest('input, textarea, select, button, a, [contenteditable], [role="slider"]')) return
           dragControls.start(event)
         }}
         onDragEnd={(_, info) => {
-          if (info.velocity.x > 500 || info.offset.x > (panelRef.current?.offsetWidth ?? 320) * 0.35) requestClose()
+          const offset = compact ? info.offset.y : info.offset.x
+          const velocity = compact ? info.velocity.y : info.velocity.x
+          const size = compact ? panelRef.current?.offsetHeight : panelRef.current?.offsetWidth
+          const fastSwipe = velocity > 500 && (!compact || offset > 12)
+          if (fastSwipe || offset > (size ?? 320) * (compact ? 0.25 : 0.35)) requestClose()
         }}
         role="dialog"
         aria-modal="true"
@@ -764,6 +800,11 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
         onKeyDown={onPanelKeyDown}
         tabIndex={-1}
       >
+        {compact && <div className="td-sheet-handle" aria-hidden="true"
+          onPointerDown={event => {
+            if (confirmAction || saving || !event.isPrimary || event.button !== 0) return
+            dragControls.start(event)
+          }} />}
         <div className="td-top-actions" inert={Boolean(confirmAction)}>
           {!editing && record && <DrawerButton className="td-edit-trigger" type="button" onClick={beginEdit}>Редактировать</DrawerButton>}
           <DrawerButton className="td-close-button" type="button" aria-label="Закрыть" onClick={requestClose}>

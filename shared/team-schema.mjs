@@ -1,8 +1,7 @@
 import { z } from 'zod'
-import { isInfoOnlyTeam } from './team-map.mjs'
 
 const plainText = z.string().max(20000)
-const user = z.string().trim().min(1, 'Укажите аккаунт').max(64)
+const user = z.string().trim().max(64)
 const leaderFields = {
   leaderName: z.string().max(160),
   role: z.string().max(160),
@@ -28,7 +27,6 @@ export const teamSchema = z.object({
   id: z.string().min(1).max(80),
   name: z.string().trim().min(1).max(160),
   ...leaderFields,
-  user: z.string().trim().max(64),
   about: plainText,
   requests: plainText,
   superpower: plainText,
@@ -37,9 +35,6 @@ export const teamSchema = z.object({
   children: z.array(teamNodeSchema).max(100),
   achievements: z.array(achievementSchema).max(250),
 }).strict().superRefine((team, context) => {
-  if (!isInfoOnlyTeam(team.id) && !team.user) {
-    context.addIssue({ code: z.ZodIssueCode.custom, path: ['user'], message: 'Укажите аккаунт' })
-  }
   const visit = (nodes, level, path) => {
     for (const [index, node] of nodes.entries()) {
       const nodePath = [...path, index]

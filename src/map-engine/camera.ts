@@ -5,8 +5,9 @@ export type Viewport = { width: number; height: number }
 
 export function viewportScale(viewport: Viewport, world: Viewport): number {
   const cover = Math.max(viewport.width / world.width, viewport.height / world.height)
-  const preferred = viewport.width < viewport.height
-    ? mapConfig.camera.portraitScale
+  const preferred = viewport.width <= mapConfig.camera.compactWidth
+    ? Math.min(mapConfig.camera.portraitScale,
+      (viewport.width - mapConfig.camera.compactGutter) / mapConfig.camera.titleWidth)
     : mapConfig.camera.desktopScale
   return Math.max(preferred, cover * 1.08)
 }

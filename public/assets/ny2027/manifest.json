@@ -2029,7 +2029,7 @@
     },
     {
       "id": "0:1551",
-      "name": "Слой иллюстрации · 01",
+      "name": "Декор • зеркало",
       "type": "RECTANGLE",
       "zOrder": [
         14,
@@ -2069,18 +2069,18 @@
       "hover": true,
       "placement": {
         "x": 0.50146484375,
-        "y": -0.421875,
+        "y": 3.4593131188118775,
         "width": 370.5,
-        "height": 289.0
+        "height": 281.23762376237624
       },
       "asset": {
-        "format": "webp",
+        "format": "png",
         "pixels": [
-          741,
-          578
+          303,
+          230
         ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1551.webp"
+        "pixelsPerWorldUnit": 0.8178137651821862,
+        "file": "mirror.png"
       },
       "transformOrigin": [
         0,
@@ -2709,7 +2709,7 @@
     },
     {
       "id": "0:1656",
-      "name": "Заголовок новогоднего бала",
+      "name": "Бюро находок Центрального университета",
       "type": "FRAME",
       "zOrder": [
         20
