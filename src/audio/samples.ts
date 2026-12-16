@@ -8,11 +8,25 @@ const levels = {
 type Sample = keyof typeof levels
 const buffers = new Map<Sample, AudioBuffer>()
 
+const pending = new Map<Sample, Promise<void>>()
+function loadSample(context: AudioContext, name: Sample) {
+  if (buffers.has(name)) return Promise.resolve()
+  const existing = pending.get(name)
+  if (existing) return existing
+  const task = fetch('/audio/' + name + '.mp3').then(async response => {
+    if (response.ok) buffers.set(name, await context.decodeAudioData(await response.arrayBuffer()))
+  }).catch(() => {}).finally(() => { pending.delete(name) })
+  pending.set(name, task)
+  return task
+}
 export function prepareSamples(context: AudioContext) {
-  for (const name of Object.keys(levels) as Sample[]) {
-    void fetch('/audio/' + name + '.mp3').then(async response => {
-      if (response.ok) buffers.set(name, await context.decodeAudioData(await response.arrayBuffer()))
-    }).catch(() => { /* Keep the synthesized fallback for unavailable clips. */ })
+  void loadSample(context, 'ticket')
+  void loadSample(context, 'paper')
+}
+export async function prepareMapSamples(context: AudioContext) {
+  const names = Object.keys(levels) as Sample[]
+  for (let i = 0; i < names.length; i += 2) {
+    await Promise.all(names.slice(i, i + 2).map(name => loadSample(context, name)))
   }
 }
 
@@ -54,7 +68,7 @@ export function stopSamples(context: AudioContext) {
 
 export function playSample(context: AudioContext, master: GainNode, name: Sample, clicked = false) {
   const buffer = buffers.get(name)
-  if (!buffer) return 0
+  if (!buffer) { void loadSample(context, name); return 0 }
   const now = context.currentTime
   const isGift = name === 'gift'
   if (isGift) {
