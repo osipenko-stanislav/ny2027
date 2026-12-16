@@ -43,7 +43,9 @@ function GiftCode({ code }: { code: string }) {
   </>
 }
 
-export function GiftDialog({ id, onClose }: { id: string; onClose: () => void }) {
+export function GiftDialog({ id, onClose, onFound }: { id: string; onClose: () => void; onFound: (id: string) => void }) {
+  const foundCallback = useRef(onFound)
+  foundCallback.current = onFound
   const dialog = useRef<HTMLDialogElement>(null)
   const closing = useRef(false)
   const drag = useRef<{ pointer: number; y: number } | null>(null)
@@ -69,6 +71,7 @@ export function GiftDialog({ id, onClose }: { id: string; onClose: () => void })
       if (controller.signal.aborted || closing.current) return
       playSound('gift')
       setGift(value)
+      foundCallback.current(id)
     }).catch(() => {
       if (controller.signal.aborted || closing.current) return
       playSound('error')
