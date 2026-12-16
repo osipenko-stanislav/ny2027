@@ -33,6 +33,7 @@ export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => voi
   useLayoutEffect(() => {
     const node = dialog.current!
     node.showModal()
+    node.focus({ preventScroll: true })
     playSound('drawer')
     return () => node.close()
   }, [])
@@ -52,7 +53,7 @@ export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => voi
     })()
     return () => controller.abort()
   }, [ids, attempt])
-  return <dialog ref={dialog} className="found-gifts-dialog td-layer" aria-labelledby="found-gifts-title"
+  return <dialog ref={dialog} tabIndex={-1} className="found-gifts-dialog td-layer" aria-labelledby="found-gifts-title"
     onCancel={event => { event.preventDefault(); dismiss() }}
     onClick={event => { if (event.target === event.currentTarget) dismiss() }}>
     <AnimatePresence onExitComplete={onClose}>
