@@ -81,6 +81,8 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
         const movingClip = motion?.type === 'ornament' && object.clipIds.length === 1
           ? manifest.clips[object.clipIds[0]]
           : undefined
+        const localClip = mobile && !movingClip && object.clipIds.length === 1
+          ? localClipPolygon(manifest.clips[object.clipIds[0]], object) : undefined
         const placed = (
           <div
             className="scene-placement"
@@ -92,6 +94,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
             data-matrix={motion ? `matrix(${object.transform.join(', ')})` : undefined}
             style={{
               left: x, top: y, width, height,
+              clipPath: localClip,
               transformOrigin: `${originX - x}px ${originY - y}px`,
               transform: `matrix(${a}, ${b}, ${c}, ${d}, ${left}, ${top})`,
             }}
@@ -112,10 +115,10 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
               else event.currentTarget.click()
             } : undefined}
           >
-            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (/\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (!image.src.endsWith(original)) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
+            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (/\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
           </div>
         )
-        const clipped = (movingClip ? [] : object.clipIds).reduceRight(
+        const clipped = (movingClip || localClip ? [] : object.clipIds).reduceRight(
           (child, id) => <div className="scene-clip" style={{ clipPath: clipPolygon(manifest.clips[id]) }}>{child}</div>,
           placed,
         )
