@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { playObjectClick, playSound } from '../audio/player'
 import { SoundToggle } from './SoundToggle'
 import { Scene } from '../scene/Scene'
-import { loadManifest, type SceneManifest } from '../scene/manifest'
+import { assetBase, loadManifest, type SceneManifest } from '../scene/manifest'
 import { useMapDrag } from '../interactions/useMapDrag'
 import { useSceneHover } from '../interactions/useSceneHover'
 import { MotionPlayground } from '../motion-playground/MotionPlayground'
@@ -73,12 +73,16 @@ export default function App() {
       setPhase('leaving')
     }
     // An unresponsive illustration must not keep an authenticated visitor on the login screen.
-    const timeout = window.setTimeout(show, 1500)
-    Promise.allSettled(visible.map(image => image.decode())).then(() => {
-      window.clearTimeout(timeout)
-      show()
+    const started = performance.now()
+    let minimum: number | undefined
+    const timeout = window.setTimeout(show, 10000)
+    Promise.allSettled(visible.map(image => {
+      if (!image.hasAttribute('src') && image.dataset.mobileSrc) image.src = image.dataset.mobileSrc
+      return image.decode()
+    })).then(() => {
+      minimum = window.setTimeout(show, Math.max(0, 4000 - (performance.now() - started)))
     })
-    return () => { active = false; window.clearTimeout(timeout) }
+    return () => { active = false; window.clearTimeout(timeout); window.clearTimeout(minimum) }
   }, [manifest])
 
   // Keep navigation functional if a browser cancels CSS animations.
@@ -121,10 +125,15 @@ export default function App() {
         playSound('arrival')
         setPhase(current => current === 'leaving' ? 'arriving' : current)
       }}>
-      {session ? <div role="status" aria-live="polite" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center', fontFamily: 'Graphik, system-ui, sans-serif', fontSize: 16 }}>
+      {session ? <div role="status" aria-live="polite" className="telegram-loader">
+        <div className="telegram-loader-content">
+        <div className="telegram-sparkles" aria-hidden="true">
+          {[0, 1, 2].map(index => <img key={index} src={assetBase + '0-1918.svg'} alt="" />)}
+        </div>
         <span key={phase === 'leaving' ? 'welcome' : manifest ? 'telegram' : 'connection'} style={{ animation: 'motion-fade-in var(--motion-swap) var(--motion-out) both' }}>
           {phase === 'leaving' ? 'Добро пожаловать!' : manifest ? 'Принимаем телеграмму…' : 'Устанавливаем связь…'}
         </span>
+        </div>
       </div> : <Login onSuccess={setSession} />}
     </div>}
   </>
