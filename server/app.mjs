@@ -259,7 +259,7 @@ export function createApp({
 
   if (staticDir) {
     app.register(fastifyStatic, {
-      root: staticDir, prefix: '/',
+      root: staticDir, prefix: '/', preCompressed: true,
       setHeaders(response, filename) {
         const relative = path.relative(staticDir, filename).split(path.sep).join('/')
         if (relative.startsWith('assets/ny2027/')) {
