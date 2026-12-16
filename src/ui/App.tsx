@@ -6,7 +6,7 @@ import { loadManifest, type SceneManifest } from '../scene/manifest'
 import { useMapDrag } from '../interactions/useMapDrag'
 import { useSceneHover } from '../interactions/useSceneHover'
 import { MotionPlayground } from '../motion-playground/MotionPlayground'
-import { getSession, type Session } from '../teams/api'
+import { type Session } from '../teams/api'
 import { GiftDialog } from './GiftDialog'
 import { Login } from './Login'
 import { SaveToast } from './SaveToast'
@@ -93,17 +93,6 @@ export default function App() {
   useEffect(() => {
     if (phase === 'entered') destination.current?.querySelector<HTMLElement>('.map-viewport')?.focus({ preventScroll: true })
   }, [phase])
-
-  useEffect(() => {
-    // A mobile browser can reload the tab while rendering the scene.
-    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-    if (navigation?.type !== 'reload') return
-    const controller = new AbortController()
-    getSession(controller.signal).then(current => {
-      if (current.authenticated && !controller.signal.aborted) setSession(previous => previous ?? current)
-    }).catch(() => { /* Keep manual sign-in available if the session check fails. */ })
-    return () => controller.abort()
-  }, [])
 
   useEffect(() => {
     if (!session) return
