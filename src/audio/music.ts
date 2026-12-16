@@ -1,4 +1,4 @@
-const backgroundLufs = -53.5
+const backgroundLufs = -53.5 + 20 * Math.log10(1.15)
 const tracks = [
   { url: new URL('../../music/Winter Syncopation.mp3', import.meta.url).href, lufs: -15 },
   { url: new URL("../../music/Moscow New Year's Eve.mp3", import.meta.url).href, lufs: -15.5 },
