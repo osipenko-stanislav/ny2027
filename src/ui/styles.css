@@ -93,6 +93,5 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   }
   .scenario-screen[data-phase="arriving"] [data-object="0:1656"]::after { content: none; }
   .map-viewport { contain: paint; }
-  .scene-placement { content-visibility: auto; }
   @keyframes scenario-enter { from { opacity: 0; } to { opacity: 1; } }
 }
