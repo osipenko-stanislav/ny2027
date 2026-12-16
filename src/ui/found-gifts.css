@@ -4,19 +4,17 @@
 .found-gifts-heading h1 { margin: 0; font: 600 24px/29px Graphik, sans-serif; }
 .found-gifts-list { display: flex; flex-direction: column; gap: 12px; }
 .found-gift-item { display: grid; gap: 12px; }
-.found-gift-item p, .found-gifts-empty { margin: 0; font: 400 16px/22px Graphik, sans-serif; overflow-wrap: anywhere; }
+.found-gift-item p, .found-gifts-empty { margin: 0; font: 400 16px/19px Graphik, sans-serif; overflow-wrap: anywhere; }
 .found-gift-item .gift-code { min-width: 0; overflow-wrap: anywhere; }
-.found-gifts-panel { animation: found-gifts-in 220ms ease-out both; }
-@keyframes found-gifts-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-@media (max-width: 600px), (max-width: 900px) and (max-height: 500px) and (pointer: coarse) {
-  @keyframes found-gifts-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-  .found-gifts-heading h1 { font-size: 20px; line-height: 24px; }
-}
-@media (prefers-reduced-motion: reduce) { .found-gifts-panel { animation: none; } }
 
+@media (max-width: 600px), (max-width: 900px) and (max-height: 500px) and (pointer: coarse) {
+
+
+}
+@media (prefers-reduced-motion: reduce) { 
 .found-gifts-dialog .found-gift-item { padding: 16px; border-radius: 16px; gap: 12px; }
 .found-gifts-dialog .gift-code { box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 0 0 0 12px; border: 1px solid #454545; border-radius: 8px; min-height: 48px; }
-.found-gifts-dialog .gift-code strong { color: #f2364f; text-shadow: 0 0 64px #f2364f80; flex: 1; text-align: left; font: 500 16px/22px Graphik, sans-serif; overflow-wrap: anywhere; }
+.found-gifts-dialog .gift-code strong { color: var(--accent); text-shadow: 0 0 64px #f2364f80; flex: 1; text-align: left; font: 500 16px/22px Graphik, sans-serif; overflow-wrap: anywhere; }
 .found-gifts-dialog .gift-copy { flex: 0 0 46px; width: 46px; height: 46px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; appearance: none; cursor: pointer; }
 .found-gifts-dialog .gift-copy:focus-visible { outline: 2px solid #f2364f; outline-offset: -2px; }
 .found-gifts-dialog .gift-copy:active { background: #ffffff14; }
