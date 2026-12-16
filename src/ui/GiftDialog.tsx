@@ -86,7 +86,7 @@ export function GiftDialog({ id, onClose }: { id: string; onClose: () => void })
         <button type="button" className="gift-close" aria-label="Закрыть" onClick={dismiss}>
           <img src="/assets/team-drawer/close.svg" width="24" height="24" alt="" />
         </button>
-        <h2 id="gift-heading">Отлично, ты нашел промокод!</h2>
+        <h2 id="gift-heading">Промокод найден!</h2>
         <div className="gift-ticket" role="status" aria-atomic="true">
           {gift ? <>
             <p>{gift.description}</p>
