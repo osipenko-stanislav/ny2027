@@ -76,27 +76,12 @@ export function TooltipButton({ label, children, ...props }: ComponentProps<type
 }
 
 export function Disclosure({ open, children }: { open: boolean; children: ReactNode }) {
-  const inner = useRef<HTMLDivElement>(null)
-  const [height, setHeight] = useState(0)
-  const reduce = useReducedMotion()
-  useLayoutEffect(() => {
-    const node = inner.current!
-    const measure = () => setHeight(node.offsetHeight)
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
   return (
-    <motion.div className="motion-disclosure" data-open={open} inert={!open}
-      initial={false} layout={!reduce} transition={{ layout: layoutSpring }}
-      style={{ height: open ? height || 'auto' : 1, originY: 0 }}>
-      <motion.div ref={inner} layout={reduce ? false : 'position'} style={{ originY: 0 }} initial={false}
-        animate={{ opacity: open ? 1 : 0 }}
-        transition={{ opacity: open ? contentIn : contentOut, layout: layoutSpring }}>
-        {children}
-      </motion.div>
-    </motion.div>
+    <div className="motion-disclosure" data-open={open} inert={!open}>
+      <div className="motion-disclosure-inner">
+        <div>{children}</div>
+      </div>
+    </div>
   )
 }
 
