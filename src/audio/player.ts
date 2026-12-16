@@ -1,6 +1,6 @@
 import { createMusic } from './music'
 import { suspensionById } from '../motion/presets'
-import { objectSample, playSample, prepareSamples, prepareMapSamples, stopSamples } from './samples'
+import { objectSample, playSample, prepareSamples, stopSamples } from './samples'
 import {
   crinkleSound, glintSound, glassesSound,
   bellSound, chimeSound, closeSound, errorSound, openSound, revealSound, selectSound,
@@ -38,11 +38,6 @@ let effects: GainNode | undefined
 let music: ReturnType<typeof createMusic> | undefined
 let nextHover = 0
 
-let mapReady = false
-export function prepareMapAudio() {
-  mapReady = true
-  if (context && enabled) void prepareMapSamples(context)
-}
 export function syncMusicVisibility() {
   if (document.hidden || !enabled) music?.pause()
   else music?.resume()
@@ -64,7 +59,6 @@ export function unlockAudio() {
       effects.gain.value = 10 ** (3 / 20) // +3 dB for synthesized and recorded effects
       effects.connect(master)
       prepareSamples(context)
-      if (mapReady) void prepareMapSamples(context)
       music = createMusic(context, master)
     }
     if (context.state !== 'running') void context.resume().catch(() => {})
