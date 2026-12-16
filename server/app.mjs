@@ -258,7 +258,20 @@ export function createApp({
   })
 
   if (staticDir) {
-    app.register(fastifyStatic, { root: staticDir, prefix: '/' })
+    app.register(fastifyStatic, {
+      root: staticDir, prefix: '/',
+      setHeaders(response, filename) {
+        const relative = path.relative(staticDir, filename).split(path.sep).join('/')
+        if (relative.startsWith('assets/ny2027/')) {
+          // Protected map assets must never enter a shared cache.
+          response.setHeader('Cache-Control', 'private, no-cache')
+        } else if (/^assets\/[^/]+-[A-Za-z0-9_-]{8,}\.[^/]+$/.test(relative)) {
+          response.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+        } else {
+          response.setHeader('Cache-Control', 'no-cache')
+        }
+      },
+    })
     app.setNotFoundHandler((request, reply) => {
       if (request.method === 'GET' && !request.url.startsWith('/api/')) return reply.sendFile('index.html')
       return reply.code(404).send({ error: 'not_found' })
