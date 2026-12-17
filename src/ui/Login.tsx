@@ -1,3 +1,4 @@
+import { nonBreakingText } from '../../shared/typography.mjs'
 import { playSound } from '../audio/player'
 import { useEffect, useId, useRef, useState } from 'react'
 import { ApiError, signIn, type Session } from '../teams/api'
@@ -187,7 +188,7 @@ export function Login({ onSuccess }: {
                 </>}
               </span>
             </div>
-            {error && <p id="login-error" role="alert">{error}</p>}
+            {error && <p id="login-error" role="alert">{nonBreakingText(error)}</p>}
             {phase === 'type' && code.length === codeLength && <button type="submit">Повторить вход</button>}
           </form>
         </div>
