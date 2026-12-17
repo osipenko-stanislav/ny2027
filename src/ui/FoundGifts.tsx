@@ -38,7 +38,7 @@ export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => voi
     if (!ready) return
     panel.current?.focus({ preventScroll: true })
     playSound('drawer')
-  }, [ready]
+  }, [ready])
   useEffect(() => {
     const controller = new AbortController()
     void (async () => {
