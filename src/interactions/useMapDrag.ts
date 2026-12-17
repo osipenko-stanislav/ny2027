@@ -192,6 +192,13 @@ export function useMapDrag(
       if (reducedMotion.matches) stopMomentum()
     }
 
+    function recenter() {
+      cancelGesture()
+      stopMomentum()
+      camera = { x: world.width / 2, y: world.height / 2, scale: viewportScale(viewport, world) }
+      paint()
+    }
+    el.addEventListener('map-recenter', recenter)
     paint()
     const observer = new ResizeObserver(resize)
     observer.observe(el)
@@ -208,6 +215,7 @@ export function useMapDrag(
     window.addEventListener('blur', onBlur)
     reducedMotion.addEventListener('change', onMotionPreferenceChange)
     return () => {
+      el.removeEventListener('map-recenter', recenter)
       observer.disconnect()
       cancelAnimationFrame(frame)
       cancelGesture()
