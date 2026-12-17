@@ -5,14 +5,16 @@ import { motion, AnimatePresence, useReducedMotion, useDragControls } from 'moti
 import { slideIn, slideOut, easeOut, layoutSpring } from '../motion/tokens'
 import { DrawerButton } from '../teams/beui-motion'
 import { playSound } from '../audio/player'
-import { getGift, type Gift } from '../teams/api'
+import { cachedGift, getGift, type Gift } from '../teams/api'
 import { GiftCode } from './GiftDialog'
 import '../teams/team-drawer.css'
 import './found-gifts.css'
 
 export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => void }) {
   const trigger = useRef(document.activeElement as HTMLElement | null)
-  const [items, setItems] = useState<Record<string, Gift>>({})
+  const [items, setItems] = useState<Record<string, Gift>>(() => Object.fromEntries(ids.flatMap(id => { const gift = cachedGift(id); return gift ? [[id, gift] as const] : [] })))
+  const [ready, setReady] = useState(() => ids.every(id => Boolean(cachedGift(id))))
+  const stableIds = useRef(ids).current
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [closing, setClosing] = useState(false)
@@ -33,27 +35,29 @@ export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => voi
     return () => media.removeEventListener('change', update)
   }, [])
   useLayoutEffect(() => {
+    if (!ready) return
     panel.current?.focus({ preventScroll: true })
     playSound('drawer')
-  }, [])
+  }, [ready]
   useEffect(() => {
     const controller = new AbortController()
-    setFailed(false)
     void (async () => {
       const loaded: Record<string, Gift> = {}
-      for (const id of ids) {
-        try {
-          const gift = await getGift(id, controller.signal)
-          if (!controller.signal.aborted) loaded[id] = gift
-        } catch {
-          if (controller.signal.aborted) return
-          setFailed(true)
-        }
+      let failed = false
+      for (let i = 0; i < stableIds.length; i += 4) {
+        await Promise.all(stableIds.slice(i, i + 4).map(async id => {
+          try { loaded[id] = await getGift(id, controller.signal) }
+          catch { failed = true }
+        }))
+        if (controller.signal.aborted) return
       }
-      if (!controller.signal.aborted) setItems(previous => ({ ...previous, ...loaded }))
+      setItems(previous => ({ ...previous, ...loaded }))
+      setFailed(failed)
+      setReady(true)
     })()
     return () => controller.abort()
-  }, [ids, attempt])
+  }, [stableIds, attempt])
+  if (!ready) return null
   return createPortal(<div className="td-layer found-gifts-dialog">
     <AnimatePresence onExitComplete={() => { onClose(); trigger.current?.focus({ preventScroll: true }) }}>
     {!closing && <motion.button key="backdrop" className="td-backdrop" type="button" aria-label="Закрыть" tabIndex={-1} onClick={dismiss}
