@@ -53,7 +53,11 @@
   gap: 12px;
   font: var(--ui-heading);
   overflow-wrap: anywhere;
-  background: url('/assets/gift-ticket.svg') center / 100% 100% no-repeat;
+  background: var(--ui-card);
+  border-radius: var(--ui-card-radius);
+  align-items: stretch;
+  padding: 16px;
+  min-height: 0;
 }
 .gift-ticket p { margin: 0; text-wrap: balance; }
 .gift-ticket strong { font-weight: inherit; color: var(--ui-accent); text-shadow: 0 0 64px var(--ui-accent-glow); }
@@ -143,3 +147,9 @@
 
 .gift-action { display:flex; align-items:center; justify-content:center; gap:8px; }
 .gift-action svg { flex:none; }
+
+.gift-ticket .gift-code { box-sizing: border-box; justify-content: space-between; gap: 12px; padding: 0 0 0 12px; border: 1px solid var(--ui-border); border-radius: var(--ui-control-radius); min-height: 48px; }
+.gift-ticket .gift-code strong { flex: 1; text-align: left; overflow-wrap: anywhere; }
+.gift-ticket .gift-copy { flex: 0 0 46px; height: 46px; }
+.gift-ticket .gift-action { margin-top: 0; }
+.gift-ticket p { text-align: left; font: var(--ui-body); text-wrap: initial; }
