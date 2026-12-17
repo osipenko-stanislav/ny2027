@@ -6,6 +6,13 @@ import { reducedMotionQuery } from '../motion/tokens'
 import { cachedGift, getGift, type Gift } from '../teams/api'
 import './gift-dialog.css'
 
+export function GiftIcon() {
+  return <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="8" width="18" height="4" rx="1" />
+    <path d="M5 12v9h14v-9M12 8v13M12 8H8.5A2.5 2.5 0 1 1 11 5.5L12 8Zm0 0h3.5A2.5 2.5 0 1 0 13 5.5L12 8Z" />
+  </svg>
+}
+
 export function GiftCode({ code }: { code: string }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const value = useRef<HTMLElement>(null)
@@ -159,7 +166,7 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
             setAttempt(value => value + 1)
           }}>Повторить</button>
         ) : (
-          <button className="gift-action" type="button" disabled>Забрать подарок</button>
+          <button className="gift-action" type="button" disabled><GiftIcon />Забрать подарок</button>
         )}
       </div>
     </dialog>
