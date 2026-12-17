@@ -140,3 +140,6 @@
 
 .gift-dialog:focus, .found-gifts-dialog:focus { outline: none; }
 .gift-close { width: 44px; height: 44px; place-items: center; }
+
+.gift-action { display:flex; align-items:center; justify-content:center; gap:8px; }
+.gift-action svg { flex:none; }
