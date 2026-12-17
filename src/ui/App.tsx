@@ -57,7 +57,7 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
         <Scene sceneRef={sceneRef} manifest={manifest} giftLabels={session.giftLabels}
           onOpenGift={openGift} onOpenTeam={openTeam} />
       </main>
-      {giftId && <GiftDialog id={giftId} onClose={closeGift} onFound={id => setFoundGifts(previous => previous.includes(id) ? previous : [...previous, id])} />}
+      {giftId && <GiftDialog id={giftId} alreadyFound={foundGifts.includes(giftId)} onClose={closeGift} onFound={id => setFoundGifts(previous => previous.includes(id) ? previous : [...previous, id])} />}
       <Suspense fallback={null}>
         {selected && <TeamDrawer key={selected.id} teamId={selected.id} csrfToken={session.csrfToken} trigger={selected.trigger} onClose={() => setSelected(undefined)} onSaved={() => setSaveNotice(notice => notice + 1)} />}
       </Suspense>
