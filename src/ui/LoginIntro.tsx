@@ -1,3 +1,4 @@
+import { nonBreakingText } from '../../shared/typography.mjs'
 import { Fragment, memo } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { easeOut } from '../motion/tokens'
@@ -11,7 +12,7 @@ const paragraphs = [
 // Word mode of beUI Text Reveal. Keep nonbreaking spaces from the Figma copy.
 export function Reveal({ text, delay, stagger = 0.021 }: { text: string; delay: number; stagger?: number }) {
   const reduced = useReducedMotion()
-  return <>{text.split(' ').map((word, index) => {
+  return <>{nonBreakingText(text).split(' ').map((word, index) => {
     const start = delay + index * stagger
     return <Fragment key={index}>{index > 0 && ' '}<motion.span className="login-word"
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: '40%', filter: 'blur(12px)' }}
