@@ -70,7 +70,7 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
   const dialog = useRef<HTMLDialogElement>(null)
   const closing = useRef(false)
   const drag = useRef<{ pointer: number; y: number } | null>(null)
-  const [gift, setGift] = useState<Gift>(() => cachedGift(id))
+  const [gift, setGift] = useState<Gift | undefined>(() => cachedGift(id))
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
 
