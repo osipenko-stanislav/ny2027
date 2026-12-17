@@ -159,7 +159,6 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
             <p>{nonBreakingText(gift.description)}</p>
             <GiftCode code={gift.code} />
           </> : failed ? nonBreakingText('Не удалось загрузить подарок') : 'Загружаем подарок…'}
-        </div>
         {failed ? (
           <button className="gift-action" type="button" onClick={() => {
             setFailed(false)
@@ -168,6 +167,7 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
         ) : (
           <button className="gift-action" type="button" disabled><GiftIcon />Забрать подарок</button>
         )}
+        </div>
       </div>
     </dialog>
   )
