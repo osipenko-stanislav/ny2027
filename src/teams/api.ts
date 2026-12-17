@@ -24,11 +24,18 @@ export function getSession(signal?: AbortSignal) {
 export type Session = { authenticated: true; csrfToken: string; giftLabels: Record<string, string> }
 export type Gift = { description: string; code: string }
 
-export function getGift(id: string, signal: AbortSignal) {
-  return request<Gift>(`/api/gifts/${encodeURIComponent(id)}`, { signal, cache: 'no-store' })
+const giftCache = new Map<string, Gift>()
+export function cachedGift(id: string) { return giftCache.get(id) }
+export async function getGift(id: string, signal: AbortSignal) {
+  const cached = giftCache.get(id)
+  if (cached) return cached
+  const gift = await request<Gift>(`/api/gifts/${encodeURIComponent(id)}`, { signal, cache: 'no-store' })
+  if (!signal.aborted) giftCache.set(id, gift)
+  return gift
 }
 
 export function signIn(password: string) {
+  giftCache.clear()
   return request<Session>('/api/session', {
     method: 'POST',
     body: JSON.stringify({ password }),
@@ -36,6 +43,7 @@ export function signIn(password: string) {
 }
 
 export function signOut(csrfToken: string) {
+  giftCache.clear()
   return request<{ authenticated: false }>('/api/session', {
     method: 'DELETE',
     headers: { 'x-csrf-token': csrfToken },
