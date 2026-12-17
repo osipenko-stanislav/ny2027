@@ -6,6 +6,13 @@ import { reducedMotionQuery } from '../motion/tokens'
 import { cachedGift, getGift, type Gift } from '../teams/api'
 import './gift-dialog.css'
 
+export function GiftTitle({ gift }: { gift: Gift }) {
+  return <div className="gift-title">
+    {gift.team && <span className="gift-team-badge">{nonBreakingText(gift.team)}</span>}
+    <p>{nonBreakingText(gift.description)}</p>
+  </div>
+}
+
 export function GiftIcon() {
   return <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="8" width="18" height="4" rx="1" />
@@ -156,7 +163,7 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
         <h2 id="gift-heading">{nonBreakingText(gift ? heading : "Не удалось загрузить подарок")}</h2>
         <div className="gift-ticket" role="status" aria-atomic="true">
           {gift ? <>
-            <p>{nonBreakingText(gift.description)}</p>
+            <GiftTitle gift={gift} />
             <GiftCode code={gift.code} />
           </> : failed ? nonBreakingText('Не удалось загрузить подарок') : 'Загружаем подарок…'}
         {failed ? (
