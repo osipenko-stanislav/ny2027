@@ -568,7 +568,9 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])
+  const [ready, setReady] = useState(false)
   useEffect(() => {
+    if (!ready) return
     const viewport = window.visualViewport
     const layer = panelRef.current?.parentElement
     if (!compact || !viewport || !layer) return
@@ -590,7 +592,7 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
       viewport.removeEventListener('scroll', resize)
       reset()
     }
-  }, [compact])
+  }, [compact, ready])
   const [record, setRecord] = useState<TeamRecord>()
   const [draft, setDraft] = useState<Team>()
   const [activeTab, setActiveTab] = useState<DrawerTab>('about')
@@ -635,21 +637,22 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
       setMessage('Не удалось загрузить данные команды. Проверьте соединение и попробуйте ещё раз.')
     } finally {
       setLoading(false)
+      setReady(true)
     }
   }, [teamId])
 
   const opened = useRef(false)
+  useEffect(() => { void loadTeam() }, [loadTeam])
   useEffect(() => {
-    if (!opened.current) {
+    if (ready && !opened.current) {
       playSound('drawer')
       opened.current = true
     }
-    void loadTeam()
-  }, [loadTeam])
+  }, [ready])
 
   useEffect(() => {
-    if (record) panelRef.current?.querySelector<HTMLButtonElement>('.td-close-button')?.focus()
-  }, [record])
+    if (ready) panelRef.current?.focus({ preventScroll: true })
+  }, [ready])
 
   const showConfirmation = useCallback((action: NonNullable<ConfirmAction>, source?: HTMLElement) => {
     confirmTrigger.current = source ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null)
@@ -778,7 +781,7 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
     if (message) setMessage('')
   }
 
-  if (typeof document === 'undefined') return null
+  if (!ready || typeof document === 'undefined') return null
   return createPortal(
     <div className="td-layer">
       <AnimatePresence onExitComplete={() => { onClose(); trigger?.focus({ preventScroll: true }) }}>
@@ -815,7 +818,8 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
         }}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="team-drawer-team-name"
+        aria-labelledby={current ? "team-drawer-team-name" : undefined}
+        aria-label={current ? undefined : "Информация о команде"}
         onClickCapture={event => {
           if (event.target instanceof Element && event.target.closest('.td-button, .td-edit-trigger, .td-icon-button, .td-section-heading')) {
             playSound('tap')
