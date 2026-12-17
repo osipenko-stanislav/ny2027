@@ -1,3 +1,4 @@
+import { nonBreakingText } from '../../shared/typography.mjs'
 import { DrawerButton } from '../teams/beui-motion'
 import { playSound } from '../audio/player'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -40,31 +41,19 @@ export function GiftCode({ code }: { code: string }) {
       </button>
       {state === 'copied' && <span className="gift-copy-status">Промокод скопирован</span>}
     </div>
-    {state === 'failed' && <small className="gift-copy-error">Не удалось скопировать. Скопируй код вручную.</small>}
+    {state === 'failed' && <small className="gift-copy-error">{nonBreakingText('Не удалось скопировать. Скопируйте код вручную.')}</small>}
   </>
 }
 
 const repeatHeadings = [
-  "Шерлок, это уже было!",
-  "Следствие ведут знатоки",
-  "Старый знакомый!",
-  "И снова здравствуйте!",
-  "Улики на месте",
-  "Дело уже раскрыто",
-  "Сыщик возвращается на место находки",
-  "Любовь с первого промокода",
-  "Хорошего подарка много не бывает",
-  "Проверка показала: подарок всё ещё здесь",
-  "Дежавю под Новый год",
-  "Кажется, у кого-то появился любимчик",
-  "Ёлки-палки, опять ты!",
-  "Повторение — мать расследования",
-  "По второму кругу вокруг ёлки",
-  "Бюро находок помнит тебя",
-  "Ничего не пропало. Проверено!",
-  "Этот подарок уже в твоём досье",
-  "Новогоднее чудо под наблюдением",
-  "Агент, объект уже обнаружен!"
+  'Старый знакомый!',
+  'И снова здравствуйте!',
+  'Проверка показала: подарок всё ещё здесь',
+  'Кажется, у кого-то появился любимчик',
+  'Ничего не пропало. Проверено!',
+  'Нам тоже нравится этот подарок',
+  'Кажется, у нас дежавю',
+  'Стоит поискать и в других местах',
 ]
 
 export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id: string; onClose: () => void; onFound: (id: string) => void; alreadyFound?: boolean }) {
@@ -154,12 +143,12 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
         <DrawerButton type="button" className="ui-icon-button gift-close" aria-label="Закрыть" onClick={dismiss}>
           <img src="/assets/team-drawer/close.svg" width="24" height="24" alt="" />
         </DrawerButton>
-        <h2 id="gift-heading">{gift ? heading : failed ? "Не удалось загрузить подарок" : "Ищем подарок…"}</h2>
+        <h2 id="gift-heading">{nonBreakingText(gift ? heading : failed ? "Не удалось загрузить подарок" : "Ищем подарок…")}</h2>
         <div className="gift-ticket" role="status" aria-atomic="true">
           {gift ? <>
-            <p>{gift.description}</p>
+            <p>{nonBreakingText(gift.description)}</p>
             <GiftCode code={gift.code} />
-          </> : failed ? 'Не удалось загрузить подарок' : 'Загружаем подарок…'}
+          </> : failed ? nonBreakingText('Не удалось загрузить подарок') : 'Загружаем подарок…'}
         </div>
         {failed ? (
           <button className="gift-action" type="button" onClick={() => {
