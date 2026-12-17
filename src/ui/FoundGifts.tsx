@@ -1,3 +1,4 @@
+import { nonBreakingText } from '../../shared/typography.mjs'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence, useReducedMotion, useDragControls } from 'motion/react'
@@ -95,9 +96,9 @@ export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => voi
         <DrawerButton className="ui-icon-button td-close-button" type="button" aria-label="Закрыть" onClick={dismiss}><img src="/assets/team-drawer/close.svg" alt="" /></DrawerButton>
       </header>
       <motion.div layoutScroll className="td-scroll-area found-gifts-list">
-        {!ids.length && <p className="found-gifts-empty">Пока нет найденных подарков. Исследуйте карту!</p>}
+        {!ids.length && <p className="found-gifts-empty">{nonBreakingText('Пока нет найденных подарков. Исследуйте карту!')}</p>}
         {ids.map(id => items[id] ? <article className="td-achievement-card found-gift-item" key={id}>
-          <p>{items[id].description}</p><GiftCode code={items[id].code} />
+          <p>{nonBreakingText(items[id].description)}</p><GiftCode code={items[id].code} />
         </article> : null)}
         {ids.some(id => !items[id]) && (failed ? <DrawerButton className="td-button td-button-outline" onClick={() => { playSound('tap'); setAttempt(n => n + 1) }}>Попробовать ещё раз</DrawerButton> : <p role="status">Загружаем подарки…</p>)}
       </motion.div>
