@@ -28,3 +28,5 @@
   mask: radial-gradient(circle at 0 50%, transparent 8px, #000 8.5px) left / 51% 100% no-repeat,
         radial-gradient(circle at 100% 50%, transparent 8px, #000 8.5px) right / 51% 100% no-repeat;
 }
+
+/* Retry Railway deployment; no visual changes. */
