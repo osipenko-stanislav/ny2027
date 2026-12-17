@@ -3,7 +3,7 @@ import { DrawerButton } from '../teams/beui-motion'
 import { playSound } from '../audio/player'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { reducedMotionQuery } from '../motion/tokens'
-import { getGift, type Gift } from '../teams/api'
+import { cachedGift, getGift, type Gift } from '../teams/api'
 import './gift-dialog.css'
 
 export function GiftCode({ code }: { code: string }) {
@@ -63,11 +63,13 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
   const dialog = useRef<HTMLDialogElement>(null)
   const closing = useRef(false)
   const drag = useRef<{ pointer: number; y: number } | null>(null)
-  const [gift, setGift] = useState<Gift>()
+  const [gift, setGift] = useState<Gift>(() => cachedGift(id))
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
 
+  const ready = Boolean(gift) || failed
   useLayoutEffect(() => {
+    if (!ready) return
     const element = dialog.current!
     element.showModal()
     element.focus({ preventScroll: true })
@@ -78,7 +80,7 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
       delete element.dataset.visible
       element.close()
     }
-  }, [])
+  }, [ready])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -118,6 +120,7 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
     if (!cancelled && event.clientY - start.y > Math.min(90, element.offsetHeight * 0.2)) dismiss()
   }
 
+  if (!ready) return null
   return (
     <dialog ref={dialog} tabIndex={-1} className="gift-dialog" aria-labelledby="gift-heading"
       onCancel={event => { event.preventDefault(); dismiss() }}
@@ -143,7 +146,7 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
         <DrawerButton type="button" className="ui-icon-button gift-close" aria-label="Закрыть" onClick={dismiss}>
           <img src="/assets/team-drawer/close.svg" width="24" height="24" alt="" />
         </DrawerButton>
-        <h2 id="gift-heading">{nonBreakingText(gift ? heading : failed ? "Не удалось загрузить подарок" : "Ищем подарок…")}</h2>
+        <h2 id="gift-heading">{nonBreakingText(gift ? heading : "Не удалось загрузить подарок")}</h2>
         <div className="gift-ticket" role="status" aria-atomic="true">
           {gift ? <>
             <p>{nonBreakingText(gift.description)}</p>
