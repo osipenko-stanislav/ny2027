@@ -10,6 +10,7 @@ import { type Session } from '../teams/api'
 import { GiftDialog } from './GiftDialog'
 import { Login } from './Login'
 import { SaveToast } from './SaveToast'
+import { MapHelp } from './MapHelp'
 
 const FoundGifts = lazy(() => import('./FoundGifts').then(({ FoundGifts }) => ({ default: FoundGifts })))
 const TeamDrawer = lazy(() => import('../teams/TeamDrawer').then(({ TeamDrawer }) => ({ default: TeamDrawer })))
@@ -22,6 +23,7 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
     } catch { return [] }
   })
   const [showFoundGifts, setShowFoundGifts] = useState(false)
+  const [showHelp, setShowHelp] = useState(false)
   const giftTotal = Object.keys(session.giftLabels).length
   const giftCount = foundGifts.filter(id => Object.prototype.hasOwnProperty.call(session.giftLabels, id)).length
   useEffect(() => {
@@ -59,6 +61,13 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
       <Suspense fallback={null}>
         {selected && <TeamDrawer key={selected.id} teamId={selected.id} csrfToken={session.csrfToken} trigger={selected.trigger} onClose={() => setSelected(undefined)} onSaved={() => setSaveNotice(notice => notice + 1)} />}
       </Suspense>
+      <button className="map-control map-center" type="button" aria-label="Вернуться в центр" title="Вернуться в центр" onClick={() => { playSound('tap'); viewportRef.current?.dispatchEvent(new Event('map-recenter')) }}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+      </button>
+      <button className="map-control map-help" type="button" aria-label="Как искать подарки" title="Как искать подарки" aria-haspopup="dialog" onClick={() => setShowHelp(true)}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M8.5 8a3.5 3.5 0 1 1 5.2 3.1c-1.2.7-1.7 1.4-1.7 3"/><circle cx="12" cy="18" r=".8" fill="currentColor"/></svg>
+      </button>
+      {showHelp && <MapHelp onClose={() => setShowHelp(false)} />}
       <div className="gift-progress-region" role="status" aria-live="polite">
         <button type="button" className="ui-pill gift-progress-pill" aria-haspopup="dialog" onClick={() => setShowFoundGifts(true)}>Подарки <span>{giftCount}/{giftTotal}</span></button>
       </div>
