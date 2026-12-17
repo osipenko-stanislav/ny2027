@@ -1,3 +1,4 @@
+import { nonBreakingText } from '../../shared/typography.mjs'
 import { useLayoutEffect, useRef } from 'react'
 import { DrawerButton } from '../teams/beui-motion'
 import { playSound } from '../audio/player'
@@ -36,8 +37,8 @@ export function MapHelp({ onClose }: { onClose: () => void }) {
         <g className="demo-finger" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M145 145v-30a5 5 0 0 1 10 0v15l5-4 6 3 6-1 6 5v13q0 12-12 17h-10z" fill="#252525"/><path d="M145 101v-6m-10 10-5-4m25 0 5-4"/></g>
         <g className="demo-ticket"><rect x="83" y="46" width="154" height="90" rx="12" fill="#151515" stroke="#777"/><path d="M148 68h24v20h-24z M145 63h30v6h-30z M160 63v25 M160 63q-18-15-13-3l13 3q18-15 13-3z" fill="none" stroke="#f2364f" strokeWidth="2"/><text x="160" y="110" textAnchor="middle" fill="white" fontSize="12">Подарок найден!</text></g>
       </svg>
-      <p>Перемещайтесь по карте и нажимайте на предметы — за ними могут скрываться подарки.</p>
-      <p>Открывайте конверты, чтобы познакомиться с командами. Найденные промокоды сохраняются в разделе «Подарки».</p>
+      <p>{nonBreakingText("Перемещайтесь по карте и нажимайте на предметы — за ними могут скрываться подарки.")}</p>
+      <p>{nonBreakingText("Открывайте конверты, чтобы познакомиться с командами. Найденные промокоды сохраняются в разделе «Подарки».")}</p>
       <button className="gift-action" type="button" onClick={dismiss}>Всё понятно</button>
     </div>
   </dialog>
