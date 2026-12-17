@@ -91,7 +91,6 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
     const placements = new Map(Array.from(scene.querySelectorAll<HTMLElement>('[data-object]'),
       element => [element.dataset.object, element]))
     let hovered: HTMLElement | undefined
-    let focused: HTMLElement | undefined
     let idleTask: number | undefined
     const pendingMasks = new Set<HTMLImageElement>()
 
@@ -173,9 +172,8 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
       hovered?.setAttribute('data-hovered', '')
       if (previous === current) return
       if (next) playHover(next.dataset.motion, next.dataset.object)
-      const keyboard = focused && controllers.get(focused)
-      if (previous !== keyboard) previous?.setHovered(false)
-      if (current !== keyboard) current?.setHovered(true)
+      previous?.setHovered(false)
+      current?.setHovered(true)
     }
 
     function move(event: PointerEvent) {
@@ -242,26 +240,15 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
         controller.setHovered(true)
         tapResets.set(controller, window.setTimeout(() => {
           tapResets.delete(controller)
-          if (element !== hovered && element !== focused) controller.setHovered(false)
+          if (element !== hovered) controller.setHovered(false)
         }, 180))
       }
     }
 
     const clear = () => select()
-    function focusIn(event: FocusEvent) {
-      if (!(event.target instanceof HTMLElement) || !event.target.matches('[role=button]:focus-visible')) return
-      focused = event.target
-      if (focused !== hovered) controllerFor(focused)?.setHovered(true)
-    }
-    function focusOut() {
-      if (focused && focused !== hovered) controllers.get(focused)?.setHovered(false)
-      focused = undefined
-    }
     document.addEventListener('pointerdown', cancelTap, true)
     viewport.addEventListener('click', waitForImage, true)
     viewport.addEventListener('click', click)
-    viewport.addEventListener('focusin', focusIn)
-    viewport.addEventListener('focusout', focusOut)
     viewport.addEventListener('pointermove', move)
     viewport.addEventListener('pointerleave', clear)
     viewport.addEventListener('pointerdown', clear)
@@ -269,13 +256,10 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
     finePointer.addEventListener('change', clear)
     return () => {
       clear()
-      focusOut()
       cancelTap()
       document.removeEventListener('pointerdown', cancelTap, true)
       viewport.removeEventListener('click', waitForImage, true)
       viewport.removeEventListener('click', click)
-      viewport.removeEventListener('focusin', focusIn)
-      viewport.removeEventListener('focusout', focusOut)
       visibility?.disconnect()
       motionVisibility.disconnect()
       document.removeEventListener('visibilitychange', updateVisibility)

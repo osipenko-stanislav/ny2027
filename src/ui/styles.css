@@ -26,7 +26,8 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 @media (any-pointer: coarse) {
   .map-viewport [data-hover] { pointer-events: auto; }
 }
-.map-viewport [role="button"]:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.scene-placement { -webkit-tap-highlight-color: transparent; }
+.scene-placement:focus { outline: none; }
 
 .scene [data-team-id] > .scene-motion {
   transition: opacity var(--motion-fast) var(--motion-out), scale var(--motion-press) var(--motion-press-ease, var(--motion-out));
