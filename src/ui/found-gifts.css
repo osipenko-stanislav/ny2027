@@ -20,3 +20,26 @@
 .gift-redeem-icon { display:grid; place-items:center; width:48px; height:48px; padding:0; border:0; border-radius:var(--ui-control-radius); background:white; color:#141414; opacity:1; -webkit-text-fill-color:currentColor; }
 .found-gift-actions .gift-copy-error { grid-column:1/-1; grid-row:2; }
 .gift-redeem-icon { grid-column:2; grid-row:1; }
+
+/* Compact ticket silhouette, with the same side notches as the gift ticket. */
+.found-gifts-dialog .gift-code {
+  border:0;
+  border-radius:0;
+  padding-left:16px;
+  padding-right:8px;
+  background:var(--ui-border);
+  position:relative;
+  isolation:isolate;
+  mask:radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px) right / 51% 100% no-repeat;
+  border-radius:8px;
+}
+.found-gifts-dialog .gift-code::before {
+  content:'';
+  position:absolute;
+  inset:1px;
+  z-index:-1;
+  border-radius:7px;
+  background:var(--ui-card);
+  mask:radial-gradient(circle at -1px 50%, transparent 6px, #000 6.5px) left / 51% 100% no-repeat, radial-gradient(circle at calc(100% + 1px) 50%, transparent 6px, #000 6.5px) right / 51% 100% no-repeat;
+}
+.found-gifts-dialog .gift-copy { border-radius:6px; width:40px; flex-basis:40px; }
