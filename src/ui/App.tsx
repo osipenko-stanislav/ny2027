@@ -1,5 +1,5 @@
 import { nonBreakingText } from '../../shared/typography.mjs'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { playObjectClick, playSound } from '../audio/player'
 import { SoundToggle } from './SoundToggle'
 import { Scene } from '../scene/Scene'
@@ -16,6 +16,24 @@ import { MapHelp } from './MapHelp'
 const FoundGifts = lazy(() => import('./FoundGifts').then(({ FoundGifts }) => ({ default: FoundGifts })))
 const TeamDrawer = lazy(() => import('../teams/TeamDrawer').then(({ TeamDrawer }) => ({ default: TeamDrawer })))
 
+type Overlay =
+  | { kind: 'team'; id: string; trigger: HTMLElement | null }
+  | { kind: 'gift'; id: string }
+  | { kind: 'help' | 'found' }
+
+function RenewSession({ onSuccess }: { onSuccess: (session: Session) => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const dialog = ref.current!
+    dialog.showModal()
+    return () => dialog.close()
+  }, [])
+  return <dialog className="session-renew" ref={ref} aria-label="Сессия завершилась. Введи код повторно"
+    onCancel={event => event.preventDefault()}>
+    <Login onSuccess={onSuccess} />
+  </dialog>
+}
+
 function Map({ manifest, session }: { manifest: SceneManifest; session: Session }) {
   const [foundGifts, setFoundGifts] = useState<string[]>(() => {
     try {
@@ -23,33 +41,29 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
       return Array.isArray(saved) ? [...new Set(saved.filter((id): id is string => typeof id === 'string'))] : []
     } catch { return [] }
   })
-  const [showFoundGifts, setShowFoundGifts] = useState(false)
-  const [showHelp, setShowHelp] = useState(false)
+  const [overlay, setOverlay] = useState<Overlay>()
+  const selected = overlay?.kind === 'team' ? overlay : undefined
+  const giftId = overlay?.kind === 'gift' ? overlay.id : undefined
+  const closeOverlay = () => setOverlay(undefined)
   const giftTotal = Object.keys(session.giftLabels).length
   const giftCount = foundGifts.filter(id => Object.prototype.hasOwnProperty.call(session.giftLabels, id)).length
   useEffect(() => {
     try { localStorage.setItem('ny2027-found-gifts', JSON.stringify(foundGifts)) } catch { /* storage unavailable */ }
   }, [foundGifts])
-  const [giftId, setGiftId] = useState<string>()
   const viewportRef = useRef<HTMLElement>(null)
   const sceneRef = useRef<HTMLDivElement>(null)
-  const [selected, setSelected] = useState<{ id: string; trigger: HTMLElement | null }>()
   const [saveNotice, setSaveNotice] = useState(0)
   useMapDrag(viewportRef, sceneRef, manifest.world)
   useSceneHover(viewportRef, sceneRef, manifest)
 
   function openTeam(id: string) {
     playObjectClick(id, 'envelope')
-    setSelected({ id, trigger: document.activeElement instanceof HTMLElement ? document.activeElement : null })
+    setOverlay({ kind: 'team', id, trigger: document.activeElement instanceof HTMLElement ? document.activeElement : null })
   }
 
   function openGift(id: string) {
     playObjectClick(id)
-    setGiftId(id)
-  }
-
-  function closeGift() {
-    setGiftId(undefined)
+    setOverlay({ kind: 'gift', id })
   }
 
   return (
@@ -58,22 +72,22 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
         <Scene sceneRef={sceneRef} manifest={manifest} giftLabels={session.giftLabels}
           onOpenGift={openGift} onOpenTeam={openTeam} />
       </main>
-      {giftId && <GiftDialog id={giftId} alreadyFound={foundGifts.includes(giftId)} onClose={closeGift} onFound={id => setFoundGifts(previous => previous.includes(id) ? previous : [...previous, id])} />}
+      {giftId && <GiftDialog id={giftId} alreadyFound={foundGifts.includes(giftId)} onClose={closeOverlay} onFound={id => setFoundGifts(previous => previous.includes(id) ? previous : [...previous, id])} />}
       <Suspense fallback={null}>
-        {selected && <TeamDrawer key={selected.id} teamId={selected.id} csrfToken={session.csrfToken} trigger={selected.trigger} onClose={() => setSelected(undefined)} onSaved={() => setSaveNotice(notice => notice + 1)} />}
+        {selected && <TeamDrawer key={selected.id} teamId={selected.id} csrfToken={session.csrfToken} trigger={selected.trigger} onClose={closeOverlay} onSaved={() => setSaveNotice(notice => notice + 1)} />}
       </Suspense>
       <button className="map-control map-center" type="button" aria-label="Вернуться в центр" title="Вернуться в центр" onClick={() => { playSound('tap'); viewportRef.current?.dispatchEvent(new Event('map-recenter')) }}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
       </button>
-      <button className="map-control map-help" type="button" aria-label="Как искать подарки" title="Как искать подарки" aria-haspopup="dialog" onClick={() => setShowHelp(true)}>
+      <button className="map-control map-help" type="button" aria-label="Как искать подарки" title="Как искать подарки" aria-haspopup="dialog" onClick={() => setOverlay({ kind: 'help' })}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M8.5 8a3.5 3.5 0 1 1 5.2 3.1c-1.2.7-1.7 1.4-1.7 3"/><circle cx="12" cy="18" r=".8" fill="currentColor"/></svg>
       </button>
-      {showHelp && <MapHelp onClose={() => setShowHelp(false)} />}
+      {overlay?.kind === 'help' && <MapHelp onClose={closeOverlay} />}
       <div className="gift-progress-region" role="status" aria-live="polite">
-        <button type="button" className="ui-pill gift-progress-pill" aria-haspopup="dialog" onClick={() => setShowFoundGifts(true)}>Подарки <span>{giftCount}/{giftTotal}</span></button>
+        <button type="button" className="ui-pill gift-progress-pill" aria-haspopup="dialog" onClick={() => setOverlay({ kind: 'found' })}>Подарки <span>{giftCount}/{giftTotal}</span></button>
       </div>
       <Suspense fallback={null}>
-        {showFoundGifts && <FoundGifts ids={foundGifts.filter(id => Object.prototype.hasOwnProperty.call(session.giftLabels, id))} onClose={() => setShowFoundGifts(false)} />}
+        {overlay?.kind === 'found' && <FoundGifts ids={foundGifts.filter(id => Object.prototype.hasOwnProperty.call(session.giftLabels, id))} onClose={closeOverlay} />}
       </Suspense>
       <div className="save-toast-region" role="status" aria-live="polite" aria-atomic="true">
         {saveNotice > 0 && <SaveToast notice={saveNotice} />}
@@ -88,6 +102,17 @@ export default function App() {
   const [session, setSession] = useState<Session | null>(null)
   const [phase, setPhase] = useState<'login' | 'leaving' | 'arriving' | 'entered'>('login')
   const destination = useRef<HTMLDivElement>(null)
+  const [expired, setExpired] = useState(false)
+  useEffect(() => {
+    const expire = () => setExpired(true)
+    const refresh = (event: Event) => setSession((event as CustomEvent<Session>).detail)
+    window.addEventListener('session-expired', expire)
+    window.addEventListener('session-refreshed', refresh)
+    return () => {
+      window.removeEventListener('session-expired', expire)
+      window.removeEventListener('session-refreshed', refresh)
+    }
+  }, [])
 
   useEffect(() => {
     if (!manifest || !destination.current) return
@@ -169,6 +194,7 @@ export default function App() {
   if (failed) return <p role="alert">{nonBreakingText('Не удалось загрузить карту. Обновите страницу.')}</p>
   return <>
     <SoundToggle />
+    {expired && <RenewSession onSuccess={value => { setSession(value); setExpired(false) }} />}
     {session && manifest && <div ref={destination} className="scenario-screen" data-phase={phase} inert={phase !== 'entered'}
       onAnimationEnd={event => {
         if (event.target === event.currentTarget && event.animationName === 'scenario-enter') setPhase(current => current === 'arriving' ? 'entered' : current)

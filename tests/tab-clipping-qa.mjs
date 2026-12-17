@@ -12,9 +12,10 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
   const page = await context.newPage()
   await context.route('**/api/**', route => route.fulfill({ json: new URL(route.request().url()).pathname === '/api/session'
-    ? { authenticated: true, csrfToken: 'slow-tabs-test' } : { team: { ...seed, user: '@audit' }, revision: 1 } }))
+    ? { authenticated: true, giftLabels: {}, csrfToken: 'slow-tabs-test' } : { team: { ...seed, user: '@audit' }, revision: 1 } }))
   await page.goto(base)
   await page.getByLabel('Код доступа').fill('0000')
+  await page.locator('[data-phase=entered]').waitFor()
   await page.locator('[data-team-id="0:1650"]').press('Enter')
   await page.locator('.td-tabs').waitFor()
   await page.waitForTimeout(600)

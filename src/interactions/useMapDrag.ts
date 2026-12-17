@@ -190,6 +190,7 @@ export function useMapDrag(
         || event.deltaMode !== WheelEvent.DOM_DELTA_PIXEL) return
       if (!event.deltaX && !event.deltaY) return
       event.preventDefault()
+      stopCentering()
       stopMomentum()
       pan(-event.deltaX, -event.deltaY)
       schedule()

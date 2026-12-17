@@ -14,11 +14,12 @@ for (const engine of ['chromium', 'webkit']) {
       const context = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 1000 }, hasTouch: mobile, isMobile: mobile, reducedMotion: reduce ? 'reduce' : 'no-preference' })
       try {
         await context.route('**/api/**', route => route.fulfill({ json: new URL(route.request().url()).pathname === '/api/session'
-          ? { authenticated: true, csrfToken: 'tab-test' }
+          ? { authenticated: true, giftLabels: {}, csrfToken: 'tab-test' }
           : { team: { ...seeds[1], user: '@audit' }, revision: 1 } }))
         const page = await context.newPage()
         await page.goto(base)
         await page.getByLabel('Код доступа').fill('0000')
+        await page.locator('[data-phase=entered]').waitFor()
         await page.locator('[data-team-id="0:1650"]').press('Enter')
         const tabs = page.getByRole('tab')
         await tabs.first().waitFor()

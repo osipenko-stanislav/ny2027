@@ -13,3 +13,4 @@ audit/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
+public/assets/ny2027/mobile/

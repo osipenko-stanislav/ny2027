@@ -15,13 +15,14 @@ for (const engine of ['chromium', 'webkit']) {
       try {
         let responseDelay = 0
         await context.route('**/api/**', async route => {
-          if (new URL(route.request().url()).pathname === '/api/session') return route.fulfill({ json: { authenticated: true, csrfToken: 'opening-test' } })
+          if (new URL(route.request().url()).pathname === '/api/session') return route.fulfill({ json: { authenticated: true, giftLabels: {}, csrfToken: 'opening-test' } })
           await new Promise(resolve => setTimeout(resolve, responseDelay))
           return route.fulfill({ json: { team: { ...seeds[1], user: '@audit' }, revision: 1 } })
         })
         const page = await context.newPage()
         await page.goto(base)
         await page.getByLabel('Код доступа').fill('0000')
+        await page.locator('[data-phase=entered]').waitFor()
         await page.locator('.scene').waitFor()
         for (const delay of [0, 180, 600]) {
           responseDelay = delay

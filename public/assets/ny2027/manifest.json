@@ -1,8 +1,8 @@
 {
   "source": {
     "fileKey": "bPt3Ao7OUDi5PuICW9VyXV",
-    "nodeId": "0:264",
-    "name": "Новогодний бал ЦУ"
+    "nodeId": "89:618",
+    "name": "Новогодний бал ЦУ 2"
   },
   "world": {
     "width": 7680,
@@ -31,8 +31,8 @@
     "0:1717": {
       "transform": [
         1,
-        1.7163111820650556e-08,
-        -1.7163111820650556e-08,
+        1.7163111820650556e-8,
+        -1.7163111820650556e-8,
         1,
         -4.9171905517578125,
         4.917203903198242
@@ -300,7 +300,7 @@
       "hover": true,
       "placement": {
         "x": 188.40740740740785,
-        "y": 549.0,
+        "y": 549,
         "width": 2005.2716049382718,
         "height": 628.604938271605
       },
@@ -355,7 +355,7 @@
       "hover": true,
       "placement": {
         "x": 188.39753086419796,
-        "y": 539.0,
+        "y": 539,
         "width": 1896.9234567901235,
         "height": 583.5086419753087
       },
@@ -410,9 +410,9 @@
       "hover": true,
       "placement": {
         "x": 1.8925925925925926,
-        "y": 0.0,
+        "y": 0,
         "width": 2026.3358024691358,
-        "height": 1022.0
+        "height": 1022
       },
       "asset": {
         "format": "webp",
@@ -466,8 +466,8 @@
       "placement": {
         "x": -0.11279296875,
         "y": 1.101952314376831,
-        "width": 1404.0,
-        "height": 543.0
+        "width": 1404,
+        "height": 543
       },
       "asset": {
         "format": "svg",
@@ -515,7 +515,7 @@
       "hover": true,
       "placement": {
         "x": 1.876116071429351,
-        "y": 37.0,
+        "y": 37,
         "width": 592.3035714285714,
         "height": 150.78459821428572
       },
@@ -569,9 +569,9 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
+        "x": 0,
         "y": 0.8225446428571428,
-        "width": 737.0,
+        "width": 737,
         "height": 170.26674107142856
       },
       "asset": {
@@ -628,9 +628,9 @@
       "hover": true,
       "placement": {
         "x": -1.00146484375,
-        "y": 106.0,
-        "width": 2418.0,
-        "height": 1555.0
+        "y": 106,
+        "width": 2418,
+        "height": 1555
       },
       "asset": {
         "format": "svg",
@@ -682,8 +682,8 @@
       "placement": {
         "x": -1.4996337890625,
         "y": -1.0078125,
-        "width": 1517.0,
-        "height": 760.0
+        "width": 1517,
+        "height": 760
       },
       "asset": {
         "format": "svg",
@@ -704,8 +704,8 @@
       ],
       "transform": [
         -1,
-        1.7163111820650556e-08,
-        1.7163111820650556e-08,
+        1.7163111820650556e-8,
+        1.7163111820650556e-8,
         1,
         853.4996337890625,
         1222.0078125
@@ -733,8 +733,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -3.0,
-        "y": -3.0,
+        "x": -3,
+        "y": -3,
         "width": 1520,
         "height": 764
       },
@@ -788,8 +788,8 @@
       "placement": {
         "x": -1.0009765625,
         "y": -1.0078125,
-        "width": 2896.0,
-        "height": 643.0
+        "width": 2896,
+        "height": 643
       },
       "asset": {
         "format": "svg",
@@ -839,120 +839,14 @@
       ],
       "hover": true,
       "placement": {
-        "x": 912.0,
-        "y": -2.0,
-        "width": 1983.0,
-        "height": 643.0
+        "x": 912,
+        "y": -2,
+        "width": 1983,
+        "height": 643
       },
       "asset": {
         "format": "svg",
         "file": "0-1722.svg"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "10:166",
-      "name": "По дуге • Продуктовые команды",
-      "type": "GROUP",
-      "zOrder": [
-        7,
-        5
-      ],
-      "transform": [
-        1,
-        0,
-        0,
-        1,
-        4198.98388671875,
-        1033.328369140625
-      ],
-      "localSize": [
-        428.9773254394531,
-        319.99908447265625
-      ],
-      "bounds": [
-        4198.98388122657,
-        1033.328369140625,
-        428.97733093163333,
-        319.9990918352421
-      ],
-      "renderBounds": [
-        4198.98388122657,
-        1033.328369140625,
-        428.97733093163333,
-        319.9990918352421
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [
-        "0:1717"
-      ],
-      "hover": true,
-      "placement": {
-        "x": -0.98388671875,
-        "y": -0.328369140625,
-        "width": 429.0,
-        "height": 320.0
-      },
-      "asset": {
-        "format": "svg",
-        "file": "10-166.svg"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "10:188",
-      "name": "По дуге • Внеакадемический опыт",
-      "type": "GROUP",
-      "zOrder": [
-        7,
-        6
-      ],
-      "transform": [
-        1,
-        0,
-        0,
-        1,
-        5414.0849609375,
-        227.9918670654297
-      ],
-      "localSize": [
-        503.95355224609375,
-        264.7693176269531
-      ],
-      "bounds": [
-        5414.084956393234,
-        227.9918670654297,
-        503.95355679035947,
-        264.76932627636427
-      ],
-      "renderBounds": [
-        5414.084956393234,
-        227.9918670654297,
-        503.95355679035947,
-        264.76932627636427
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [
-        "0:1717"
-      ],
-      "hover": true,
-      "placement": {
-        "x": -0.0849609375,
-        "y": -0.9918670654296875,
-        "width": 504.0,
-        "height": 265.0
-      },
-      "asset": {
-        "format": "svg",
-        "file": "10-188.svg"
       },
       "transformOrigin": [
         0,
@@ -995,10 +889,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -1.0,
-        "y": 40.0,
-        "width": 2665.0,
-        "height": 2161.0
+        "x": -1,
+        "y": 40,
+        "width": 2665,
+        "height": 2161
       },
       "asset": {
         "format": "svg",
@@ -1046,10 +940,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -1.0,
-        "y": -2.0,
-        "width": 1313.0,
-        "height": 342.0
+        "x": -1,
+        "y": -2,
+        "width": 1313,
+        "height": 342
       },
       "asset": {
         "format": "svg",
@@ -1097,65 +991,14 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -1.0,
-        "y": -1.0,
-        "width": 1313.0,
-        "height": 219.0
+        "x": -1,
+        "y": -1,
+        "width": 1313,
+        "height": 219
       },
       "asset": {
         "format": "svg",
         "file": "0-1848.svg"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "10:224",
-      "name": "По дуге • ИТ-платформа",
-      "type": "GROUP",
-      "zOrder": [
-        9,
-        2
-      ],
-      "transform": [
-        1,
-        0,
-        0,
-        1,
-        5610.84716796875,
-        2274.769775390625
-      ],
-      "localSize": [
-        316.7205810546875,
-        69.70996856689453
-      ],
-      "bounds": [
-        5610.84716796875,
-        2274.769775390625,
-        316.7205810546875,
-        69.70996856689453
-      ],
-      "renderBounds": [
-        5610.84716796875,
-        2274.769775390625,
-        316.7205810546875,
-        69.70996856689453
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": -0.84716796875,
-        "y": -0.769775390625,
-        "width": 317.0,
-        "height": 70.0
-      },
-      "asset": {
-        "format": "svg",
-        "file": "10-224.svg"
       },
       "transformOrigin": [
         0,
@@ -1198,10 +1041,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -10.0,
-        "y": 0.0,
-        "width": 32.0,
-        "height": 734.0
+        "x": -10,
+        "y": 0,
+        "width": 32,
+        "height": 734
       },
       "asset": {
         "format": "svg",
@@ -1250,8 +1093,8 @@
       "placement": {
         "x": 5.263672351837158,
         "y": -0.267822265625,
-        "width": 6731.0,
-        "height": 541.0
+        "width": 6731,
+        "height": 541
       },
       "asset": {
         "format": "svg",
@@ -1298,10 +1141,10 @@
       "clipIds": [],
       "hover": false,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 932.0,
-        "height": 291.0
+        "x": 0,
+        "y": 0,
+        "width": 932,
+        "height": 291
       },
       "asset": {
         "format": "svg",
@@ -1324,8 +1167,8 @@
       ],
       "transform": [
         -1,
-        -1.7163111820650556e-08,
-        -1.7163111820650556e-08,
+        -1.7163111820650556e-8,
+        -1.7163111820650556e-8,
         1,
         2810.48828125,
         124
@@ -1353,8 +1196,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -2.0,
-        "y": -2.0,
+        "x": -2,
+        "y": -2,
         "width": 864,
         "height": 766
       },
@@ -1379,8 +1222,8 @@
       ],
       "transform": [
         -1,
-        -1.7163111820650556e-08,
-        -1.7163111820650556e-08,
+        -1.7163111820650556e-8,
+        -1.7163111820650556e-8,
         1,
         2783.2265625,
         386.75
@@ -1408,69 +1251,14 @@
       ],
       "hover": true,
       "placement": {
-        "x": -3.0,
-        "y": -2.0,
+        "x": -3,
+        "y": -2,
         "width": 811,
         "height": 353
       },
       "asset": {
         "format": "svg",
         "file": "0-1471-local.svg"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "10:127",
-      "name": "По дуге • Треки развития студентов",
-      "type": "GROUP",
-      "zOrder": [
-        13,
-        0,
-        0,
-        2
-      ],
-      "transform": [
-        1,
-        0,
-        0,
-        1,
-        2209.2529296875,
-        577.5586547851562
-      ],
-      "localSize": [
-        342.0462646484375,
-        122.91254425048828
-      ],
-      "bounds": [
-        2209.2529275779384,
-        577.5586547851562,
-        342.0462667579991,
-        122.9125501210666
-      ],
-      "renderBounds": [
-        2209.2529275779384,
-        577.5586547851562,
-        342.0462667579991,
-        122.9125501210666
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [
-        "0:1467"
-      ],
-      "hover": true,
-      "placement": {
-        "x": -0.2529296875,
-        "y": -0.55865478515625,
-        "width": 343.0,
-        "height": 123.0
-      },
-      "asset": {
-        "format": "svg",
-        "file": "10-127.svg"
       },
       "transformOrigin": [
         0,
@@ -1489,20 +1277,20 @@
       ],
       "transform": [
         -1,
-        -1.7163111820650556e-08,
-        -1.7163111820650556e-08,
+        -1.7163111820650556e-8,
+        -1.7163111820650556e-8,
         1,
         1975.203125,
         385.7421875
       ],
       "localSize": [
-        1.3559094441006891e-05,
+        0.000013559094441006891,
         1193.4544677734375
       ],
       "bounds": [
         1975.203090957513,
         385.7421874999998,
-        3.4042486959151574e-05,
+        0.000034042486959151574,
         1193.4544677734377
       ],
       "renderBounds": [
@@ -1518,8 +1306,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -4.0,
-        "y": -2.0,
+        "x": -4,
+        "y": -2,
         "width": 7,
         "height": 1128
       },
@@ -1573,10 +1361,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 12.0,
-        "height": 12.0
+        "x": 0,
+        "y": 0,
+        "width": 12,
+        "height": 12
       },
       "asset": {
         "format": "svg",
@@ -1606,13 +1394,13 @@
         386.578125
       ],
       "localSize": [
-        1.4295314031187445e-05,
+        0.000014295314031187445,
         1398.5457763671875
       ],
       "bounds": [
         2785.7675541216026,
         386.578125,
-        3.829871138805174e-05,
+        0.00003829871138805174,
         1398.5457763671877
       ],
       "renderBounds": [
@@ -1630,8 +1418,8 @@
       "placement": {
         "x": -2.767578125,
         "y": 0.421875,
-        "width": 2.0,
-        "height": 1399.0
+        "width": 2,
+        "height": 1399
       },
       "asset": {
         "format": "svg",
@@ -1683,10 +1471,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 12.0,
-        "height": 12.0
+        "x": 0,
+        "y": 0,
+        "width": 12,
+        "height": 12
       },
       "asset": {
         "format": "svg",
@@ -1709,8 +1497,8 @@
       ],
       "transform": [
         -1,
-        -1.7163111820650556e-08,
-        -1.7163111820650556e-08,
+        -1.7163111820650556e-8,
+        -1.7163111820650556e-8,
         1,
         6991.48828125,
         279
@@ -1738,8 +1526,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -2.0,
-        "y": -2.0,
+        "x": -2,
+        "y": -2,
         "width": 864,
         "height": 766
       },
@@ -1764,8 +1552,8 @@
       ],
       "transform": [
         -1,
-        -1.7163111820650556e-08,
-        -1.7163111820650556e-08,
+        -1.7163111820650556e-8,
+        -1.7163111820650556e-8,
         1,
         6964.2265625,
         541.75
@@ -1793,8 +1581,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -3.0,
-        "y": -2.0,
+        "x": -3,
+        "y": -2,
         "width": 811,
         "height": 353
       },
@@ -1819,20 +1607,20 @@
       ],
       "transform": [
         -1,
-        -1.7163111820650556e-08,
-        -1.7163111820650556e-08,
+        -1.7163111820650556e-8,
+        -1.7163111820650556e-8,
         1,
         6156.203125,
         540.7421875
       ],
       "localSize": [
-        1.3559094441006891e-05,
+        0.000013559094441006891,
         1193.4544677734375
       ],
       "bounds": [
         6156.203090957513,
         540.7421874999998,
-        3.40424867317779e-05,
+        0.0000340424867317779,
         1193.4544677734377
       ],
       "renderBounds": [
@@ -1848,8 +1636,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -4.0,
-        "y": -2.0,
+        "x": -4,
+        "y": -2,
         "width": 7,
         "height": 1128
       },
@@ -1903,10 +1691,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 12.0,
-        "height": 12.0
+        "x": 0,
+        "y": 0,
+        "width": 12,
+        "height": 12
       },
       "asset": {
         "format": "svg",
@@ -1936,13 +1724,13 @@
         541.578125
       ],
       "localSize": [
-        1.4295314031187445e-05,
+        0.000014295314031187445,
         1398.5457763671875
       ],
       "bounds": [
         6966.767554121602,
         541.578125,
-        3.8298711842799094e-05,
+        0.000038298711842799094,
         1398.5457763671877
       ],
       "renderBounds": [
@@ -1960,8 +1748,8 @@
       "placement": {
         "x": -2.767578125,
         "y": 0.421875,
-        "width": 2.0,
-        "height": 1399.0
+        "width": 2,
+        "height": 1399
       },
       "asset": {
         "format": "svg",
@@ -2013,10 +1801,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 12.0,
-        "height": 12.0
+        "x": 0,
+        "y": 0,
+        "width": 12,
+        "height": 12
       },
       "asset": {
         "format": "svg",
@@ -2129,9 +1917,9 @@
       "hover": true,
       "placement": {
         "x": -35.99853515625,
-        "y": -23.0,
-        "width": 158.0,
-        "height": 179.0
+        "y": -23,
+        "width": 158,
+        "height": 179
       },
       "asset": {
         "format": "svg",
@@ -2183,8 +1971,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 1.0,
+        "x": 1,
+        "y": 1,
         "width": 202.5,
         "height": 299.5
       },
@@ -2194,7 +1982,7 @@
           405,
           599
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1561-local.webp"
       },
       "transformOrigin": [
@@ -2243,10 +2031,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": 1.0,
+        "x": 1,
         "y": 1.5,
-        "width": 113.0,
-        "height": 117.0
+        "width": 113,
+        "height": 117
       },
       "asset": {
         "format": "webp",
@@ -2254,61 +2042,8 @@
           226,
           234
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1562.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1563",
-      "name": "Карточка • Илья Кучеренко",
-      "type": "FRAME",
-      "zOrder": [
-        14,
-        2
-      ],
-      "transform": [
-        -0.9801198840141296,
-        0.1984061598777771,
-        0.1984061598777771,
-        0.9801198840141296,
-        6754.5849609375,
-        955.7854614257812
-      ],
-      "localSize": [
-        305.45361328125,
-        210
-      ],
-      "bounds": [
-        6455.203800916584,
-        955.7854614257812,
-        341.04645359524875,
-        266.4290540748916
-      ],
-      "renderBounds": [
-        6455.2021484375,
-        955.7854614257812,
-        341.04833984375,
-        266.42938232421875
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [
-        "0:1516"
-      ],
-      "hover": true,
-      "placement": {
-        "x": -2.0,
-        "y": -3.0,
-        "width": 310,
-        "height": 215
-      },
-      "asset": {
-        "format": "svg",
-        "file": "0-1563-local.svg"
       },
       "transformOrigin": [
         0,
@@ -2354,7 +2089,7 @@
       ],
       "hover": true,
       "placement": {
-        "x": 0.0,
+        "x": 0,
         "y": -0.7877115496037668,
         "width": 165.41942541679126,
         "height": 392.2803517026764
@@ -2412,10 +2147,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 0.0,
-        "width": 86.0,
-        "height": 165.0
+        "x": 1,
+        "y": 0,
+        "width": 86,
+        "height": 165
       },
       "asset": {
         "format": "webp",
@@ -2423,7 +2158,7 @@
           172,
           330
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1647.webp"
       },
       "transformOrigin": [
@@ -2468,9 +2203,9 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 184.0,
+        "x": 0,
+        "y": 0,
+        "width": 184,
         "height": 184.5
       },
       "asset": {
@@ -2479,118 +2214,8 @@
           368,
           369
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1648-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "11:121",
-      "name": "Блок • Центр партнерства и карьеры",
-      "type": "FRAME",
-      "zOrder": [
-        16
-      ],
-      "transform": [
-        0.6261377930641174,
-        0.7797124981880188,
-        -0.7797124981880188,
-        0.6261377930641174,
-        2050.7666015625,
-        591.9915771484375
-      ],
-      "localSize": [
-        270.90692138671875,
-        189.42681884765625
-      ],
-      "bounds": [
-        1903.0681434149847,
-        591.9915771484375,
-        317.3235200303898,
-        329.83680275129154
-      ],
-      "renderBounds": [
-        1903.068115234375,
-        591.9915771484375,
-        317.32354821099943,
-        329.83680275129154
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.5,
-        "y": 2.0,
-        "width": 266.0,
-        "height": 184.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          532,
-          369
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "11-121-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "11:128",
-      "name": "Блок • Наука",
-      "type": "FRAME",
-      "zOrder": [
-        17
-      ],
-      "transform": [
-        1,
-        0,
-        0,
-        1,
-        2246.955078125,
-        829.7950439453125
-      ],
-      "localSize": [
-        269.54998779296875,
-        187.04998779296875
-      ],
-      "bounds": [
-        2246.955078125,
-        829.7950439453125,
-        269.54998779296875,
-        187.04998779296875
-      ],
-      "renderBounds": [
-        2246.955078125,
-        829.7950439453125,
-        269.550048828125,
-        187.04998779296875
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 2.044921875,
-        "y": 1.7049560546875,
-        "width": 265.5,
-        "height": 184.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          531,
-          368
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "11-128.webp"
       },
       "transformOrigin": [
         0,
@@ -2634,9 +2259,9 @@
       "hover": true,
       "placement": {
         "x": 1.5,
-        "y": 1.0,
+        "y": 1,
         "width": 354.5,
-        "height": 306.0
+        "height": 306
       },
       "asset": {
         "format": "webp",
@@ -2644,63 +2269,8 @@
           709,
           612
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1649.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1650",
-      "name": "Карточка • Медиаискусство",
-      "type": "FRAME",
-      "zOrder": [
-        19
-      ],
-      "transform": [
-        0.4728330373764038,
-        -0.8811520934104919,
-        0.8811520934104919,
-        0.4728330373764038,
-        6813,
-        874.1533203125
-      ],
-      "localSize": [
-        271.4098205566406,
-        190.97967529296875
-      ],
-      "bounds": [
-        6813,
-        634.9999887568501,
-        296.6136705108365,
-        329.4548315015836
-      ],
-      "renderBounds": [
-        6813,
-        634.9999887568501,
-        296.61376953125,
-        329.45484522752486
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.5,
-        "y": 0.0,
-        "width": 269.0,
-        "height": 189.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          538,
-          379
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1650-local.webp"
       },
       "transformOrigin": [
         0,
@@ -2743,10 +2313,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 847.0,
-        "height": 174.0
+        "x": 0,
+        "y": 0,
+        "width": 847,
+        "height": 174
       },
       "asset": {
         "format": "svg",
@@ -2794,9 +2364,9 @@
       "hover": true,
       "placement": {
         "x": 0.5,
-        "y": 1.0,
-        "width": 206.0,
-        "height": 325.0
+        "y": 1,
+        "width": 206,
+        "height": 325
       },
       "asset": {
         "format": "webp",
@@ -2804,7 +2374,7 @@
           412,
           650
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1662.webp"
       },
       "transformOrigin": [
@@ -2851,7 +2421,7 @@
         "x": 0.50048828125,
         "y": 1.5,
         "width": 123.5,
-        "height": 285.0
+        "height": 285
       },
       "asset": {
         "format": "webp",
@@ -2859,7 +2429,7 @@
           247,
           570
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1667.webp"
       },
       "transformOrigin": [
@@ -2903,9 +2473,9 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 0.0,
-        "width": 180.0,
+        "x": 1,
+        "y": 0,
+        "width": 180,
         "height": 288.5
       },
       "asset": {
@@ -2914,7 +2484,7 @@
           360,
           577
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1674.webp"
       },
       "transformOrigin": [
@@ -2958,9 +2528,9 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 0.0,
-        "width": 180.0,
+        "x": 1,
+        "y": 0,
+        "width": 180,
         "height": 288.5
       },
       "asset": {
@@ -2969,7 +2539,7 @@
           360,
           577
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1674.webp"
       },
       "transformOrigin": [
@@ -3018,9 +2588,9 @@
       "hover": true,
       "placement": {
         "x": -12.00146484375,
-        "y": 8.0,
-        "width": 44.0,
-        "height": 1429.0
+        "y": 8,
+        "width": 44,
+        "height": 1429
       },
       "asset": {
         "format": "svg",
@@ -3071,8 +2641,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": 59.0,
-        "y": 101.0,
+        "x": 59,
+        "y": 101,
         "width": 493,
         "height": 544
       },
@@ -3121,10 +2691,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -71.0,
+        "x": -71,
         "y": -82.5,
-        "width": 258.0,
-        "height": 395.0
+        "width": 258,
+        "height": 395
       },
       "asset": {
         "format": "svg",
@@ -3171,10 +2741,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -38.0,
-        "y": -44.0,
-        "width": 138.0,
-        "height": 212.0
+        "x": -38,
+        "y": -44,
+        "width": 138,
+        "height": 212
       },
       "asset": {
         "format": "svg",
@@ -3222,10 +2792,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
+        "x": 0,
         "y": -0.734375,
-        "width": 2.0,
-        "height": 451.0
+        "width": 2,
+        "height": 451
       },
       "asset": {
         "format": "svg",
@@ -3273,10 +2843,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 0.0,
+        "x": 1,
+        "y": 0,
         "width": 186.5,
-        "height": 214.0
+        "height": 214
       },
       "asset": {
         "format": "webp",
@@ -3284,7 +2854,7 @@
           373,
           428
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1730.webp"
       },
       "transformOrigin": [
@@ -3329,10 +2899,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 298.0,
-        "height": 298.0
+        "x": 0,
+        "y": 0,
+        "width": 298,
+        "height": 298
       },
       "asset": {
         "format": "webp",
@@ -3340,7 +2910,7 @@
           596,
           596
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1731.webp"
       },
       "transformOrigin": [
@@ -3420,8 +2990,8 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 0.0,
+        "x": 1,
+        "y": 0,
         "width": 364.5,
         "height": 254.5
       },
@@ -3431,7 +3001,7 @@
           729,
           509
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1735.webp"
       },
       "transformOrigin": [
@@ -3475,10 +3045,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 262.0,
-        "height": 262.0
+        "x": 0,
+        "y": 0,
+        "width": 262,
+        "height": 262
       },
       "asset": {
         "format": "webp",
@@ -3486,283 +3056,8 @@
           524,
           524
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1736.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1738",
-      "name": "Карточка • Офисы",
-      "type": "FRAME",
-      "zOrder": [
-        32
-      ],
-      "transform": [
-        0.9926496744155884,
-        0.12102322280406952,
-        -0.12102322280406952,
-        0.9926496744155884,
-        23.289207458496094,
-        1930.6707763671875
-      ],
-      "localSize": [
-        215.3649444580078,
-        151.70936584472656
-      ],
-      "bounds": [
-        4.928851074405657,
-        1930.6707763671875,
-        232.14229838086317,
-        176.65841226889097
-      ],
-      "renderBounds": [
-        4.928851074405657,
-        1930.6707763671875,
-        232.14230352001573,
-        176.65841226889097
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.0,
-        "y": 0.5,
-        "width": 214.5,
-        "height": 150.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          429,
-          301
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1738-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1741",
-      "name": "Карточка • Соцгум направление",
-      "type": "FRAME",
-      "zOrder": [
-        33
-      ],
-      "transform": [
-        0.9513704776763916,
-        0.30804917216300964,
-        -0.30804917216300964,
-        0.9513704776763916,
-        6066.84521484375,
-        2031
-      ],
-      "localSize": [
-        271.5362548828125,
-        191.02578735351562
-      ],
-      "bounds": [
-        6007.999879187712,
-        2031,
-        317.17691217035735,
-        265.38281309191734
-      ],
-      "renderBounds": [
-        6007.999879187712,
-        2031,
-        317.17691217035735,
-        265.38281309191734
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.5,
-        "y": 1.0,
-        "width": 269.5,
-        "height": 189.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          539,
-          378
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1741-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1747",
-      "name": "Карточка • Ректор",
-      "type": "FRAME",
-      "zOrder": [
-        34
-      ],
-      "transform": [
-        0.9776366949081421,
-        0.21030114591121674,
-        -0.21030114591121674,
-        0.9776366949081421,
-        3222.380859375,
-        1778.8682861328125
-      ],
-      "localSize": [
-        271.7525329589844,
-        191.1793975830078
-      ],
-      "bounds": [
-        3182.175612988677,
-        1778.8682861328125,
-        305.8804945412603,
-        244.0538634731315
-      ],
-      "renderBounds": [
-        3182.175537109375,
-        1778.8682861328125,
-        305.880615234375,
-        244.0538634731315
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.5,
-        "y": 0.0,
-        "width": 270.0,
-        "height": 189.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          540,
-          379
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1747-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1751",
-      "name": "Карточка • Бренд-дизайн",
-      "type": "FRAME",
-      "zOrder": [
-        35
-      ],
-      "transform": [
-        0.840538501739502,
-        -0.5417518019676208,
-        0.5417518019676208,
-        0.840538501739502,
-        1829,
-        1896.140380859375
-      ],
-      "localSize": [
-        269.7551574707031,
-        191.99407958984375
-      ],
-      "bounds": [
-        1829,
-        1750.0000382095623,
-        330.7527344818409,
-        307.5187586511147
-      ],
-      "renderBounds": [
-        1829,
-        1750,
-        330.7527344818409,
-        307.518798828125
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 1.0,
-        "width": 267.5,
-        "height": 190.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          535,
-          380
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1751-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1756",
-      "name": "Карточка • Привлечение и олимпиады",
-      "type": "FRAME",
-      "zOrder": [
-        36
-      ],
-      "transform": [
-        0.6112629175186157,
-        -0.7914276123046875,
-        0.7914276123046875,
-        0.6112629175186157,
-        2074,
-        1749.491455078125
-      ],
-      "localSize": [
-        269.7549133300781,
-        192.00196838378906
-      ],
-      "bounds": [
-        2074,
-        1535.9999681138434,
-        316.84683473290715,
-        330.85517032787357
-      ],
-      "renderBounds": [
-        2074,
-        1535.9999681138434,
-        316.846923828125,
-        330.85517032787357
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 2.0,
-        "y": 0.5,
-        "width": 267.5,
-        "height": 190.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          535,
-          380
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1756-local.webp"
       },
       "transformOrigin": [
         0,
@@ -3806,10 +3101,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
+        "x": 0,
         "y": -0.734375,
-        "width": 12.0,
-        "height": 782.0
+        "width": 12,
+        "height": 782
       },
       "asset": {
         "format": "svg",
@@ -3857,10 +3152,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
+        "x": 0,
         "y": -0.734375,
-        "width": 12.0,
-        "height": 1147.0
+        "width": 12,
+        "height": 1147
       },
       "asset": {
         "format": "svg",
@@ -3908,10 +3203,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 0.0,
+        "x": 1,
+        "y": 0,
         "width": 150.5,
-        "height": 242.0
+        "height": 242
       },
       "asset": {
         "format": "webp",
@@ -3919,7 +3214,7 @@
           301,
           484
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1781.webp"
       },
       "transformOrigin": [
@@ -3964,10 +3259,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 415.0,
-        "height": 415.0
+        "x": 0,
+        "y": 0,
+        "width": 415,
+        "height": 415
       },
       "asset": {
         "format": "webp",
@@ -3975,7 +3270,7 @@
           830,
           830
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1782.webp"
       },
       "transformOrigin": [
@@ -4022,8 +3317,8 @@
       "placement": {
         "x": -0.5,
         "y": -0.8671875,
-        "width": 6.0,
-        "height": 391.0
+        "width": 6,
+        "height": 391
       },
       "asset": {
         "format": "svg",
@@ -4073,8 +3368,8 @@
       "placement": {
         "x": -0.5,
         "y": -0.8671875,
-        "width": 6.0,
-        "height": 574.0
+        "width": 6,
+        "height": 574
       },
       "asset": {
         "format": "svg",
@@ -4122,10 +3417,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 0.0,
-        "width": 75.0,
-        "height": 121.0
+        "x": 1,
+        "y": 0,
+        "width": 75,
+        "height": 121
       },
       "asset": {
         "format": "webp",
@@ -4133,7 +3428,7 @@
           150,
           242
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1803.webp"
       },
       "transformOrigin": [
@@ -4178,8 +3473,8 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
+        "x": 0,
+        "y": 0,
         "width": 207.5,
         "height": 207.5
       },
@@ -4189,118 +3484,8 @@
           415,
           415
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1804.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1805",
-      "name": "Карточка • СРО ЦУ",
-      "type": "FRAME",
-      "zOrder": [
-        39
-      ],
-      "transform": [
-        0.9941739439964294,
-        -0.10778791457414627,
-        0.10778791457414627,
-        0.9941739439964294,
-        4064.37646484375,
-        1840.5509033203125
-      ],
-      "localSize": [
-        274.5,
-        193.5
-      ],
-      "bounds": [
-        4064.37646484375,
-        1810.9631207697093,
-        293.7577090971172,
-        221.96044071391225
-      ],
-      "renderBounds": [
-        4064.37646484375,
-        1810.9631207697093,
-        293.7578125,
-        221.96046321466565
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 2.0,
-        "y": 1.0,
-        "width": 270.0,
-        "height": 189.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          540,
-          378
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1805-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1813",
-      "name": "Карточка • Иностранные языки",
-      "type": "FRAME",
-      "zOrder": [
-        40
-      ],
-      "transform": [
-        0.8073760271072388,
-        0.5900373458862305,
-        -0.5900373458862305,
-        0.8073760271072388,
-        5717.66943359375,
-        1791
-      ],
-      "localSize": [
-        271.56524658203125,
-        190.95327758789062
-      ],
-      "bounds": [
-        5604.999868497514,
-        1791,
-        331.92483498203364,
-        314.4047359502183
-      ],
-      "renderBounds": [
-        5604.999868497514,
-        1791,
-        331.9249361899856,
-        314.40478515625
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.0,
-        "y": 0.5,
-        "width": 270.0,
-        "height": 189.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          540,
-          379
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1813-local.webp"
       },
       "transformOrigin": [
         0,
@@ -4346,7 +3531,7 @@
         "x": 1.5,
         "y": 2.5,
         "width": 274.5,
-        "height": 203.0
+        "height": 203
       },
       "asset": {
         "format": "webp",
@@ -4354,7 +3539,7 @@
           549,
           406
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1819-local.webp"
       },
       "transformOrigin": [
@@ -4398,10 +3583,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 294.0,
-        "height": 294.0
+        "x": 0,
+        "y": 0,
+        "width": 294,
+        "height": 294
       },
       "asset": {
         "format": "webp",
@@ -4426,8 +3611,8 @@
       ],
       "transform": [
         -1,
-        -8.742277657347586e-08,
-        8.742277657347586e-08,
+        -8.742277657347586e-8,
+        8.742277657347586e-8,
         -1,
         6269,
         691
@@ -4454,9 +3639,9 @@
       "hover": true,
       "placement": {
         "x": 1.5,
-        "y": 2.0,
-        "width": 239.0,
-        "height": 231.0
+        "y": 2,
+        "width": 239,
+        "height": 231
       },
       "asset": {
         "format": "webp",
@@ -4464,228 +3649,8 @@
           478,
           462
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1821-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1822",
-      "name": "Карточка • Математика",
-      "type": "FRAME",
-      "zOrder": [
-        44
-      ],
-      "transform": [
-        0.998719334602356,
-        -0.05059294030070305,
-        0.05059294030070305,
-        0.998719334602356,
-        6537,
-        2145.710693359375
-      ],
-      "localSize": [
-        270.9999694824219,
-        190.9527587890625
-      ],
-      "bounds": [
-        6537,
-        2132.0000080818586,
-        280.3137707244132,
-        204.41889747581308
-      ],
-      "renderBounds": [
-        6537,
-        2132,
-        280.31396484375,
-        204.4189453125
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 1.0,
-        "width": 269.0,
-        "height": 189.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          538,
-          378
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1822-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1828",
-      "name": "Карточка • Бизнес и аналитика",
-      "type": "FRAME",
-      "zOrder": [
-        45
-      ],
-      "transform": [
-        0.9410579800605774,
-        -0.3382452428340912,
-        0.3382452428340912,
-        0.9410579800605774,
-        6875,
-        2120.84326171875
-      ],
-      "localSize": [
-        271.5286865234375,
-        191.08836364746094
-      ],
-      "bounds": [
-        6875,
-        2028.999975209208,
-        320.1589672329519,
-        271.6685160167026
-      ],
-      "renderBounds": [
-        6875,
-        2028.999975209208,
-        320.1591796875,
-        271.6685160167026
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 0.5,
-        "width": 269.5,
-        "height": 189.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          539,
-          378
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1828-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1834",
-      "name": "Карточка • Физкультура и спорт",
-      "type": "FRAME",
-      "zOrder": [
-        46
-      ],
-      "transform": [
-        0.8034354448318481,
-        -0.5953918695449829,
-        0.5953918695449829,
-        0.8034354448318481,
-        5535.85400390625,
-        1398.082763671875
-      ],
-      "localSize": [
-        271.567626953125,
-        191.00929260253906
-      ],
-      "bounds": [
-        5535.85400390625,
-        1236.3936065523594,
-        331.9124369861038,
-        315.1527930886532
-      ],
-      "renderBounds": [
-        5535.85400390625,
-        1236.3935546875,
-        331.91259765625,
-        315.1528449535126
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 0.0,
-        "width": 269.5,
-        "height": 189.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          539,
-          378
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1834-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:1840",
-      "name": "Карточка • ML",
-      "type": "FRAME",
-      "zOrder": [
-        47
-      ],
-      "transform": [
-        0.849408745765686,
-        -0.5277356505393982,
-        0.5277356505393982,
-        0.849408745765686,
-        7153,
-        2016.288818359375
-      ],
-      "localSize": [
-        271.5162353515625,
-        191.10043334960938
-      ],
-      "bounds": [
-        7153,
-        1873.0000212641098,
-        331.47877643710854,
-        305.61117650203596
-      ],
-      "renderBounds": [
-        7153,
-        1873,
-        331.47900390625,
-        305.6111977661458
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 0.5,
-        "width": 269.5,
-        "height": 190.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          539,
-          380
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-1840-local.webp"
       },
       "transformOrigin": [
         0,
@@ -4728,8 +3693,8 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -3.0,
-        "y": -2.0,
+        "x": -3,
+        "y": -2,
         "width": 281,
         "height": 281
       },
@@ -4778,8 +3743,8 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -3.0,
-        "y": -2.0,
+        "x": -3,
+        "y": -2,
         "width": 281,
         "height": 281
       },
@@ -4828,10 +3793,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 158.0,
-        "height": 158.0
+        "x": 0,
+        "y": 0,
+        "width": 158,
+        "height": 158
       },
       "asset": {
         "format": "webp",
@@ -4839,7 +3804,7 @@
           316,
           316
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1869.webp"
       },
       "transformOrigin": [
@@ -4897,7 +3862,7 @@
           153,
           395
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1871.webp"
       },
       "transformOrigin": [
@@ -4945,7 +3910,7 @@
       "hover": true,
       "placement": {
         "x": 0.6044921875,
-        "y": 1.0,
+        "y": 1,
         "width": 39.5,
         "height": 39.5
       },
@@ -4955,7 +3920,7 @@
           79,
           79
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1872.webp"
       },
       "transformOrigin": [
@@ -5003,9 +3968,9 @@
       "hover": true,
       "placement": {
         "x": -0.00048828125,
-        "y": 0.0,
-        "width": 2.0,
-        "height": 500.0
+        "y": 0,
+        "width": 2,
+        "height": 500
       },
       "asset": {
         "format": "svg",
@@ -5056,8 +4021,8 @@
       "hover": true,
       "placement": {
         "x": 1.5,
-        "y": 1.0,
-        "width": 72.0,
+        "y": 1,
+        "width": 72,
         "height": 186.5
       },
       "asset": {
@@ -5066,7 +4031,7 @@
           144,
           373
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1880.webp"
       },
       "transformOrigin": [
@@ -5114,9 +4079,9 @@
       "hover": true,
       "placement": {
         "x": -0.99951171875,
-        "y": 0.0,
-        "width": 2.0,
-        "height": 391.0
+        "y": 0,
+        "width": 2,
+        "height": 391
       },
       "asset": {
         "format": "svg",
@@ -5177,7 +4142,7 @@
           127,
           327
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1889.webp"
       },
       "transformOrigin": [
@@ -5226,7 +4191,7 @@
       "placement": {
         "x": 1.203369140625,
         "y": -0.390625,
-        "width": 224.0,
+        "width": 224,
         "height": 359.5
       },
       "asset": {
@@ -5235,7 +4200,7 @@
           448,
           719
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1893.webp"
       },
       "transformOrigin": [
@@ -5284,8 +4249,8 @@
       "placement": {
         "x": 1.064697265625,
         "y": -0.21875,
-        "width": 144.0,
-        "height": 231.0
+        "width": 144,
+        "height": 231
       },
       "asset": {
         "format": "webp",
@@ -5293,7 +4258,7 @@
           288,
           462
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1894.webp"
       },
       "transformOrigin": [
@@ -5340,7 +4305,7 @@
       ],
       "hover": true,
       "placement": {
-        "x": 0.0,
+        "x": 0,
         "y": 1.444673265729632,
         "width": 647.213623046875,
         "height": 149.52368300301688
@@ -5395,10 +4360,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
+        "x": 1,
         "y": 1.5,
         "width": 468.5,
-        "height": 444.0
+        "height": 444
       },
       "asset": {
         "format": "webp",
@@ -5406,7 +4371,7 @@
           937,
           888
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-1896-local.webp"
       },
       "transformOrigin": [
@@ -5799,10 +4764,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 36.0,
-        "height": 40.0
+        "x": 0,
+        "y": 0,
+        "width": 36,
+        "height": 40
       },
       "asset": {
         "format": "svg",
@@ -5849,10 +4814,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 36.0,
-        "height": 40.0
+        "x": 0,
+        "y": 0,
+        "width": 36,
+        "height": 40
       },
       "asset": {
         "format": "svg",
@@ -5899,10 +4864,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 36.0,
-        "height": 40.0
+        "x": 0,
+        "y": 0,
+        "width": 36,
+        "height": 40
       },
       "asset": {
         "format": "svg",
@@ -5949,10 +4914,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 36.0,
-        "height": 40.0
+        "x": 0,
+        "y": 0,
+        "width": 36,
+        "height": 40
       },
       "asset": {
         "format": "svg",
@@ -5999,10 +4964,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 36.0,
-        "height": 40.0
+        "x": 0,
+        "y": 0,
+        "width": 36,
+        "height": 40
       },
       "asset": {
         "format": "svg",
@@ -6049,10 +5014,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 36.0,
-        "height": 40.0
+        "x": 0,
+        "y": 0,
+        "width": 36,
+        "height": 40
       },
       "asset": {
         "format": "svg",
@@ -6099,10 +5064,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 36.0,
-        "height": 40.0
+        "x": 0,
+        "y": 0,
+        "width": 36,
+        "height": 40
       },
       "asset": {
         "format": "svg",
@@ -6125,22 +5090,22 @@
         0,
         0,
         1,
-        4605,
-        645
+        4654,
+        683
       ],
       "localSize": [
         35.70000076293945,
         39.70000076293945
       ],
       "bounds": [
-        4605,
-        645,
+        4654,
+        683,
         35.70000076293945,
         39.70000076293945
       ],
       "renderBounds": [
-        4605,
-        645,
+        4654,
+        683,
         35.7001953125,
         39.70001220703125
       ],
@@ -6149,10 +5114,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 36.0,
-        "height": 40.0
+        "x": 0,
+        "y": 0,
+        "width": 36,
+        "height": 40
       },
       "asset": {
         "format": "svg",
@@ -6199,10 +5164,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 36.0,
-        "height": 40.0
+        "x": 0,
+        "y": 0,
+        "width": 36,
+        "height": 40
       },
       "asset": {
         "format": "svg",
@@ -6249,10 +5214,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 36.0,
-        "height": 40.0
+        "x": 0,
+        "y": 0,
+        "width": 36,
+        "height": 40
       },
       "asset": {
         "format": "svg",
@@ -6299,10 +5264,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 76.0,
-        "height": 76.0
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 76
       },
       "asset": {
         "format": "svg",
@@ -6349,10 +5314,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 76.0,
-        "height": 76.0
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 76
       },
       "asset": {
         "format": "svg",
@@ -6399,10 +5364,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 76.0,
-        "height": 76.0
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 76
       },
       "asset": {
         "format": "svg",
@@ -6449,10 +5414,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 76.0,
-        "height": 76.0
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 76
       },
       "asset": {
         "format": "svg",
@@ -6499,10 +5464,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 76.0,
-        "height": 76.0
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 76
       },
       "asset": {
         "format": "svg",
@@ -6549,10 +5514,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 76.0,
-        "height": 76.0
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 76
       },
       "asset": {
         "format": "svg",
@@ -6599,10 +5564,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 76.0,
-        "height": 76.0
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 76
       },
       "asset": {
         "format": "svg",
@@ -6625,22 +5590,22 @@
         0,
         0,
         1,
-        4672,
-        511
+        4872,
+        310
       ],
       "localSize": [
         75.69999694824219,
         75.69999694824219
       ],
       "bounds": [
-        4672,
-        511,
+        4872,
+        310,
         75.69999694824219,
         75.69999694824219
       ],
       "renderBounds": [
-        4672,
-        511,
+        4872,
+        310,
         75.7001953125,
         75.70001220703125
       ],
@@ -6649,10 +5614,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 76.0,
-        "height": 76.0
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 76
       },
       "asset": {
         "format": "svg",
@@ -6699,10 +5664,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 76.0,
-        "height": 76.0
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 76
       },
       "asset": {
         "format": "svg",
@@ -6752,10 +5717,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": -10.0,
-        "y": 343.0,
-        "width": 32.0,
-        "height": 391.0
+        "x": -10,
+        "y": 343,
+        "width": 32,
+        "height": 391
       },
       "asset": {
         "format": "svg",
@@ -6803,10 +5768,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 0.0,
-        "width": 197.0,
-        "height": 196.0
+        "x": 0,
+        "y": 0,
+        "width": 197,
+        "height": 196
       },
       "asset": {
         "format": "webp",
@@ -6872,7 +5837,7 @@
           123,
           335
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2015.webp"
       },
       "transformOrigin": [
@@ -6920,7 +5885,7 @@
       "hover": true,
       "placement": {
         "x": 1.4840559895833394,
-        "y": 2.0,
+        "y": 2,
         "width": 138.0925,
         "height": 604.9766666666667
       },
@@ -6988,7 +5953,7 @@
           1811,
           1663
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2020-local.webp"
       },
       "transformOrigin": [
@@ -7005,8 +5970,8 @@
       ],
       "transform": [
         -1,
-        8.742277657347586e-08,
-        -8.742277657347586e-08,
+        8.742277657347586e-8,
+        -8.742277657347586e-8,
         -1,
         3210,
         895
@@ -7032,9 +5997,9 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
+        "x": 1,
         "y": 1.5,
-        "width": 234.0,
+        "width": 234,
         "height": 226.5
       },
       "asset": {
@@ -7043,833 +6008,8 @@
           468,
           453
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2021-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2022",
-      "name": "Карточка • Дизайн · 01",
-      "type": "FRAME",
-      "zOrder": [
-        82
-      ],
-      "transform": [
-        0.6188254952430725,
-        0.7855284810066223,
-        -0.7855284810066223,
-        0.6188254952430725,
-        5441.96533203125,
-        1462
-      ],
-      "localSize": [
-        271.7370300292969,
-        190.91038513183594
-      ],
-      "bounds": [
-        5291.99978719025,
-        1462,
-        318.12334702476164,
-        331.59739005841857
-      ],
-      "renderBounds": [
-        5291.99978719025,
-        1462,
-        318.12334702476164,
-        331.597412109375
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 1.5,
-        "width": 269.0,
-        "height": 188.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          538,
-          377
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2022-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2028",
-      "name": "Карточка • Дизайн · 02",
-      "type": "FRAME",
-      "zOrder": [
-        83
-      ],
-      "transform": [
-        0.5746952891349792,
-        -0.8183674812316895,
-        0.8183674812316895,
-        0.5746952891349792,
-        5805.43115234375,
-        1172.3636474609375
-      ],
-      "localSize": [
-        271.5452575683594,
-        191.01669311523438
-      ],
-      "bounds": [
-        5805.43115234375,
-        950.1398389843089,
-        312.37763032940165,
-        332.00020215609584
-      ],
-      "renderBounds": [
-        5805.43115234375,
-        950.1398315429688,
-        312.37763032940165,
-        332.00020959743597
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 0.0,
-        "width": 269.0,
-        "height": 189.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          538,
-          379
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2028-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2034",
-      "name": "Карточка • Центр Благополучия",
-      "type": "FRAME",
-      "zOrder": [
-        84
-      ],
-      "transform": [
-        0.9857531785964966,
-        -0.1681983470916748,
-        0.1681983470916748,
-        0.9857531785964966,
-        5321.03271484375,
-        579.399658203125
-      ],
-      "localSize": [
-        268.3460388183594,
-        190.0841064453125
-      ],
-      "bounds": [
-        5321.03271484375,
-        534.2642980252785,
-        296.49479324147615,
-        232.51137230698805
-      ],
-      "renderBounds": [
-        5321.03271484375,
-        534.2642822265625,
-        296.49479324147615,
-        232.51141357421875
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 1.0,
-        "width": 266.5,
-        "height": 187.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          533,
-          375
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2034-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2040",
-      "name": "Карточка • Практика и дипломы",
-      "type": "FRAME",
-      "zOrder": [
-        85
-      ],
-      "transform": [
-        0.8674589991569519,
-        -0.497508704662323,
-        0.497508704662323,
-        0.8674589991569519,
-        5649.4189453125,
-        528.3416137695312
-      ],
-      "localSize": [
-        268.80670166015625,
-        190.31500244140625
-      ],
-      "bounds": [
-        5649.4189453125,
-        394.6079398220354,
-        327.86216273123136,
-        298.82413548987097
-      ],
-      "renderBounds": [
-        5649.4189453125,
-        394.6079398220354,
-        327.8623046875,
-        298.82413548987097
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 1.0,
-        "width": 266.0,
-        "height": 187.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          532,
-          375
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2040-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2045",
-      "name": "Карточка • Education Core",
-      "type": "FRAME",
-      "zOrder": [
-        86
-      ],
-      "transform": [
-        0.9931018352508545,
-        -0.11725500971078873,
-        0.11725500971078873,
-        0.9931018352508545,
-        240.04444885253906,
-        1989.32275390625
-      ],
-      "localSize": [
-        215.61288452148438,
-        151.68255615234375
-      ],
-      "bounds": [
-        240.04444885253906,
-        1964.0410630379122,
-        231.911090916617,
-        175.9179157587712
-      ],
-      "renderBounds": [
-        240.04444885253906,
-        1964.041015625,
-        231.911090916617,
-        175.91796875
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.5,
-        "y": 0.5,
-        "width": 214.5,
-        "height": 150.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          429,
-          301
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2045-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2050",
-      "name": "Карточка • Фабрика курсов",
-      "type": "FRAME",
-      "zOrder": [
-        87
-      ],
-      "transform": [
-        0.9396969079971313,
-        -0.3420083522796631,
-        0.3420083522796631,
-        0.9396969079971313,
-        456.7422790527344,
-        1951.58056640625
-      ],
-      "localSize": [
-        215.6239013671875,
-        151.7340087890625
-      ],
-      "bounds": [
-        456.7422790527344,
-        1877.8353911875456,
-        254.5154117357597,
-        216.32915411579597
-      ],
-      "renderBounds": [
-        456.7422790527344,
-        1877.8353911875456,
-        254.5154117357597,
-        216.3291595937044
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.5,
-        "y": 0.5,
-        "width": 214.0,
-        "height": 150.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          428,
-          300
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2050-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2053",
-      "name": "Карточка • Мария Бочаров",
-      "type": "FRAME",
-      "zOrder": [
-        88
-      ],
-      "transform": [
-        0.724405825138092,
-        -0.6893738508224487,
-        0.6893738508224487,
-        0.724405825138092,
-        5928.2744140625,
-        368.49212646484375
-      ],
-      "localSize": [
-        268.7008056640625,
-        190.35052490234375
-      ],
-      "bounds": [
-        5928.2744140625,
-        183.25681734511454,
-        325.87110320034844,
-        323.12633817708047
-      ],
-      "renderBounds": [
-        5928.2744140625,
-        183.25681734511454,
-        325.87110320034844,
-        323.1263461070339
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 0.5,
-        "width": 267.0,
-        "height": 188.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          534,
-          377
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2053-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2058",
-      "name": "Карточка • Маркетинг",
-      "type": "FRAME",
-      "zOrder": [
-        89
-      ],
-      "transform": [
-        0.9506556987762451,
-        0.3102480173110962,
-        -0.3102480173110962,
-        0.9506556987762451,
-        1063.5087890625,
-        1888
-      ],
-      "localSize": [
-        269.5390319824219,
-        191.8104248046875
-      ],
-      "bounds": [
-        1003.9999850672466,
-        1888,
-        315.74762079197535,
-        265.96962368576715
-      ],
-      "renderBounds": [
-        1003.9999850672466,
-        1888,
-        315.74762079197535,
-        265.9697265625
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.0,
-        "y": 1.0,
-        "width": 267.5,
-        "height": 190.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          535,
-          380
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2058-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2063",
-      "name": "Карточка • Бренд",
-      "type": "FRAME",
-      "zOrder": [
-        90
-      ],
-      "transform": [
-        0.9989768266677856,
-        0.045225195586681366,
-        -0.045225195586681366,
-        0.9989768266677856,
-        1322.6654052734375,
-        1967
-      ],
-      "localSize": [
-        269.3465881347656,
-        191.60577392578125
-      ],
-      "bounds": [
-        1313.9999966721066,
-        1967,
-        277.7364084899941,
-        203.5909801366024
-      ],
-      "renderBounds": [
-        1313.9999966721066,
-        1967,
-        277.7364535232059,
-        203.591064453125
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.0,
-        "y": 1.0,
-        "width": 267.5,
-        "height": 189.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          535,
-          379
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2063-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2068",
-      "name": "Карточка • PR",
-      "type": "FRAME",
-      "zOrder": [
-        91
-      ],
-      "transform": [
-        0.9670069217681885,
-        -0.25475001335144043,
-        0.25475001335144043,
-        0.9670069217681885,
-        1566.406494140625,
-        1972.453125
-      ],
-      "localSize": [
-        269.57586669921875,
-        191.81675720214844
-      ],
-      "bounds": [
-        1566.406494140625,
-        1903.778669359148,
-        309.54705049808035,
-        254.16258756645766
-      ],
-      "renderBounds": [
-        1566.406494140625,
-        1903.778669359148,
-        309.54705049808035,
-        254.16258756645766
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 0.0,
-        "width": 267.5,
-        "height": 190.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          535,
-          380
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2068-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2073",
-      "name": "Карточка • Школа технологий",
-      "type": "FRAME",
-      "zOrder": [
-        92
-      ],
-      "transform": [
-        0.607548177242279,
-        0.794282853603363,
-        -0.794282853603363,
-        0.607548177242279,
-        3952.994873046875,
-        929.6121215820312
-      ],
-      "localSize": [
-        269.76068115234375,
-        192.00033569335938
-      ],
-      "bounds": [
-        3800.49229851955,
-        929.6121215820312,
-        316.3951846530672,
-        330.9157375960767
-      ],
-      "renderBounds": [
-        3800.4921875,
-        929.6121215820312,
-        316.3955078125,
-        330.9157375960767
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 1.5,
-        "width": 267.5,
-        "height": 189.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          535,
-          379
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2073-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2078",
-      "name": "Карточка • Школа дизайна",
-      "type": "FRAME",
-      "zOrder": [
-        93
-      ],
-      "transform": [
-        0.805338442325592,
-        0.5928153395652771,
-        -0.5928153395652771,
-        0.805338442325592,
-        4193.388671875,
-        1216.596923828125
-      ],
-      "localSize": [
-        269.7225646972656,
-        191.95703125
-      ],
-      "bounds": [
-        4079.5935992125887,
-        1216.596923828125,
-        331.0130227757709,
-        314.48605031974694
-      ],
-      "renderBounds": [
-        4079.593505859375,
-        1216.596923828125,
-        331.0131161289846,
-        314.486083984375
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.5,
-        "y": 1.0,
-        "width": 268.5,
-        "height": 189.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          537,
-          379
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2078-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2083",
-      "name": "Карточка • Школа естественных наук",
-      "type": "FRAME",
-      "zOrder": [
-        94
-      ],
-      "transform": [
-        0.947358250617981,
-        0.3201754689216614,
-        -0.3201754689216614,
-        0.947358250617981,
-        4484.9990234375,
-        1401.76904296875
-      ],
-      "localSize": [
-        269.54656982421875,
-        191.81727600097656
-      ],
-      "bounds": [
-        4423.583837146612,
-        1401.76904296875,
-        316.77235313963774,
-        268.02187842028616
-      ],
-      "renderBounds": [
-        4423.583837146612,
-        1401.76904296875,
-        316.77235313963774,
-        268.02187842028616
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 1.0,
-        "width": 267.0,
-        "height": 189.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          534,
-          379
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2083-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2088",
-      "name": "Карточка • Бухгалтерия",
-      "type": "FRAME",
-      "zOrder": [
-        95
-      ],
-      "transform": [
-        0.7957756519317627,
-        -0.6055915355682373,
-        0.6055915355682373,
-        0.7957756519317627,
-        1562,
-        739.8285522460938
-      ],
-      "localSize": [
-        277.1316223144531,
-        194.9754180908203
-      ],
-      "bounds": [
-        1562,
-        571.9999875341673,
-        338.6100602578699,
-        322.985255153817
-      ],
-      "renderBounds": [
-        1562,
-        571.9999875341673,
-        338.610107421875,
-        322.985255153817
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 0.0,
-        "width": 275.0,
-        "height": 193.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          550,
-          387
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2088-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2093",
-      "name": "Карточка • Финансы",
-      "type": "FRAME",
-      "zOrder": [
-        96
-      ],
-      "transform": [
-        1,
-        0,
-        0,
-        1,
-        370.3299865722656,
-        963.6900024414062
-      ],
-      "localSize": [
-        276,
-        193.5
-      ],
-      "bounds": [
-        370.3299865722656,
-        963.6900024414062,
-        276,
-        193.5
-      ],
-      "renderBounds": [
-        370.3299865722656,
-        963.6900024414062,
-        276,
-        193.5
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.170013427734375,
-        "y": 0.80999755859375,
-        "width": 275.0,
-        "height": 192.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          550,
-          385
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2093.webp"
       },
       "transformOrigin": [
         0,
@@ -7913,7 +6053,7 @@
       "hover": true,
       "placement": {
         "x": 1.5,
-        "y": -1.0,
+        "y": -1,
         "width": 347.5,
         "height": 440.5
       },
@@ -7923,448 +6063,8 @@
           695,
           881
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2098-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2103",
-      "name": "Карточка • АХО",
-      "type": "FRAME",
-      "zOrder": [
-        98
-      ],
-      "transform": [
-        0.9924413561820984,
-        0.12272004783153534,
-        -0.12272004783153534,
-        0.9924413561820984,
-        68.5119400024414,
-        913.9586791992188
-      ],
-      "localSize": [
-        278.94305419921875,
-        196.85870361328125
-      ],
-      "bounds": [
-        44.35343047896549,
-        913.9586791992188,
-        300.99313253052514,
-        229.60262374381728
-      ],
-      "renderBounds": [
-        44.35343047896549,
-        913.9586791992188,
-        300.99313476761654,
-        229.60262374381728
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.5,
-        "y": 1.5,
-        "width": 275.0,
-        "height": 192.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          550,
-          385
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2103-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2108",
-      "name": "Карточка • Служба безопасности",
-      "type": "FRAME",
-      "zOrder": [
-        99
-      ],
-      "transform": [
-        0.9932481646537781,
-        -0.11600884795188904,
-        0.11600884795188904,
-        0.9932481646537781,
-        700.3579711914062,
-        962.1102294921875
-      ],
-      "localSize": [
-        276.8159484863281,
-        194.787841796875
-      ],
-      "bounds": [
-        700.3579711914062,
-        929.9971302135791,
-        297.5440459028305,
-        225.58576564022496
-      ],
-      "renderBounds": [
-        700.3579711914062,
-        929.9971302135791,
-        297.5440673828125,
-        225.58576564022496
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.5,
-        "y": 0.5,
-        "width": 275.0,
-        "height": 192.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          550,
-          385
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2108-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2113",
-      "name": "Карточка • Юристы",
-      "type": "FRAME",
-      "zOrder": [
-        100
-      ],
-      "transform": [
-        0.9655893445014954,
-        -0.26007166504859924,
-        0.26007166504859924,
-        0.9655893445014954,
-        1002.659423828125,
-        927.5869750976562
-      ],
-      "localSize": [
-        276.8782653808594,
-        194.75595092773438
-      ],
-      "bounds": [
-        1002.659423828125,
-        855.5787836042882,
-        318.00120721171425,
-        260.06246248744446
-      ],
-      "renderBounds": [
-        1002.659423828125,
-        855.5787836042882,
-        318.001220703125,
-        260.06246248744446
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 1.0,
-        "width": 274.5,
-        "height": 192.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          549,
-          385
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2113-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2118",
-      "name": "Карточка • Военно-учебный стол",
-      "type": "FRAME",
-      "zOrder": [
-        101
-      ],
-      "transform": [
-        0.9177884459495544,
-        -0.3970697224140167,
-        0.3970697224140167,
-        0.9177884459495544,
-        1283.5478515625,
-        853.3363037109375
-      ],
-      "localSize": [
-        277.0079650878906,
-        194.90203857421875
-      ],
-      "bounds": [
-        1283.5478515625,
-        743.3448279070171,
-        331.6244081482546,
-        288.8703148993527
-      ],
-      "renderBounds": [
-        1283.5478515625,
-        743.3448279070171,
-        331.6244081482546,
-        288.8703148993527
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 0.5,
-        "width": 275.0,
-        "height": 193.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          550,
-          386
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2118-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2123",
-      "name": "Карточка • Продукт",
-      "type": "FRAME",
-      "zOrder": [
-        102
-      ],
-      "transform": [
-        0.8368375301361084,
-        0.5474513173103333,
-        -0.5474513173103333,
-        0.8368375301361084,
-        5215.12158203125,
-        2280.99365234375
-      ],
-      "localSize": [
-        268.5953063964844,
-        189.55845642089844
-      ],
-      "bounds": [
-        5111.347555356316,
-        2280.99365234375,
-        328.5446594859195,
-        305.67248479780574
-      ],
-      "renderBounds": [
-        5111.347555356316,
-        2280.99365234375,
-        328.5446594859195,
-        305.67248479780574
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.0,
-        "y": 0.5,
-        "width": 267.0,
-        "height": 187.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          534,
-          375
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2123-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2128",
-      "name": "Карточка • Аналитика",
-      "type": "FRAME",
-      "zOrder": [
-        103
-      ],
-      "transform": [
-        0.9849594831466675,
-        0.1727857142686844,
-        -0.1727857142686844,
-        0.9849594831466675,
-        5478.42041015625,
-        2442.19482421875
-      ],
-      "localSize": [
-        268.23516845703125,
-        189.49319458007812
-      ],
-      "bounds": [
-        5445.678693181677,
-        2442.19482421875,
-        296.9424898597699,
-        232.99032416723367
-      ],
-      "renderBounds": [
-        5445.678693181677,
-        2442.19482421875,
-        296.9424898597699,
-        232.99032416723367
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.0,
-        "y": 1.0,
-        "width": 267.0,
-        "height": 187.0
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          534,
-          374
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2128-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2133",
-      "name": "Карточка • Разработка",
-      "type": "FRAME",
-      "zOrder": [
-        104
-      ],
-      "transform": [
-        0.855114758014679,
-        -0.5184387564659119,
-        0.5184387564659119,
-        0.855114758014679,
-        6092.74462890625,
-        2426.129638671875
-      ],
-      "localSize": [
-        268.5483703613281,
-        189.78326416015625
-      ],
-      "bounds": [
-        6092.74462890625,
-        2286.903755490801,
-        328.03067420599655,
-        301.512353188622
-      ],
-      "renderBounds": [
-        6092.74462890625,
-        2286.903755490801,
-        328.03076171875,
-        301.512353188622
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 0.0,
-        "width": 266.5,
-        "height": 187.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          533,
-          375
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2133-local.webp"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2138",
-      "name": "Карточка • Продуктовый дизайн",
-      "type": "FRAME",
-      "zOrder": [
-        105
-      ],
-      "transform": [
-        0.981414794921875,
-        -0.19189846515655518,
-        0.19189846515655518,
-        0.981414794921875,
-        5794.89453125,
-        2486.86474609375
-      ],
-      "localSize": [
-        268.3638916015625,
-        189.55221557617188
-      ],
-      "bounds": [
-        5794.89453125,
-        2435.36612719197,
-        299.7510728766756,
-        237.52796767845575
-      ],
-      "renderBounds": [
-        5794.89453125,
-        2435.36612719197,
-        299.7510728766756,
-        237.52796767845575
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 0.0,
-        "y": 0.5,
-        "width": 266.5,
-        "height": 187.5
-      },
-      "asset": {
-        "format": "webp",
-        "pixels": [
-          533,
-          375
-        ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "0-2138-local.webp"
       },
       "transformOrigin": [
         0,
@@ -8465,8 +6165,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -2.0,
-        "y": -4.0,
+        "x": -2,
+        "y": -4,
         "width": 840,
         "height": 600
       },
@@ -8518,8 +6218,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -2.0,
-        "y": -4.0,
+        "x": -2,
+        "y": -4,
         "width": 829,
         "height": 615
       },
@@ -8571,8 +6271,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -2.0,
-        "y": -3.0,
+        "x": -2,
+        "y": -3,
         "width": 843,
         "height": 641
       },
@@ -8626,8 +6326,8 @@
       "placement": {
         "x": -1.15386962890625,
         "y": -1.515625,
-        "width": 278.0,
-        "height": 226.0
+        "width": 278,
+        "height": 226
       },
       "asset": {
         "format": "svg",
@@ -8680,7 +6380,7 @@
         "x": 1.34100341796875,
         "y": 0.65625,
         "width": 323.5,
-        "height": 407.0
+        "height": 407
       },
       "asset": {
         "format": "webp",
@@ -8688,7 +6388,7 @@
           647,
           814
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2149.webp"
       },
       "transformOrigin": [
@@ -8737,8 +6437,8 @@
       "placement": {
         "x": 0.84796142578125,
         "y": 1.484375,
-        "width": 128.0,
-        "height": 123.0
+        "width": 128,
+        "height": 123
       },
       "asset": {
         "format": "webp",
@@ -8746,7 +6446,7 @@
           256,
           246
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2150.webp"
       },
       "transformOrigin": [
@@ -8795,8 +6495,8 @@
       "placement": {
         "x": -61.1519775390625,
         "y": -71.8125,
-        "width": 223.0,
-        "height": 319.0
+        "width": 223,
+        "height": 319
       },
       "asset": {
         "format": "svg",
@@ -8848,8 +6548,8 @@
       "placement": {
         "x": -35.664306640625,
         "y": -41.34375,
-        "width": 122.0,
-        "height": 198.0
+        "width": 122,
+        "height": 198
       },
       "asset": {
         "format": "svg",
@@ -8901,8 +6601,8 @@
       "placement": {
         "x": -33.1446533203125,
         "y": -38.515625,
-        "width": 119.0,
-        "height": 183.0
+        "width": 119,
+        "height": 183
       },
       "asset": {
         "format": "svg",
@@ -8954,8 +6654,8 @@
       "placement": {
         "x": -19.66455078125,
         "y": -22.34375,
-        "width": 69.0,
-        "height": 106.0
+        "width": 69,
+        "height": 106
       },
       "asset": {
         "format": "svg",
@@ -9007,8 +6707,8 @@
       "placement": {
         "x": -19.66455078125,
         "y": -22.34375,
-        "width": 69.0,
-        "height": 106.0
+        "width": 69,
+        "height": 106
       },
       "asset": {
         "format": "svg",
@@ -9114,8 +6814,8 @@
       "placement": {
         "x": -34.449951171875,
         "y": -40.0625,
-        "width": 123.0,
-        "height": 188.0
+        "width": 123,
+        "height": 188
       },
       "asset": {
         "format": "svg",
@@ -9163,10 +6863,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -34.0,
-        "y": -40.0,
-        "width": 123.0,
-        "height": 188.0
+        "x": -34,
+        "y": -40,
+        "width": 123,
+        "height": 188
       },
       "asset": {
         "format": "svg",
@@ -9216,8 +6916,8 @@
       "placement": {
         "x": -18.274658203125,
         "y": -21.3515625,
-        "width": 66.0,
-        "height": 101.0
+        "width": 66,
+        "height": 101
       },
       "asset": {
         "format": "svg",
@@ -9267,8 +6967,8 @@
       "placement": {
         "x": -18.0999755859375,
         "y": -21.0546875,
-        "width": 66.0,
-        "height": 101.0
+        "width": 66,
+        "height": 101
       },
       "asset": {
         "format": "svg",
@@ -9318,8 +7018,8 @@
       "placement": {
         "x": -0.149169921875,
         "y": -0.203125,
-        "width": 200.0,
-        "height": 175.0
+        "width": 200,
+        "height": 175
       },
       "asset": {
         "format": "svg",
@@ -9367,8 +7067,8 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -2.0,
-        "y": -2.0,
+        "x": -2,
+        "y": -2,
         "width": 452,
         "height": 312
       },
@@ -9418,10 +7118,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 1.0,
-        "width": 205.0,
-        "height": 601.0
+        "x": 1,
+        "y": 1,
+        "width": 205,
+        "height": 601
       },
       "asset": {
         "format": "webp",
@@ -9429,7 +7129,7 @@
           410,
           1202
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2293-local.webp"
       },
       "transformOrigin": [
@@ -9474,8 +7174,8 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -3.0,
-        "y": -6.0,
+        "x": -3,
+        "y": -6,
         "width": 188,
         "height": 119
       },
@@ -9527,8 +7227,8 @@
       "placement": {
         "x": -36.0009765625,
         "y": -41.75,
-        "width": 129.0,
-        "height": 198.0
+        "width": 129,
+        "height": 198
       },
       "asset": {
         "format": "svg",
@@ -9577,9 +7277,9 @@
       "hover": true,
       "placement": {
         "x": -19.5009765625,
-        "y": -22.0,
-        "width": 69.0,
-        "height": 106.0
+        "y": -22,
+        "width": 69,
+        "height": 106
       },
       "asset": {
         "format": "svg",
@@ -9628,9 +7328,9 @@
       "hover": true,
       "placement": {
         "x": -19.0009765625,
-        "y": -22.0,
-        "width": 69.0,
-        "height": 106.0
+        "y": -22,
+        "width": 69,
+        "height": 106
       },
       "asset": {
         "format": "svg",
@@ -9679,9 +7379,9 @@
       "hover": true,
       "placement": {
         "x": -19.0009765625,
-        "y": -22.0,
-        "width": 69.0,
-        "height": 106.0
+        "y": -22,
+        "width": 69,
+        "height": 106
       },
       "asset": {
         "format": "svg",
@@ -9734,7 +7434,7 @@
         "x": 15.5,
         "y": -0.5,
         "width": 322.5,
-        "height": 569.0
+        "height": 569
       },
       "asset": {
         "format": "webp",
@@ -9742,7 +7442,7 @@
           645,
           1138
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2317-local.webp"
       },
       "transformOrigin": [
@@ -9791,7 +7491,7 @@
       "placement": {
         "x": 1.5,
         "y": 0.5,
-        "width": 162.0,
+        "width": 162,
         "height": 157.5
       },
       "asset": {
@@ -9800,7 +7500,7 @@
           324,
           315
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2318-local.webp"
       },
       "transformOrigin": [
@@ -9848,9 +7548,9 @@
       "hover": true,
       "placement": {
         "x": -85.5,
-        "y": -96.0,
-        "width": 281.0,
-        "height": 414.0
+        "y": -96,
+        "width": 281,
+        "height": 414
       },
       "asset": {
         "format": "svg",
@@ -9900,10 +7600,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": 2.0,
+        "x": 2,
         "y": 1.5,
         "width": 362.5,
-        "height": 943.0
+        "height": 943
       },
       "asset": {
         "format": "webp",
@@ -9911,7 +7611,7 @@
           725,
           1886
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2324-local.webp"
       },
       "transformOrigin": [
@@ -9958,10 +7658,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": -30.0,
-        "y": -44.0,
-        "width": 130.0,
-        "height": 212.0
+        "x": -30,
+        "y": -44,
+        "width": 130,
+        "height": 212
       },
       "asset": {
         "format": "svg",
@@ -10011,10 +7711,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": -38.0,
-        "y": -25.0,
-        "width": 138.0,
-        "height": 193.0
+        "x": -38,
+        "y": -25,
+        "width": 138,
+        "height": 193
       },
       "asset": {
         "format": "svg",
@@ -10066,7 +7766,7 @@
       "placement": {
         "x": 1.5,
         "y": 1.5,
-        "width": 172.0,
+        "width": 172,
         "height": 294.5
       },
       "asset": {
@@ -10075,7 +7775,7 @@
           344,
           589
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2334.webp"
       },
       "transformOrigin": [
@@ -10122,10 +7822,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 1.0,
-        "width": 472.0,
-        "height": 285.0
+        "x": 1,
+        "y": 1,
+        "width": 472,
+        "height": 285
       },
       "asset": {
         "format": "webp",
@@ -10133,7 +7833,7 @@
           944,
           570
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2335.webp"
       },
       "transformOrigin": [
@@ -10180,10 +7880,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": 1.0,
+        "x": 0,
+        "y": 1,
         "width": 118.5,
-        "height": 255.0
+        "height": 255
       },
       "asset": {
         "format": "webp",
@@ -10191,7 +7891,7 @@
           237,
           510
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2337-local.webp"
       },
       "transformOrigin": [
@@ -10238,8 +7938,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -27.0,
-        "y": -17.0,
+        "x": -27,
+        "y": -17,
         "width": 94,
         "height": 122
       },
@@ -10291,8 +7991,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -16.0,
-        "y": -14.0,
+        "x": -16,
+        "y": -14,
         "width": 57,
         "height": 77
       },
@@ -10344,8 +8044,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -24.0,
-        "y": -20.0,
+        "x": -24,
+        "y": -20,
         "width": 83,
         "height": 109
       },
@@ -10397,8 +8097,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -4.0,
-        "y": -4.0,
+        "x": -4,
+        "y": -4,
         "width": 491,
         "height": 198
       },
@@ -10450,8 +8150,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": -3.0,
-        "y": -4.0,
+        "x": -3,
+        "y": -4,
         "width": 513,
         "height": 250
       },
@@ -10502,7 +8202,7 @@
       "placement": {
         "x": 1.5,
         "y": 0.5,
-        "width": 481.0,
+        "width": 481,
         "height": 381.5
       },
       "asset": {
@@ -10511,7 +8211,7 @@
           962,
           763
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2352-local.webp"
       },
       "transformOrigin": [
@@ -10712,9 +8412,9 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 0.0,
-        "y": -1.0,
-        "width": 216.0,
+        "x": 0,
+        "y": -1,
+        "width": 216,
         "height": 320.5
       },
       "asset": {
@@ -10723,7 +8423,7 @@
           432,
           641
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2367-local.webp"
       },
       "transformOrigin": [
@@ -10770,8 +8470,8 @@
       "placement": {
         "x": -0.5,
         "y": -0.5,
-        "width": 237.0,
-        "height": 288.0
+        "width": 237,
+        "height": 288
       },
       "asset": {
         "format": "webp",
@@ -10779,7 +8479,7 @@
           474,
           576
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2368-local.webp"
       },
       "transformOrigin": [
@@ -10825,9 +8525,9 @@
       "hover": true,
       "placement": {
         "x": -0.5,
-        "y": -1.0,
+        "y": -1,
         "width": 263.5,
-        "height": 251.0
+        "height": 251
       },
       "asset": {
         "format": "webp",
@@ -10835,7 +8535,7 @@
           527,
           502
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2369-local.webp"
       },
       "transformOrigin": [
@@ -10883,9 +8583,9 @@
       "hover": true,
       "placement": {
         "x": 0.5,
-        "y": 1.0,
-        "width": 206.0,
-        "height": 350.0
+        "y": 1,
+        "width": 206,
+        "height": 350
       },
       "asset": {
         "format": "webp",
@@ -10893,7 +8593,7 @@
           412,
           700
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2371.webp"
       },
       "transformOrigin": [
@@ -10940,10 +8640,10 @@
       ],
       "hover": true,
       "placement": {
-        "x": 1.0,
+        "x": 1,
         "y": 1.5,
-        "width": 160.0,
-        "height": 155.0
+        "width": 160,
+        "height": 155
       },
       "asset": {
         "format": "webp",
@@ -10951,7 +8651,7 @@
           320,
           310
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2376.webp"
       },
       "transformOrigin": [
@@ -10995,9 +8695,9 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
-        "y": 0.0,
-        "width": 451.0,
+        "x": 1,
+        "y": 0,
+        "width": 451,
         "height": 405.5
       },
       "asset": {
@@ -11006,7 +8706,7 @@
           902,
           811
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2377-local.webp"
       },
       "transformOrigin": [
@@ -11050,10 +8750,10 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
+        "x": 1,
         "y": -0.5,
-        "width": 334.0,
-        "height": 317.0
+        "width": 334,
+        "height": 317
       },
       "asset": {
         "format": "webp",
@@ -11061,7 +8761,7 @@
           668,
           634
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2390-local.webp"
       },
       "transformOrigin": [
@@ -11105,8 +8805,8 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -2.0,
-        "y": -2.0,
+        "x": -2,
+        "y": -2,
         "width": 311,
         "height": 311
       },
@@ -11155,7 +8855,7 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 1.0,
+        "x": 1,
         "y": -0.5,
         "width": 369.5,
         "height": 337.5
@@ -11166,7 +8866,7 @@
           739,
           675
         ],
-        "pixelsPerWorldUnit": 2.0,
+        "pixelsPerWorldUnit": 2,
         "file": "0-2396-local.webp"
       },
       "transformOrigin": [
@@ -11215,9 +8915,9 @@
       "hover": true,
       "placement": {
         "x": -12.99609375,
-        "y": 0.0,
-        "width": 44.0,
-        "height": 1901.0
+        "y": 0,
+        "width": 44,
+        "height": 1901
       },
       "asset": {
         "format": "svg",
@@ -11268,8 +8968,8 @@
       ],
       "hover": true,
       "placement": {
-        "x": 69.0,
-        "y": 117.0,
+        "x": 69,
+        "y": 117,
         "width": 569,
         "height": 629
       },
@@ -11283,354 +8983,56 @@
       ]
     },
     {
-      "id": "0:2426",
-      "name": "Карточка • Павел Сорокин",
+      "id": "97:644",
+      "name": "Конверт • Ректор",
       "type": "FRAME",
+      "envelope": "E01",
+      "assetNodeId": "91:639",
       "zOrder": [
-        122
+        101
       ],
       "transform": [
-        -0.9222260117530823,
-        -0.3866513669490814,
-        -0.3866513669490814,
-        0.9222260117530823,
-        3076.93017578125,
-        528.734375
+        0.9776366949081421,
+        0.21030114591121674,
+        -0.21030114591121674,
+        0.9776366949081421,
+        3222.380859375,
+        1778.8682861328125
       ],
       "localSize": [
-        203.63671875,
-        140
+        274.5,
+        193.5
       ],
       "bounds": [
-        2834.999905429082,
-        449.99795933428686,
-        241.930270352168,
-        207.84805731114466
+        3181.6875876411796,
+        1778.8682861328125,
+        309.05454448610544,
+        246.9003650173545
       ],
       "renderBounds": [
-        2834.999905429082,
-        449.9979553222656,
-        241.930270352168,
-        207.8480613231659
+        3181.6875876411796,
+        1778.8682861328125,
+        309.05454448610544,
+        246.9003650173545
       ],
       "sourceOpacity": 1,
       "sourceBlendMode": "PASS_THROUGH",
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": -1.0,
-        "y": -3.0,
-        "width": 208,
-        "height": 145
-      },
-      "asset": {
-        "format": "svg",
-        "file": "0-2426-local.svg"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "0:2508",
-      "name": "Карточка • Анна Мартынова",
-      "type": "FRAME",
-      "zOrder": [
-        123
-      ],
-      "transform": [
-        -0.9613698124885559,
-        0.27526023983955383,
-        0.27526023983955383,
-        0.9613698124885559,
-        7390.8359375,
-        441.42413330078125
-      ],
-      "localSize": [
-        305.455078125,
-        210
-      ],
-      "bounds": [
-        7097.180646319292,
-        441.42413330078125,
-        351.45994154701475,
-        285.9672986874939
-      ],
-      "renderBounds": [
-        7097.180646319292,
-        441.42413330078125,
-        351.45997868070845,
-        285.9672986874939
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": -2.0,
-        "y": -3.0,
-        "width": 310,
-        "height": 215
-      },
-      "asset": {
-        "format": "svg",
-        "file": "0-2508-local.svg"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "10:243",
-      "name": "По дуге • Продукты и процессы",
-      "type": "GROUP",
-      "zOrder": [
-        124
-      ],
-      "transform": [
-        1,
-        0,
-        0,
-        1,
-        1401.572998046875,
-        1709.42822265625
-      ],
-      "localSize": [
-        465.67095947265625,
-        187.39108276367188
-      ],
-      "bounds": [
-        1401.572998046875,
-        1709.42822265625,
-        465.67095947265625,
-        187.39108276367188
-      ],
-      "renderBounds": [
-        1401.572998046875,
-        1709.42822265625,
-        465.67095947265625,
-        187.39108276367188
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": -0.572998046875,
-        "y": -0.42822265625,
-        "width": 466.0,
-        "height": 188.0
-      },
-      "asset": {
-        "format": "svg",
-        "file": "10-243.svg"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "10:146",
-      "name": "По дуге • Офисы",
-      "type": "GROUP",
-      "zOrder": [
-        125
-      ],
-      "transform": [
-        1,
-        0,
-        0,
-        1,
-        243.99964904785156,
-        1833.010986328125
-      ],
-      "localSize": [
-        156.94192504882812,
-        64.55919647216797
-      ],
-      "bounds": [
-        243.99964904785156,
-        1833.010986328125,
-        156.94192504882812,
-        64.55919647216797
-      ],
-      "renderBounds": [
-        243.99964904785156,
-        1833.010986328125,
-        156.94192504882812,
-        64.55919647216797
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": -0.9996490478515625,
-        "y": -0.010986328125,
-        "width": 157.0,
-        "height": 65.0
-      },
-      "asset": {
-        "format": "svg",
-        "file": "10-146.svg"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "10:139",
-      "name": "По дуге • Back office",
-      "type": "GROUP",
-      "zOrder": [
-        126
-      ],
-      "transform": [
-        1,
-        0,
-        0,
-        1,
-        881.6077270507812,
-        786.2850341796875
-      ],
-      "localSize": [
-        232.91026306152344,
-        93.55113220214844
-      ],
-      "bounds": [
-        881.6077270507812,
-        786.2850341796875,
-        232.91026306152344,
-        93.55113220214844
-      ],
-      "renderBounds": [
-        881.6077270507812,
-        786.2850341796875,
-        232.91026306152344,
-        93.55113220214844
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": -0.60772705078125,
-        "y": -0.2850341796875,
-        "width": 233.0,
-        "height": 94.0
-      },
-      "asset": {
-        "format": "svg",
-        "file": "10-139.svg"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "10:210",
-      "name": "По дуге • Академические команды",
-      "type": "GROUP",
-      "zOrder": [
-        127
-      ],
-      "transform": [
-        1,
-        0,
-        0,
-        1,
-        5814.9658203125,
-        1694.6788330078125
-      ],
-      "localSize": [
-        496.6947326660156,
-        298.12078857421875
-      ],
-      "bounds": [
-        5814.9658203125,
-        1694.6788330078125,
-        496.6947326660156,
-        298.12078857421875
-      ],
-      "renderBounds": [
-        5814.9658203125,
-        1694.6788330078125,
-        496.6947326660156,
-        298.12078857421875
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": -0.9658203125,
-        "y": -0.6788330078125,
-        "width": 497.0,
-        "height": 299.0
-      },
-      "asset": {
-        "format": "svg",
-        "file": "10-210.svg"
-      },
-      "transformOrigin": [
-        0,
-        0
-      ]
-    },
-    {
-      "id": "7:81",
-      "name": "Карточка • Школа естественных наук",
-      "type": "FRAME",
-      "zOrder": [
-        128
-      ],
-      "transform": [
-        0.7157026529312134,
-        0.6984052062034607,
-        -0.6984052062034607,
-        0.7157026529312134,
-        6256.5595703125,
-        806.5863647460938
-      ],
-      "localSize": [
-        271.6129455566406,
-        191.06961059570312
-      ],
-      "bounds": [
-        6123.115559525193,
-        806.5863647460938,
-        327.8381164926559,
-        326.44492244689354
-      ],
-      "renderBounds": [
-        6123.115559525193,
-        806.5863647460938,
-        327.8381164926559,
-        326.44492244689354
-      ],
-      "sourceOpacity": 1,
-      "sourceBlendMode": "PASS_THROUGH",
-      "clipIds": [],
-      "hover": true,
-      "placement": {
-        "x": 1.0,
-        "y": 0.5,
-        "width": 269.0,
-        "height": 189.5
+        "x": 0,
+        "y": 0,
+        "width": 274.5,
+        "height": 193.5
       },
       "asset": {
         "format": "webp",
         "pixels": [
-          538,
-          379
+          549,
+          387
         ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "7-81-local.webp"
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E01.webp"
       },
       "transformOrigin": [
         0,
@@ -11638,11 +9040,70 @@
       ]
     },
     {
-      "id": "7:93",
-      "name": "Карточка • Алексей Кузнецов",
+      "id": "97:650",
+      "name": "Конверт • CPO ЦУ",
       "type": "FRAME",
+      "envelope": "E02",
+      "assetNodeId": "91:756",
       "zOrder": [
-        129
+        102
+      ],
+      "transform": [
+        0.9941739439964294,
+        -0.10778791457414627,
+        0.10778791457414627,
+        0.9941739439964294,
+        4064.37646484375,
+        1840.5509033203125
+      ],
+      "localSize": [
+        274.5,
+        193.5
+      ],
+      "bounds": [
+        4064.37646484375,
+        1810.9631207697093,
+        293.7577090971172,
+        221.96044071391225
+      ],
+      "renderBounds": [
+        4064.37646484375,
+        1810.9631207697093,
+        293.7577090971172,
+        221.96044071391225
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 274.5,
+        "height": 193.5
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          549,
+          387
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E02.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:656",
+      "name": "Конверт • Операционный директор",
+      "type": "FRAME",
+      "envelope": "E03",
+      "assetNodeId": "91:762",
+      "zOrder": [
+        103
       ],
       "transform": [
         0.9413528442382812,
@@ -11673,19 +9134,19 @@
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 2.0,
-        "y": 1.0,
-        "width": 270.0,
-        "height": 189.0
+        "x": 0,
+        "y": 0,
+        "width": 274.5,
+        "height": 193.5
       },
       "asset": {
         "format": "webp",
         "pixels": [
-          540,
-          378
+          549,
+          387
         ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "7-93-local.webp"
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E03.webp"
       },
       "transformOrigin": [
         0,
@@ -11693,54 +9154,2261 @@
       ]
     },
     {
-      "id": "11:114",
-      "name": "Блок • Предпринимательство",
+      "id": "97:662",
+      "name": "Конверт • Соцгум направление",
       "type": "FRAME",
+      "envelope": "E04",
+      "assetNodeId": "91:768",
+      "teamId": "0:1741",
       "zOrder": [
-        130
+        104
       ],
       "transform": [
-        0.6312910318374634,
-        -0.7755460143089294,
-        0.7755460143089294,
-        0.6312910318374634,
-        2534.1279296875,
-        809.5277099609375
+        0.8660253882408142,
+        -0.5,
+        0.5,
+        0.8660253882408142,
+        7093.40673828125,
+        2038.8924560546875
       ],
       "localSize": [
-        270.8072814941406,
-        189.37074279785156
+        271.57000732421875,
+        191.01097106933594
       ],
       "bounds": [
-        2534.1279296875,
-        599.5042021523204,
-        317.8239329671296,
-        329.57155942929967
+        7093.40673828125,
+        1903.1074523925781,
+        330.69200656218527,
+        301.20535404068596
       ],
       "renderBounds": [
-        2534.1279296875,
-        599.5042021523204,
-        317.823974609375,
-        329.57155942929967
+        7093.40673828125,
+        1903.1074523925781,
+        330.69200656218527,
+        301.20535404068596
       ],
       "sourceOpacity": 1,
       "sourceBlendMode": "PASS_THROUGH",
       "clipIds": [],
       "hover": true,
       "placement": {
-        "x": 2.5,
-        "y": 2.0,
-        "width": 266.0,
-        "height": 184.5
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
       },
       "asset": {
         "format": "webp",
         "pixels": [
-          532,
-          369
+          544,
+          383
         ],
-        "pixelsPerWorldUnit": 2.0,
-        "file": "11-114-local.webp"
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E04.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:669",
+      "name": "Конверт • Иностранные языки",
+      "type": "FRAME",
+      "envelope": "E05",
+      "assetNodeId": "91:775",
+      "teamId": "0:1813",
+      "zOrder": [
+        105
+      ],
+      "transform": [
+        0.7771459817886353,
+        -0.6293203830718994,
+        0.6293203830718994,
+        0.7771459817886353,
+        7332.47509765625,
+        1879.4522705078125
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        7332.47509765625,
+        1708.5477294676966,
+        331.25663745061684,
+        319.34794968419556
+      ],
+      "renderBounds": [
+        7332.47509765625,
+        1708.5477294676966,
+        331.25663745061684,
+        319.34794968419556
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E05.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:676",
+      "name": "Конверт • Дизайн",
+      "type": "FRAME",
+      "envelope": "E06",
+      "assetNodeId": "91:645",
+      "teamId": "0:2022",
+      "zOrder": [
+        106
+      ],
+      "transform": [
+        0.6560590267181396,
+        0.7547096014022827,
+        -0.7547096014022827,
+        0.6560590267181396,
+        6230.9169921875,
+        762.521728515625
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        6086.7591783482985,
+        762.521728515625,
+        322.3237685301665,
+        330.2709637527114
+      ],
+      "renderBounds": [
+        6086.7591783482985,
+        762.521728515625,
+        322.3237685301665,
+        330.2709637527114
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E06.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:683",
+      "name": "Конверт • Медиаискусство",
+      "type": "FRAME",
+      "envelope": "E07",
+      "assetNodeId": "91:782",
+      "teamId": "0:1650",
+      "zOrder": [
+        107
+      ],
+      "transform": [
+        0.9993908405303955,
+        -0.03489949554204941,
+        0.03489949554204941,
+        0.9993908405303955,
+        6424.2978515625,
+        1005.7388305664062
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        6424.2978515625,
+        996.2611743064404,
+        278.07076441591346,
+        200.3722711874766
+      ],
+      "renderBounds": [
+        6424.2978515625,
+        996.2611743064404,
+        278.07076441591346,
+        200.3722711874766
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E07.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:690",
+      "name": "Конверт • Продуктовая команда Школы дизайна",
+      "type": "FRAME",
+      "envelope": "E08",
+      "assetNodeId": "91:789",
+      "teamId": "0:2078",
+      "zOrder": [
+        108
+      ],
+      "transform": [
+        0.8191520571708679,
+        0.5735764503479004,
+        -0.5735764503479004,
+        0.8191520571708679,
+        4188.771484375,
+        1217.116943359375
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        4079.212089611545,
+        1217.116943359375,
+        332.01652492899666,
+        312.23319071563037
+      ],
+      "renderBounds": [
+        4079.212089611545,
+        1217.116943359375,
+        332.01652492899666,
+        312.23319071563037
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E08.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:697",
+      "name": "Конверт • Разработка",
+      "type": "FRAME",
+      "envelope": "E09",
+      "assetNodeId": "91:796",
+      "teamId": "development-school",
+      "zOrder": [
+        109
+      ],
+      "transform": [
+        0.6156615018844604,
+        0.7880107760429382,
+        -0.7880107760429382,
+        0.6156615018844604,
+        5442.40234375,
+        1458
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        5291.883640204937,
+        1458,
+        317.7139021210651,
+        331.5981935465006
+      ],
+      "renderBounds": [
+        5291.883640204937,
+        1458,
+        317.7139021210651,
+        331.5981935465006
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E09.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:703",
+      "name": "Конверт • ML",
+      "type": "FRAME",
+      "envelope": "E10",
+      "assetNodeId": "91:802",
+      "teamId": "0:1840",
+      "zOrder": [
+        110
+      ],
+      "transform": [
+        0.80901700258255,
+        0.5877852439880371,
+        -0.5877852439880371,
+        0.80901700258255,
+        5717.1474609375,
+        1789.1876220703125
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        5604.8740307031185,
+        1789.1876220703125,
+        331.97818355114214,
+        314.1559662897953
+      ],
+      "renderBounds": [
+        5604.8740307031185,
+        1789.1876220703125,
+        331.97818355114214,
+        314.1559662897953
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E10.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:710",
+      "name": "Конверт • Математика",
+      "type": "FRAME",
+      "envelope": "E11",
+      "assetNodeId": "91:809",
+      "teamId": "0:1822",
+      "zOrder": [
+        111
+      ],
+      "transform": [
+        0.9335804581642151,
+        0.3583679795265198,
+        -0.3583679795265198,
+        0.9335804581642151,
+        6048.23388671875,
+        2010.3389892578125
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        5979.781670949234,
+        2010.3389892578125,
+        321.98466763091983,
+        275.6461047100847
+      ],
+      "renderBounds": [
+        5979.781670949234,
+        2010.3389892578125,
+        321.98466763091983,
+        275.6461047100847
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E11.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:717",
+      "name": "Конверт • STEM",
+      "type": "FRAME",
+      "envelope": "E12",
+      "assetNodeId": "91:816",
+      "teamId": "stem",
+      "zOrder": [
+        112
+      ],
+      "transform": [
+        0.9986295104026794,
+        -0.0523359552025795,
+        0.0523359552025795,
+        0.9986295104026794,
+        6529.40087890625,
+        2142.1064453125
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        6529.40087890625,
+        2127.8935695748155,
+        281.1945650793226,
+        204.9620682581958
+      ],
+      "renderBounds": [
+        6529.40087890625,
+        2127.8935695748155,
+        281.1945650793226,
+        204.9620682581958
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E12.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:724",
+      "name": "Конверт • Индустриальная команда",
+      "type": "FRAME",
+      "envelope": "E13",
+      "assetNodeId": "91:823",
+      "teamId": "industry",
+      "zOrder": [
+        113
+      ],
+      "transform": [
+        0.9612616896629333,
+        -0.27563735842704773,
+        0.27563735842704773,
+        0.9612616896629333,
+        6814.47509765625,
+        2124.427490234375
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        6814.47509765625,
+        2049.5726507875133,
+        313.6996035983907,
+        258.4663682411292
+      ],
+      "renderBounds": [
+        6814.47509765625,
+        2049.5726507875133,
+        313.6996035983907,
+        258.4663682411292
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E13.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:731",
+      "name": "Конверт • Продуктовая команда Школы технологий",
+      "type": "FRAME",
+      "envelope": "E14",
+      "assetNodeId": "91:830",
+      "teamId": "0:2073",
+      "zOrder": [
+        114
+      ],
+      "transform": [
+        0.6156615018844604,
+        0.7880107760429382,
+        -0.7880107760429382,
+        0.6156615018844604,
+        3951.40234375,
+        935.9999389648438
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        3800.8836402049374,
+        935.9999389648438,
+        317.7139021210651,
+        331.5981935465006
+      ],
+      "renderBounds": [
+        3800.8836402049374,
+        935.9999389648438,
+        317.7139021210651,
+        331.5981935465006
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E14.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:738",
+      "name": "Конверт • Бизнес и аналитика",
+      "type": "FRAME",
+      "envelope": "E15",
+      "assetNodeId": "91:837",
+      "teamId": "0:1828",
+      "zOrder": [
+        115
+      ],
+      "transform": [
+        0.5735764503479004,
+        -0.8191520571708679,
+        0.8191520571708679,
+        0.5735764503479004,
+        5805.11669921875,
+        1175.228515625
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        5805.11669921875,
+        952.7713854594585,
+        312.23319071563037,
+        332.01652492899666
+      ],
+      "renderBounds": [
+        5805.11669921875,
+        952.7713854594585,
+        312.23319071563037,
+        332.01652492899666
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E15.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:744",
+      "name": "Конверт • Школа естественных наук",
+      "type": "FRAME",
+      "envelope": "E16",
+      "assetNodeId": "91:843",
+      "teamId": "7:81",
+      "zOrder": [
+        116
+      ],
+      "transform": [
+        0.5446390509605408,
+        -0.838670551776886,
+        0.838670551776886,
+        0.5446390509605408,
+        6776.04638671875,
+        938.87890625
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        6776.04638671875,
+        711.1211383613445,
+        308.1029075605684,
+        331.78980189490994
+      ],
+      "renderBounds": [
+        6776.04638671875,
+        711.1211383613445,
+        308.1029075605684,
+        331.78980189490994
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E16.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:750",
+      "name": "Конверт • Продуктовая команда Школы естественных наук",
+      "type": "FRAME",
+      "envelope": "E17",
+      "assetNodeId": "91:849",
+      "teamId": "0:2083",
+      "zOrder": [
+        117
+      ],
+      "transform": [
+        0.9563047885894775,
+        0.2923717200756073,
+        -0.2923717200756073,
+        0.9563047885894775,
+        4488.14794921875,
+        1414.30029296875
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        4432.301743053897,
+        1414.30029296875,
+        315.5499046062837,
+        262.0640964690592
+      ],
+      "renderBounds": [
+        4432.301743053897,
+        1414.30029296875,
+        315.5499046062837,
+        262.0640964690592
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E17.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:757",
+      "name": "Конверт • Физкультура и спорт",
+      "type": "FRAME",
+      "envelope": "E18",
+      "assetNodeId": "91:856",
+      "teamId": "0:1834",
+      "zOrder": [
+        118
+      ],
+      "transform": [
+        0.80901700258255,
+        -0.5877852439880371,
+        0.5877852439880371,
+        0.80901700258255,
+        5535.1474609375,
+        1394.8123779296875
+      ],
+      "localSize": [
+        271.57000732421875,
+        191.01097106933594
+      ],
+      "bounds": [
+        5535.1474609375,
+        1235.1875349147886,
+        331.97818355114214,
+        314.1559662897953
+      ],
+      "renderBounds": [
+        5535.1474609375,
+        1235.1875349147886,
+        331.97818355114214,
+        314.1559662897953
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 271.57000732421875,
+        "height": 191.01097106933594
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          544,
+          383
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E18.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:763",
+      "name": "Конверт • Офис преподавателей",
+      "type": "FRAME",
+      "envelope": "E19",
+      "assetNodeId": "91:652",
+      "teamId": "office-teachers",
+      "zOrder": [
+        119
+      ],
+      "transform": [
+        0.9848077893257141,
+        -0.1736481934785843,
+        0.1736481934785843,
+        0.9848077893257141,
+        5320.259765625,
+        580.4057006835938
+      ],
+      "localSize": [
+        269.57586669921875,
+        191.81675720214844
+      ],
+      "bounds": [
+        5320.259765625,
+        533.5943384258508,
+        298.7890467066943,
+        235.71399887361804
+      ],
+      "renderBounds": [
+        5320.259765625,
+        533.5943384258508,
+        298.7890467066943,
+        235.71399887361804
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.57586669921875,
+        "height": 191.81675720214844
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E19.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:770",
+      "name": "Конверт • Офис студентов",
+      "type": "FRAME",
+      "envelope": "E20",
+      "assetNodeId": "91:862",
+      "teamId": "office-students",
+      "zOrder": [
+        120
+      ],
+      "transform": [
+        0.8660253882408142,
+        -0.5,
+        0.5,
+        0.8660253882408142,
+        5649.27001953125,
+        528.3939819335938
+      ],
+      "localSize": [
+        269.57586669921875,
+        191.81675720214844
+      ],
+      "bounds": [
+        5649.27001953125,
+        393.6060485839844,
+        329.3679232196191,
+        300.90611497669397
+      ],
+      "renderBounds": [
+        5649.27001953125,
+        393.6060485839844,
+        329.3679232196191,
+        300.90611497669397
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.57586669921875,
+        "height": 191.81675720214844
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E20.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:777",
+      "name": "Конверт • Фабрика курсов",
+      "type": "FRAME",
+      "envelope": "E21",
+      "assetNodeId": "91:869",
+      "teamId": "0:2050",
+      "zOrder": [
+        121
+      ],
+      "transform": [
+        0.7193397879600525,
+        -0.6946583986282349,
+        0.6946583986282349,
+        0.7193397879600525,
+        5929.04150390625,
+        369.6315612792969
+      ],
+      "localSize": [
+        269.57586669921875,
+        191.81675720214844
+      ],
+      "bounds": [
+        5929.04150390625,
+        182.36842140919907,
+        327.16376817866876,
+        325.24456532307613
+      ],
+      "renderBounds": [
+        5929.04150390625,
+        182.36842140919907,
+        327.16376817866876,
+        325.24456532307613
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.57586669921875,
+        "height": 191.81675720214844
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E21.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:783",
+      "name": "Конверт • Центр благополучия",
+      "type": "FRAME",
+      "envelope": "E22",
+      "assetNodeId": "91:875",
+      "teamId": "0:2034",
+      "zOrder": [
+        122
+      ],
+      "transform": [
+        0.9271838665008545,
+        0.3746066093444824,
+        -0.3746066093444824,
+        0.9271838665008545,
+        5218.85595703125,
+        2215
+      ],
+      "localSize": [
+        269.57586669921875,
+        191.81675720214844
+      ],
+      "bounds": [
+        5147.000132000299,
+        2215,
+        321.80221943245124,
+        278.8343039876381
+      ],
+      "renderBounds": [
+        5147.000132000299,
+        2215,
+        321.80221943245124,
+        278.8343039876381
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.57586669921875,
+        "height": 191.81675720214844
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E22.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:792",
+      "name": "Конверт • Практика и дипломы",
+      "type": "FRAME",
+      "envelope": "E23",
+      "assetNodeId": "91:882",
+      "teamId": "0:2040",
+      "zOrder": [
+        123
+      ],
+      "transform": [
+        0.9876883625984192,
+        0.15643447637557983,
+        -0.15643447637557983,
+        0.9876883625984192,
+        5448.23779296875,
+        2313.4013671875
+      ],
+      "localSize": [
+        269.57586669921875,
+        191.81675720214844
+      ],
+      "bounds": [
+        5418.23103899577,
+        2313.4013671875,
+        296.2637003491809,
+        231.62613839051392
+      ],
+      "renderBounds": [
+        5418.23103899577,
+        2313.4013671875,
+        296.2637003491809,
+        231.62613839051392
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.57586669921875,
+        "height": 191.81675720214844
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E23.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:800",
+      "name": "Конверт • Наука",
+      "type": "FRAME",
+      "envelope": "E24",
+      "assetNodeId": "91:888",
+      "teamId": "11:128",
+      "zOrder": [
+        124
+      ],
+      "transform": [
+        0.80901700258255,
+        0.5877852439880371,
+        -0.5877852439880371,
+        0.80901700258255,
+        6430.9541015625,
+        279.7736511230469
+      ],
+      "localSize": [
+        269.57586669921875,
+        191.81675720214844
+      ],
+      "bounds": [
+        6318.207042129441,
+        279.7736511230469,
+        330.8385190786539,
+        313.63573453787376
+      ],
+      "renderBounds": [
+        6318.207042129441,
+        279.7736511230469,
+        330.8385190786539,
+        313.63573453787376
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.57586669921875,
+        "height": 191.81675720214844
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E24.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:807",
+      "name": "Конверт • Центр партнерств и карьеры",
+      "type": "FRAME",
+      "envelope": "E25",
+      "assetNodeId": "91:895",
+      "teamId": "11:121",
+      "zOrder": [
+        125
+      ],
+      "transform": [
+        0.9902681112289429,
+        0.13917312026023865,
+        -0.13917312026023865,
+        0.9902681112289429,
+        6763.52392578125,
+        476.24114990234375
+      ],
+      "localSize": [
+        269.57586669921875,
+        191.81675720214844
+      ],
+      "bounds": [
+        6736.828189163227,
+        476.24114990234375,
+        293.64812096716423,
+        227.4677323720207
+      ],
+      "renderBounds": [
+        6736.828189163227,
+        476.24114990234375,
+        293.64812096716423,
+        227.4677323720207
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.57586669921875,
+        "height": 191.81675720214844
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E25.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:814",
+      "name": "Конверт • Предпринимательство",
+      "type": "FRAME",
+      "envelope": "E26",
+      "assetNodeId": "91:902",
+      "teamId": "11:114",
+      "zOrder": [
+        126
+      ],
+      "transform": [
+        0.9455185532569885,
+        -0.32556816935539246,
+        0.32556816935539246,
+        0.9455185532569885,
+        7152.5556640625,
+        497.8826599121094
+      ],
+      "localSize": [
+        269.57586669921875,
+        191.81675720214844
+      ],
+      "bounds": [
+        7152.5556640625,
+        410.1173384884514,
+        317.33841396843536,
+        269.1316241838804
+      ],
+      "renderBounds": [
+        7152.5556640625,
+        410.1173384884514,
+        317.33841396843536,
+        269.1316241838804
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.57586669921875,
+        "height": 191.81675720214844
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E26.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:821",
+      "name": "Конверт • Команда вовлечения",
+      "type": "FRAME",
+      "envelope": "E27",
+      "assetNodeId": "91:659",
+      "teamId": "0:1563",
+      "zOrder": [
+        127
+      ],
+      "transform": [
+        0.9961947202682495,
+        -0.08715574443340302,
+        0.08715574443340302,
+        0.9961947202682495,
+        5723.802734375,
+        2360.9970703125
+      ],
+      "localSize": [
+        280,
+        192.49966430664062
+      ],
+      "bounds": [
+        5723.802734375,
+        2336.593461871147,
+        295.7119732209353,
+        216.17075767703864
+      ],
+      "renderBounds": [
+        5723.802734375,
+        2336.593461871147,
+        295.7119732209353,
+        216.17075767703864
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 192.49966430664062
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          560,
+          385
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E27.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:909",
+      "name": "Конверт • Лаборатория управления",
+      "type": "FRAME",
+      "envelope": "E28",
+      "assetNodeId": "91:909",
+      "teamId": "management-lab",
+      "zOrder": [
+        128
+      ],
+      "transform": [
+        0.95105654,
+        -0.309017,
+        0.309017,
+        0.95105654,
+        6014,
+        2336.524414
+      ],
+      "localSize": [
+        280,
+        192.49966430664062
+      ],
+      "bounds": [
+        6014,
+        2249.999654,
+        325.78149996504516,
+        269.60282468663513
+      ],
+      "renderBounds": [
+        6014,
+        2249.999654,
+        325.78149996504516,
+        269.60282468663513
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 192.49966430664062
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          560,
+          385
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E28.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:996",
+      "name": "Конверт • Издательство",
+      "type": "FRAME",
+      "envelope": "E29",
+      "assetNodeId": "91:998",
+      "teamId": "0:2426",
+      "zOrder": [
+        129
+      ],
+      "transform": [
+        0.86796308,
+        0.4966287,
+        -0.4966287,
+        0.86796308,
+        4693.601074,
+        382
+      ],
+      "localSize": [
+        280,
+        192.49966430664062
+      ],
+      "bounds": [
+        4598.000215964957,
+        382,
+        338.6305204350433,
+        306.13863753055784
+      ],
+      "renderBounds": [
+        4598.000215964957,
+        382,
+        338.6305204350433,
+        306.13863753055784
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 192.49966430664062
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          560,
+          385
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E29.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1084",
+      "name": "Конверт • Маркетинг",
+      "type": "FRAME",
+      "envelope": "E30",
+      "assetNodeId": "91:1088",
+      "teamId": "0:2058",
+      "zOrder": [
+        130
+      ],
+      "transform": [
+        0.9455185532569885,
+        0.32556816935539246,
+        -0.32556816935539246,
+        0.9455185532569885,
+        1030.4862060546875,
+        1870.093505859375
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        967.9911067957291,
+        1870.093505859375,
+        317.52278841228144,
+        269.3120160973367
+      ],
+      "renderBounds": [
+        967.9911067957291,
+        1870.093505859375,
+        317.52278841228144,
+        269.3120160973367
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E30.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1091",
+      "name": "Конверт • Бренд-директор",
+      "type": "FRAME",
+      "envelope": "E31",
+      "assetNodeId": "91:1095",
+      "teamId": "0:2063",
+      "zOrder": [
+        131
+      ],
+      "transform": [
+        0.9993908405303955,
+        0.03489949554204941,
+        -0.03489949554204941,
+        0.9993908405303955,
+        1308.2208251953125,
+        1966.29345703125
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        1301.521621638938,
+        1966.29345703125,
+        276.2574641991887,
+        201.25328025089925
+      ],
+      "renderBounds": [
+        1301.521621638938,
+        1966.29345703125,
+        276.2574641991887,
+        201.25328025089925
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E31.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1098",
+      "name": "Конверт • Привлечение абитуриентов и олимпиадного трека",
+      "type": "FRAME",
+      "envelope": "E32",
+      "assetNodeId": "91:749",
+      "teamId": "0:1756",
+      "zOrder": [
+        132
+      ],
+      "transform": [
+        0.6018150448799133,
+        -0.7986354827880859,
+        0.7986354827880859,
+        0.6018150448799133,
+        2092.83837890625,
+        1721.7049560546875
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        2092.83837890625,
+        1506.294945378846,
+        315.6267937053217,
+        330.93264005257515
+      ],
+      "renderBounds": [
+        2092.83837890625,
+        1506.294945378846,
+        315.6267937053217,
+        330.93264005257515
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E32.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1105",
+      "name": "Конверт • PR",
+      "type": "FRAME",
+      "envelope": "E33",
+      "assetNodeId": "91:1102",
+      "teamId": "0:2068",
+      "zOrder": [
+        133
+      ],
+      "transform": [
+        0.9702957272529602,
+        -0.24192190170288086,
+        0.24192190170288086,
+        0.9702957272529602,
+        1587.1446533203125,
+        1962.6258544921875
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        1587.1446533203125,
+        1897.3740587084467,
+        308.1492621147063,
+        251.50688302177878
+      ],
+      "renderBounds": [
+        1587.1446533203125,
+        1897.3740587084467,
+        308.1492621147063,
+        251.50688302177878
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E33.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1112",
+      "name": "Конверт • Бренд-дизайн",
+      "type": "FRAME",
+      "envelope": "E34",
+      "assetNodeId": "91:1109",
+      "teamId": "0:1751",
+      "zOrder": [
+        134
+      ],
+      "transform": [
+        0.829037606716156,
+        -0.559192955493927,
+        0.559192955493927,
+        0.829037606716156,
+        1860.1949462890625,
+        1878.4134521484375
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        1860.1949462890625,
+        1727.5864940319716,
+        330.95116914649225,
+        309.96655589630427
+      ],
+      "renderBounds": [
+        1860.1949462890625,
+        1727.5864940319716,
+        330.95116914649225,
+        309.96655589630427
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E34.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1119",
+      "name": "Конверт • ИТ-платформа",
+      "type": "FRAME",
+      "envelope": "E35",
+      "assetNodeId": "90:3411",
+      "teamId": "it-platform",
+      "zOrder": [
+        135
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        2246.546630859375,
+        843
+      ],
+      "localSize": [
+        270.90692138671875,
+        189.42681884765625
+      ],
+      "bounds": [
+        2246.546630859375,
+        843,
+        270.90692138671875,
+        189.42681884765625
+      ],
+      "renderBounds": [
+        2246.546630859375,
+        843,
+        270.90692138671875,
+        189.42681884765625
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 270.90692138671875,
+        "height": 189.42681884765625
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          542,
+          379
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E35.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1125",
+      "name": "Конверт • Human Capital",
+      "type": "FRAME",
+      "envelope": "E36",
+      "assetNodeId": "91:1121",
+      "teamId": "0:2508",
+      "zOrder": [
+        136
+      ],
+      "transform": [
+        0.9945219159126282,
+        -0.10452846437692642,
+        0.10452846437692642,
+        0.9945219159126282,
+        222.87750244140625,
+        1966.0968017578125
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        222.87750244140625,
+        1937.9031162622011,
+        288.3099755105086,
+        219.0991599872616
+      ],
+      "renderBounds": [
+        222.87750244140625,
+        1937.9031162622011,
+        288.3099755105086,
+        219.0991599872616
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E36.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1132",
+      "name": "Конверт • Бухгалтерия",
+      "type": "FRAME",
+      "envelope": "E37",
+      "assetNodeId": "91:1128",
+      "teamId": "0:2088",
+      "zOrder": [
+        137
+      ],
+      "transform": [
+        0.7986354827880859,
+        -0.6018150448799133,
+        0.6018150448799133,
+        0.7986354827880859,
+        1593.2950439453125,
+        723.1615600585938
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        1593.2950439453125,
+        560.8384626801835,
+        330.93264005257515,
+        315.6267937053217
+      ],
+      "renderBounds": [
+        1593.2950439453125,
+        560.8384626801835,
+        330.93264005257515,
+        315.6267937053217
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E37.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1139",
+      "name": "Конверт • Финансы",
+      "type": "FRAME",
+      "envelope": "E38",
+      "assetNodeId": "91:1135",
+      "teamId": "0:2093",
+      "zOrder": [
+        138
+      ],
+      "transform": [
+        1,
+        0,
+        0,
+        1,
+        370.13873291015625,
+        965
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        370.13873291015625,
+        965,
+        269.7225646972656,
+        191.95703125
+      ],
+      "renderBounds": [
+        370.13873291015625,
+        965,
+        269.7225646972656,
+        191.95703125
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E38.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1146",
+      "name": "Конверт • АХО",
+      "type": "FRAME",
+      "envelope": "E39",
+      "assetNodeId": "91:1142",
+      "teamId": "0:2103",
+      "zOrder": [
+        139
+      ],
+      "transform": [
+        0.9925461411476135,
+        0.12186934053897858,
+        -0.12186934053897858,
+        0.9925461411476135,
+        55.143951416015625,
+        920.5645141601562
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        31.750274605758023,
+        920.5645141601562,
+        291.10576758096613,
+        223.3971217214771
+      ],
+      "renderBounds": [
+        31.750274605758023,
+        920.5645141601562,
+        291.10576758096613,
+        223.3971217214771
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E39.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1153",
+      "name": "Конверт • Служба безопасности",
+      "type": "FRAME",
+      "envelope": "E40",
+      "assetNodeId": "91:1149",
+      "teamId": "0:2108",
+      "zOrder": [
+        140
+      ],
+      "transform": [
+        0.9945219159126282,
+        -0.10452846437692642,
+        0.10452846437692642,
+        0.9945219159126282,
+        695.8775024414062,
+        962.0968627929688
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        695.8775024414062,
+        933.9031772973574,
+        288.3099755105086,
+        219.0991599872616
+      ],
+      "renderBounds": [
+        695.8775024414062,
+        933.9031772973574,
+        288.3099755105086,
+        219.0991599872616
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E40.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1160",
+      "name": "Конверт • Юристы",
+      "type": "FRAME",
+      "envelope": "E41",
+      "assetNodeId": "91:1156",
+      "teamId": "0:2113",
+      "zOrder": [
+        141
+      ],
+      "transform": [
+        0.9659258723258972,
+        -0.2588190734386444,
+        0.2588190734386444,
+        0.9659258723258972,
+        1008.7340087890625,
+        924.9046630859375
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        1008.7340087890625,
+        855.0953188054964,
+        310.21414455934246,
+        255.22560713968687
+      ],
+      "renderBounds": [
+        1008.7340087890625,
+        855.0953188054964,
+        310.21414455934246,
+        255.22560713968687
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E41.webp"
+      },
+      "transformOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "97:1167",
+      "name": "Конверт • Военно-учебный стол",
+      "type": "FRAME",
+      "envelope": "E42",
+      "assetNodeId": "91:1163",
+      "teamId": "0:2118",
+      "zOrder": [
+        142
+      ],
+      "transform": [
+        0.9271838665008545,
+        -0.37460657954216003,
+        0.37460657954216003,
+        0.9271838665008545,
+        1302.958740234375,
+        846.5198974609375
+      ],
+      "localSize": [
+        269.7225646972656,
+        191.95703125
+      ],
+      "bounds": [
+        1302.958740234375,
+        745.4800500743559,
+        321.99077731416764,
+        279.019309822982
+      ],
+      "renderBounds": [
+        1302.958740234375,
+        745.4800500743559,
+        321.99077731416764,
+        279.019309822982
+      ],
+      "sourceOpacity": 1,
+      "sourceBlendMode": "PASS_THROUGH",
+      "clipIds": [],
+      "hover": true,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 269.7225646972656,
+        "height": 191.95703125
+      },
+      "asset": {
+        "format": "webp",
+        "pixels": [
+          540,
+          384
+        ],
+        "pixelsPerWorldUnit": 2,
+        "file": "envelope-E42.webp"
       },
       "transformOrigin": [
         0,

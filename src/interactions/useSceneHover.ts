@@ -198,6 +198,34 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
       select()
     }
 
+    // A touch can arrive between the lazy image entering the viewport and
+    // its alpha mask becoming available. Keep only the most recent tap.
+    let pendingTap: AbortController | undefined
+    function cancelTap() {
+      pendingTap?.abort()
+      pendingTap = undefined
+    }
+    function waitForImage(event: MouseEvent) {
+      const element = event.target
+      if (!(element instanceof HTMLElement) || !element.matches('[data-hover]') || !event.detail) return
+      const image = element.firstElementChild
+      if (!(image instanceof HTMLImageElement) || !image.dataset.mobileSrc || image.naturalWidth) return
+      event.stopPropagation()
+      cancelTap()
+      const controller = new AbortController()
+      pendingTap = controller
+      const { clientX, clientY } = event
+      const timeout = window.setTimeout(cancelTap, 1200)
+      controller.signal.addEventListener('abort', () => window.clearTimeout(timeout))
+      image.addEventListener('load', () => {
+        cancelTap()
+        if (document.hidden || document.elementFromPoint(clientX, clientY) !== element) return
+        // Use the same hit test, gesture suppression and activation as a loaded object.
+        element.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX, clientY, detail: 1 }))
+      }, { once: true, signal: controller.signal })
+      if (!image.hasAttribute('src')) image.src = image.dataset.mobileSrc
+    }
+
     function click(event: MouseEvent) {
       const element = event.target
       if (!(element instanceof HTMLElement) || !element.matches('[data-hover]')) return
@@ -229,6 +257,8 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
       if (focused && focused !== hovered) controllers.get(focused)?.setHovered(false)
       focused = undefined
     }
+    document.addEventListener('pointerdown', cancelTap, true)
+    viewport.addEventListener('click', waitForImage, true)
     viewport.addEventListener('click', click)
     viewport.addEventListener('focusin', focusIn)
     viewport.addEventListener('focusout', focusOut)
@@ -240,6 +270,9 @@ export function useSceneHover(viewportRef: RefObject<HTMLElement | null>, sceneR
     return () => {
       clear()
       focusOut()
+      cancelTap()
+      document.removeEventListener('pointerdown', cancelTap, true)
+      viewport.removeEventListener('click', waitForImage, true)
       viewport.removeEventListener('click', click)
       viewport.removeEventListener('focusin', focusIn)
       viewport.removeEventListener('focusout', focusOut)

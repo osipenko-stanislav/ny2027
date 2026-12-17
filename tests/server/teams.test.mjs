@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import os from 'node:os'
 import path from 'node:path'
 import { createApp } from '../../server/app.mjs'
@@ -30,6 +31,20 @@ test('authenticated edits allow empty accounts, detect conflicts and survive res
     assert.equal(saved.statusCode, 200)
     assert.equal((await app.inject({ method: 'PATCH', url: `/api/teams/${id}`, headers: secondHeaders, payload: { revision: record.revision, team } })).statusCode, 409)
     assert.equal((await app.inject({ method: 'PATCH', url: `/api/teams/${id}`, headers: { cookie, origin, host: 'example.test' }, payload: { revision: 2, team } })).statusCode, 403)
+    const snapshot = execFileSync(process.execPath, ['server/backup.mjs'], {
+      env: { ...process.env, DATA_DIR: dir }, encoding: 'utf8',
+    }).trim()
+    const restoredDir = path.join(dir, 'restored')
+    fs.mkdirSync(restoredDir)
+    fs.copyFileSync(snapshot, path.join(restoredDir, 'teams.sqlite'))
+    const restored = createApp({ ...options, dataDir: restoredDir })
+    try {
+      const copy = await restored.inject({ method: 'GET', url: `/api/teams/${id}`, headers })
+      assert.equal(copy.json().revision, saved.json().revision)
+      assert.deepEqual(copy.json().team, saved.json().team)
+    } finally {
+      await restored.close()
+    }
     await app.close()
     app = createApp(options)
     const persisted = await app.inject({ method: 'GET', url: `/api/teams/${id}`, headers })

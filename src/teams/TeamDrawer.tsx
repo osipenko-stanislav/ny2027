@@ -568,9 +568,7 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])
-  const [ready, setReady] = useState(false)
   useEffect(() => {
-    if (!ready) return
     const viewport = window.visualViewport
     const layer = panelRef.current?.parentElement
     if (!compact || !viewport || !layer) return
@@ -592,7 +590,7 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
       viewport.removeEventListener('scroll', resize)
       reset()
     }
-  }, [compact, ready])
+  }, [compact])
   const [record, setRecord] = useState<TeamRecord>()
   const [draft, setDraft] = useState<Team>()
   const [activeTab, setActiveTab] = useState<DrawerTab>('about')
@@ -625,34 +623,39 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
     return () => window.removeEventListener('beforeunload', warn)
   }, [dirty])
 
-  const loadTeam = useCallback(async () => {
+  const loadTeam = useCallback(async (signal?: AbortSignal) => {
     setLoading(true)
     setMessage('')
     try {
-      const latest = await getTeam(teamId)
+      const latest = await getTeam(teamId, signal)
+      if (signal?.aborted) return
       setRecord(latest)
       setDraft(cloneTeam(latest.team))
       setErrors({})
     } catch {
+      if (signal?.aborted) return
       setMessage('Не удалось загрузить данные команды. Проверьте соединение и попробуйте ещё раз.')
     } finally {
-      setLoading(false)
-      setReady(true)
+      if (!signal?.aborted) setLoading(false)
     }
   }, [teamId])
 
   const opened = useRef(false)
-  useEffect(() => { void loadTeam() }, [loadTeam])
   useEffect(() => {
-    if (ready && !opened.current) {
+    const controller = new AbortController()
+    void loadTeam(controller.signal)
+    return () => controller.abort()
+  }, [loadTeam])
+  useEffect(() => {
+    if (!opened.current) {
       playSound('drawer')
       opened.current = true
     }
-  }, [ready])
+  }, [])
 
   useEffect(() => {
-    if (ready) panelRef.current?.focus({ preventScroll: true })
-  }, [ready])
+    panelRef.current?.focus({ preventScroll: true })
+  }, [])
 
   const showConfirmation = useCallback((action: NonNullable<ConfirmAction>, source?: HTMLElement) => {
     confirmTrigger.current = source ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null)
@@ -665,12 +668,13 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
   }, [])
 
   const requestClose = useCallback(() => {
+    if (saving) return
     if (dirty) {
       showConfirmation('close')
       return
     }
     finishClose()
-  }, [dirty, finishClose, showConfirmation])
+  }, [dirty, saving, finishClose, showConfirmation])
 
   function onPanelKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.key === 'Escape') {
@@ -747,7 +751,9 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
       onSaved()
     } catch (error) {
       playSound('error')
-      if (error instanceof ApiError && error.status === 409) {
+      if (error instanceof ApiError && error.status === 401) {
+        setMessage('Сессия завершилась. После входа нажмите «Сохранить изменения» ещё раз.')
+      } else if (error instanceof ApiError && error.status === 409) {
         setMessage('Команду изменили в другой сессии. Ваш черновик сохранён. Загрузите актуальную версию, чтобы сравнить изменения.')
       } else if (error instanceof ApiError && error.status === 400) {
         const issues = Array.isArray(error.payload.issues) ? error.payload.issues as Array<{ path?: unknown[]; message?: string }> : []
@@ -781,7 +787,7 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
     if (message) setMessage('')
   }
 
-  if (!ready || typeof document === 'undefined') return null
+  if (typeof document === 'undefined') return null
   return createPortal(
     <div className="td-layer">
       <AnimatePresence onExitComplete={() => { onClose(); trigger?.focus({ preventScroll: true }) }}>
@@ -839,7 +845,7 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
             <img src={`${drawerAsset}close.svg`} alt="" />
           </DrawerButton>
         </div>
-        <motion.div className="td-scroll-area" layoutScroll inert={Boolean(confirmAction)}>
+        <motion.div className="td-scroll-area" layoutScroll inert={Boolean(confirmAction) || saving}>
           {loading && <div className="td-loading" role="status">Загружаем данные команды…</div>}
           {!loading && !record && (
             <div className="td-load-error" role="alert">

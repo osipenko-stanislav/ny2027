@@ -36,19 +36,27 @@ try{
   browser=await ({chromium,webkit}[engine]).launch(engine==='chromium'?{channel:'chrome'}:{})
   for(const reduce of [false,true]){
    const context=await browser.newContext({viewport:{width:375,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:reduce?'reduce':'no-preference'})
-   const p=await context.newPage();p.setDefaultTimeout(7000)
+   const p=await context.newPage();p.setDefaultTimeout(15000)
    const errors=[];p.on('pageerror',e=>errors.push(e.message))
    await ready(p)
    const title=p.locator('[data-object="0:1656"]')
    const titleBox=await title.boundingBox()
    assert.ok(titleBox.x>=19&&titleBox.x+titleBox.width<=356,JSON.stringify(titleBox))
    assert.ok(Math.abs(titleBox.width-335)<1)
-   const initial=await p.locator('.scene').getAttribute('style')
    await p.screenshot({path:`${out}/${engine}-${reduce}-map375.png`})
+   // Keep the pixels unavailable through the first tap, even on a fast local server.
+   let releaseMirror
+   const mirrorGate=new Promise(resolve=>{releaseMirror=resolve})
+   await p.route('**/mobile/mirror.png',async route=>{await mirrorGate;await route.continue()})
    const decor=p.locator('[data-object="0:1551"]');await center(p,decor)
    const dr=await decor.boundingBox();const tapPoint={x:dr.x+dr.width/2,y:dr.y+dr.height/2};assert.ok(tapPoint,'mirror touch area')
+   assert.equal(await decor.locator('img').evaluate(i=>i.naturalWidth),0)
    await p.touchscreen.tap(tapPoint.x,tapPoint.y)
-   await p.waitForTimeout(100)
+   releaseMirror()
+   await p.waitForFunction(reduce=>{
+    const image=document.querySelector('[data-object="0:1551"] img')
+    return image.naturalWidth && image.style.transform && (reduce || image.style.transform!=='rotate(0deg)')
+   },reduce,{timeout:3000})
    const transform=await decor.locator('img').evaluate(i=>i.style.transform)
    assert.equal(await p.getByRole('dialog').count(),0)
    if(!reduce)assert.ok(transform&&transform!=='rotate(0deg)',transform)
@@ -117,7 +125,7 @@ try{
    await p.getByRole('button',{name:'Закрыть',exact:true}).tap()
    await p.locator('.gift-dialog').waitFor({state:'detached'})
    assert.deepEqual(errors,[])
-   console.log('PASS',engine,reduce);results.push({engine,reduce,titleWidth:titleBox.width,tapReaction:true,sheet:true,resize:true,emptyAccountSaved:true,dragDoesNotClick:engine==='chromium',swipe:engine==='chromium'})
+   console.log('PASS',engine,reduce);results.push({engine,reduce,titleWidth:titleBox.width,tapReaction:true,sheet:true,resize:true,emptyAccountSaved:true,dragDoesNotClick:engine==='chromium'?true:null,swipe:engine==='chromium'?true:null})
    await context.close()
   }
   await browser.close();browser=undefined

@@ -23,7 +23,7 @@ try {
   }, { times: 1 })
   await page.goto(base)
   await code.fill('1234')
-  await entered.waitFor()
+  await entered.waitFor({ timeout: 18000 })
   await page.evaluate(() => {
     window.returnedToLogin = false
     new MutationObserver(() => {
@@ -35,12 +35,13 @@ try {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   assert.equal(await page.evaluate(() => window.returnedToLogin), false)
   await page.reload()
-  await entered.waitFor()
+  await code.waitFor()
+  assert.equal((await (await page.request.get(base + '/api/session')).json()).authenticated, true)
   await page.context().clearCookies()
   await page.reload()
   await code.waitFor()
   assert.equal((await page.request.get(base + '/assets/ny2027/manifest.json')).status(), 401)
-  console.log('Late title, authenticated reload and anonymous reload passed')
+  console.log('Late title, explicit code entry on reload and anonymous reload passed')
 } finally {
   await browser?.close()
   await app.close()

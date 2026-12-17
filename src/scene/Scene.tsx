@@ -73,7 +73,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
         const group = suspensionById.get(object.id)
         const giftId = group ? group.ids.find(id => giftLabels[id]) : giftLabels[object.id] && object.id
         const giftTrigger = giftId === object.id
-        const interactive = Boolean(teamId || giftTrigger || (motion && !giftId))
+        const interactive = Boolean(teamId || giftTrigger || (motion && !giftId && !object.envelope))
         function activate() {
           if (teamId) onOpenTeam?.(teamId)
           else if (giftId) onOpenGift(giftId)
@@ -90,6 +90,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
             data-hover={motion ? true : undefined}
             data-motion={motion?.type}
             data-team-id={teamId}
+            data-envelope={object.envelope}
             data-gift-id={giftId}
             data-matrix={motion ? `matrix(${object.transform.join(', ')})` : undefined}
             style={{

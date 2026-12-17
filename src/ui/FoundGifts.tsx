@@ -13,7 +13,7 @@ import './found-gifts.css'
 export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => void }) {
   const trigger = useRef(document.activeElement as HTMLElement | null)
   const [items, setItems] = useState<Record<string, Gift>>(() => Object.fromEntries(ids.flatMap(id => { const gift = cachedGift(id); return gift ? [[id, gift] as const] : [] })))
-  const [ready, setReady] = useState(() => ids.every(id => Boolean(cachedGift(id))))
+  const opened = useRef(false)
   const stableIds = useRef(ids).current
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -35,29 +35,30 @@ export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => voi
     return () => media.removeEventListener('change', update)
   }, [])
   useLayoutEffect(() => {
-    if (!ready) return
+    if (opened.current) return
+    opened.current = true
     panel.current?.focus({ preventScroll: true })
     playSound('drawer')
-  }, [ready])
+  }, [])
   useEffect(() => {
     const controller = new AbortController()
-    void (async () => {
-      const loaded: Record<string, Gift> = {}
-      let failed = false
-      for (let i = 0; i < stableIds.length; i += 4) {
-        await Promise.all(stableIds.slice(i, i + 4).map(async id => {
-          try { loaded[id] = await getGift(id, controller.signal) }
-          catch { failed = true }
-        }))
-        if (controller.signal.aborted) return
+    setFailed(false)
+    const pending = stableIds.filter(id => !cachedGift(id))
+    async function loadNext() {
+      while (!controller.signal.aborted && pending.length) {
+        const id = pending.shift()!
+        try {
+          const gift = await getGift(id, controller.signal)
+          if (!controller.signal.aborted) setItems(previous => ({ ...previous, [id]: gift }))
+        } catch {
+          if (!controller.signal.aborted) setFailed(true)
+        }
       }
-      setItems(previous => ({ ...previous, ...loaded }))
-      setFailed(failed)
-      setReady(true)
-    })()
+    }
+    // Show each result as soon as it arrives, with at most four requests in flight.
+    for (let i = 0; i < 4; i++) void loadNext()
     return () => controller.abort()
   }, [stableIds, attempt])
-  if (!ready) return null
   return createPortal(<div className="td-layer found-gifts-dialog">
     <AnimatePresence onExitComplete={() => { onClose(); trigger.current?.focus({ preventScroll: true }) }}>
     {!closing && <motion.button key="backdrop" className="td-backdrop" type="button" aria-label="Закрыть" tabIndex={-1} onClick={dismiss}

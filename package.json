@@ -5,10 +5,13 @@
   "type": "module",
   "packageManager": "pnpm@10.26.1",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
+    "assets:mobile": "node scripts/build-mobile-assets.mjs",
+    "qa": "corepack pnpm test && corepack pnpm build && node tests/stability-qa.mjs && node tests/login-transition-qa.mjs && node tests/mobile-layout-qa.mjs && node tests/map-content-qa.mjs",
+    "qa:motion": "node tests/animation-regression.mjs && node tests/drawer-opening-qa.mjs && node tests/tab-clipping-qa.mjs && node tests/tab-indicator-qa.mjs",
+    "dev": "node scripts/build-mobile-assets.mjs && vite --host 0.0.0.0",
     "server": "node --env-file-if-exists=.env server/index.mjs",
     "server:watch": "node --watch --env-file-if-exists=.env server/index.mjs",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && node scripts/build-mobile-assets.mjs && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -b --pretty",
     "test": "node --experimental-strip-types --test tests/server/*.test.mjs tests/*.test.mjs",
@@ -29,6 +32,8 @@
   },
   "devDependencies": {
     "@types/react": "19.1.16",
-    "@types/react-dom": "19.1.9"
+    "@types/react-dom": "19.1.9",
+    "playwright": "1.65.0",
+    "sharp": "0.34.5"
   }
 }

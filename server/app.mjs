@@ -1,3 +1,4 @@
+import { migrateEnvelopes } from './team-transition.mjs'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -13,6 +14,7 @@ const MAX_LOGIN_ATTEMPTS = 8
 const LOGIN_WINDOW_MS = 15 * 60 * 1000
 const seed = JSON.parse(fs.readFileSync(new URL('./seed/teams.json', import.meta.url), 'utf8'))
 
+const activeTeamIds = new Set(seed.map(team => team.id))
 const gifts = JSON.parse(fs.readFileSync(new URL('./seed/gifts.json', import.meta.url), 'utf8'))
 
 function initializeDatabase(db) {
@@ -51,6 +53,9 @@ function initializeDatabase(db) {
   const seedDate = new Date().toISOString()
   db.exec('BEGIN IMMEDIATE')
   try {
+    if (!db.prepare('SELECT version FROM schema_migrations WHERE version = 3').get()) {
+      migrateEnvelopes(db, seed, seedDate)
+    }
     for (const team of seed) insert.run(team.id, team.name, JSON.stringify(team), seedDate)
     if (!db.prepare('SELECT version FROM schema_migrations WHERE version = 2').get()) {
       const read = db.prepare('SELECT data_json, revision FROM teams WHERE id = ?')
@@ -238,16 +243,18 @@ export function createApp({
 
   app.get('/api/teams', { preHandler: requireSession }, async () => {
     const rows = db.prepare('SELECT id, name, revision FROM teams ORDER BY name COLLATE NOCASE, id').all()
-    return { teams: rows }
+    return { teams: rows.filter(row => activeTeamIds.has(row.id)) }
   })
 
   app.get('/api/teams/:id', { preHandler: requireSession }, async (request, reply) => {
+    if (!activeTeamIds.has(request.params.id)) return reply.code(404).send({ error: 'team_not_found' })
     const row = db.prepare('SELECT data_json, revision, updated_at FROM teams WHERE id = ?').get(request.params.id)
     if (!row) return reply.code(404).send({ error: 'team_not_found' })
     return { team: JSON.parse(row.data_json), revision: row.revision, updatedAt: row.updated_at }
   })
 
   app.patch('/api/teams/:id', { preHandler: requireMutation }, async (request, reply) => {
+    if (!activeTeamIds.has(request.params.id)) return reply.code(404).send({ error: 'team_not_found' })
     const parsed = teamPatchSchema.safeParse(request.body)
     if (!parsed.success) return reply.code(400).send({ error: 'validation_failed', issues: parsed.error.issues })
     const { revision, team } = parsed.data
@@ -290,7 +297,7 @@ export function createApp({
       return payload
     })
     app.setNotFoundHandler((request, reply) => {
-      if (request.method === 'GET' && !request.url.startsWith('/api/')) return reply.sendFile('index.html')
+      if (request.method === 'GET' && !request.url.startsWith('/api/') && !request.url.startsWith('/assets/')) return reply.sendFile('index.html')
       return reply.code(404).send({ error: 'not_found' })
     })
   }

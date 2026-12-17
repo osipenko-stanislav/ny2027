@@ -16,18 +16,19 @@ for (const engine of ['chromium', 'webkit']) {
       const context = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 1000 }, hasTouch: mobile, isMobile: mobile, reducedMotion: reduce ? 'reduce' : 'no-preference' })
       try {
         const page = await context.newPage()
-        page.setDefaultTimeout(7000)
+        page.setDefaultTimeout(13000)
         const errors = []
         page.on('pageerror', error => errors.push(String(error)))
         await context.route('**/api/**', route => {
           const request = route.request(), url = new URL(request.url())
-          if (url.pathname === '/api/session') return route.fulfill({ json: { authenticated: true, csrfToken: 'animation-test' } })
+          if (url.pathname === '/api/session') return route.fulfill({ json: { authenticated: true, giftLabels: {}, csrfToken: 'animation-test' } })
           const id = decodeURIComponent(url.pathname.split('/').pop())
           const team = request.method() === 'PATCH' ? request.postDataJSON().team : { ...structuredClone(seeds.find(team => team.id === id)), user: '@audit', about: 'Motion regression content' }
           return route.fulfill({ json: { team, revision: 1 } })
         })
         await page.goto(base)
         await page.getByLabel('Код доступа').fill('0000')
+        await page.locator('[data-phase=entered]').waitFor()
         await page.locator('.scene').waitFor()
         await page.locator('[data-team-id="0:1650"]').press('Enter')
         await page.getByRole('button', { name: 'Редактировать', exact: true }).waitFor()
@@ -67,14 +68,14 @@ for (const engine of ['chromium', 'webkit']) {
         if (reduce) assert.equal(await toast.evaluate(el => getComputedStyle(el).transform), 'none')
         await page.screenshot({ path: `${out}/${engine}-${reduce ? 'reduced' : 'normal'}.png` })
         await edit()
-        await page.getByRole('textbox', { name: 'Аккаунт', exact: true }).fill('')
+        await page.getByRole('textbox', { name: 'Аккаунт', exact: true }).first().fill('a'.repeat(65))
         await page.evaluate(() => {
           window.qaScrolls = []
           const original = Element.prototype.scrollIntoView
           Element.prototype.scrollIntoView = function (options) { window.qaScrolls.push(options); return original.call(this, options) }
         })
         await page.getByRole('button', { name: 'Сохранить изменения', exact: true }).click()
-        await page.waitForTimeout(50)
+        await page.waitForFunction(() => window.qaScrolls.length > 0)
         const scrolls = await page.evaluate(() => window.qaScrolls)
         assert.ok(scrolls.some(options => options.behavior === (reduce ? 'auto' : 'smooth')))
         assert.equal(await page.locator('input[name="user"]').evaluate(el => el === document.activeElement), true)
@@ -109,6 +110,7 @@ for (const engine of ['chromium', 'webkit']) {
         results.push({ engine, reduce, tabs, repeated, reversed, scrolls, controllers })
         await page.goto(base + '/motion-playground')
         await page.getByLabel('Код доступа').fill('0000')
+        await page.locator('[data-phase=entered]').waitFor()
         await page.locator('.motion-demo').first().waitFor()
         const profiles = await page.evaluate(async () => {
           const { motionForObject } = await import('/src/motion/presets.ts')

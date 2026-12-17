@@ -36,8 +36,8 @@ try {
       page.on('pageerror', error => errors.push(String(error)))
       await page.goto(base)
       await page.getByLabel('Код доступа').fill(password)
-      await page.locator('.scene').waitFor()
-      for (const id of ['0:1563', '0:1738', '0:1822', '0:2050']) {
+      await page.locator('[data-phase=entered]').waitFor()
+      for (const id of ['0:1563', 'office-students', 'office-teachers', 'it-platform', '0:1822', '0:2050']) {
         const team = expected.find(team => team.id === id)
         await page.locator(`[data-team-id="${id}"]`).press('Enter')
         await page.getByRole('button', { name: 'Редактировать', exact: true }).waitFor()

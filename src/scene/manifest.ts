@@ -4,6 +4,8 @@ export type World = { width: number; height: number; background: string }
 type SceneObject = {
   id: string
   name: string
+  teamId?: string
+  envelope?: string
   hover: boolean
   transform: Matrix
   transformOrigin: [number, number]

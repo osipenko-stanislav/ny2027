@@ -1,6 +1,8 @@
 export interface MapTeamObject {
   id: string
   name: string
+  teamId?: string
+  envelope?: string
   asset?: { file: string }
   placement?: { x: number; y: number; width: number; height: number }
 }

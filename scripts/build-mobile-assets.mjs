@@ -1,14 +1,16 @@
-import { readFileSync, mkdirSync } from 'node:fs'
+import { mkdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { execFileSync } from 'node:child_process'
+import sharp from 'sharp'
+
 const root = 'public/assets/ny2027'
-const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'))
-mkdirSync(join(root, 'mobile'), { recursive: true })
-const seen = new Set()
-for (const { asset } of manifest.objects) {
-  if (!asset?.pixels || !['webp', 'png'].includes(asset.format) || seen.has(asset.file)) continue
-  seen.add(asset.file)
-  const [width, height] = asset.pixels.map(n => Math.max(1, Math.round(n / 2)))
-  execFileSync('convert', [join(root, asset.file), '-resize', width + 'x' + height + '!', '-quality', '85', join(root, 'mobile', asset.file)])
+const manifest = JSON.parse(await readFile(join(root, 'manifest.json'), 'utf8'))
+const files = new Set(manifest.objects.map(({ asset }) => asset?.file).filter(file => /\.(png|webp)$/i.test(file)))
+const output = join(root, 'mobile')
+await mkdir(output, { recursive: true })
+for (const file of files) {
+  const image = sharp(join(root, file))
+  const { width, height } = await image.metadata()
+  await image.resize(Math.ceil(width / 2), Math.ceil(height / 2), { fit: 'fill' })
+    .toFile(join(output, file))
 }
-console.log('Generated mobile assets:', seen.size)
+console.log('Generated mobile assets:', files.size)

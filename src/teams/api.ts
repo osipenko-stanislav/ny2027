@@ -13,6 +13,10 @@ export class ApiError extends Error {
 async function request<T>(url: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(url, { ...init, credentials: 'same-origin', headers: { 'content-type': 'application/json', ...init.headers } })
   const payload = await response.json().catch(() => ({})) as Record<string, unknown>
+  if (response.status === 401 && url !== '/api/session' && !init.signal?.aborted) {
+    giftCache.clear()
+    window.dispatchEvent(new Event('session-expired'))
+  }
   if (!response.ok) throw new ApiError(response.status, payload)
   return payload as T
 }
@@ -54,16 +58,27 @@ export function getTeams() {
   return request<{ teams: TeamSummary[] }>('/api/teams')
 }
 
-export function getTeam(id: string) {
-  return request<TeamRecord>(`/api/teams/${encodeURIComponent(id)}`)
+export function getTeam(id: string, signal?: AbortSignal) {
+  return request<TeamRecord>(`/api/teams/${encodeURIComponent(id)}`, { signal })
 }
 
-export function patchTeam(id: string, revision: number, team: Team, csrfToken: string) {
-  return request<TeamRecord>(`/api/teams/${encodeURIComponent(id)}`, {
+export async function patchTeam(id: string, revision: number, team: Team, csrfToken: string) {
+  const send = (token: string) => request<TeamRecord>(`/api/teams/${encodeURIComponent(id)}`, {
     method: 'PATCH',
-    headers: { 'x-csrf-token': csrfToken },
+    headers: { 'x-csrf-token': token },
     body: JSON.stringify({ revision, team }),
   })
+  try {
+    return await send(csrfToken)
+  } catch (error) {
+    // A second login in another tab replaces the shared cookie. Only this
+    // specific rejection guarantees the server never reached the write.
+    if (!(error instanceof ApiError) || error.status !== 403 || error.payload.error !== 'csrf_validation_failed') throw error
+    const current = await getSession()
+    if (!current.authenticated || current.csrfToken === csrfToken) throw error
+    window.dispatchEvent(new CustomEvent('session-refreshed', { detail: current }))
+    return send(current.csrfToken)
+  }
 }
 
 export function createBlankTeamNode(): TeamNode {
