@@ -128,7 +128,7 @@ export function createApp({
       throw new Error('Invalid gift assignment in GIFT_CODES')
     }
     usedCodes.add(code)
-    availableGifts.set(id, { description: gifts[id].description, code })
+    availableGifts.set(id, { description: gifts[id].description, ...(gifts[id].team ? { team: gifts[id].team } : {}), code })
   }
   const giftLabels = Object.fromEntries(Array.from(availableGifts.keys(), id => [id, gifts[id].label]))
   const sessionKey = crypto.createHmac('sha256', sessionSecret).update(password).digest()
