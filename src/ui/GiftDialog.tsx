@@ -44,7 +44,31 @@ export function GiftCode({ code }: { code: string }) {
   </>
 }
 
-export function GiftDialog({ id, onClose, onFound }: { id: string; onClose: () => void; onFound: (id: string) => void }) {
+const repeatHeadings = [
+  "Шерлок, это уже было!",
+  "Следствие ведут знатоки",
+  "Старый знакомый!",
+  "И снова здравствуйте!",
+  "Улики на месте",
+  "Дело уже раскрыто",
+  "Сыщик возвращается на место находки",
+  "Любовь с первого промокода",
+  "Хорошего подарка много не бывает",
+  "Проверка показала: подарок всё ещё здесь",
+  "Дежавю под Новый год",
+  "Кажется, у кого-то появился любимчик",
+  "Ёлки-палки, опять ты!",
+  "Повторение — мать расследования",
+  "По второму кругу вокруг ёлки",
+  "Бюро находок помнит тебя",
+  "Ничего не пропало. Проверено!",
+  "Этот подарок уже в твоём досье",
+  "Новогоднее чудо под наблюдением",
+  "Агент, объект уже обнаружен!"
+]
+
+export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id: string; onClose: () => void; onFound: (id: string) => void; alreadyFound?: boolean }) {
+  const [heading] = useState(() => alreadyFound ? repeatHeadings[Math.floor(Math.random() * repeatHeadings.length)] : 'Промокод найден!')
   const foundCallback = useRef(onFound)
   foundCallback.current = onFound
   const dialog = useRef<HTMLDialogElement>(null)
@@ -130,7 +154,7 @@ export function GiftDialog({ id, onClose, onFound }: { id: string; onClose: () =
         <DrawerButton type="button" className="ui-icon-button gift-close" aria-label="Закрыть" onClick={dismiss}>
           <img src="/assets/team-drawer/close.svg" width="24" height="24" alt="" />
         </DrawerButton>
-        <h2 id="gift-heading">Промокод найден!</h2>
+        <h2 id="gift-heading">{gift ? heading : failed ? "Не удалось загрузить подарок" : "Ищем подарок…"}</h2>
         <div className="gift-ticket" role="status" aria-atomic="true">
           {gift ? <>
             <p>{gift.description}</p>
