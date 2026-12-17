@@ -14,3 +14,9 @@
 
 .found-gifts-dialog .td-close-button { width: 44px; height: 44px; flex: none; }
 .found-gifts-heading h1 { min-width: 0; overflow-wrap: anywhere; }
+
+.found-gift-actions { display:grid; grid-template-columns:minmax(0,1fr) 48px; gap:8px; align-items:start; }
+.found-gift-actions .gift-code { min-width:0; }
+.gift-redeem-icon { display:grid; place-items:center; width:48px; height:48px; padding:0; border:0; border-radius:var(--ui-control-radius); background:white; color:#141414; opacity:1; -webkit-text-fill-color:currentColor; }
+.found-gift-actions .gift-copy-error { grid-column:1/-1; grid-row:2; }
+.gift-redeem-icon { grid-column:2; grid-row:1; }
