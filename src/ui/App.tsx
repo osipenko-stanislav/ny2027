@@ -197,7 +197,8 @@ export default function App() {
     {expired && <RenewSession onSuccess={value => { setSession(value); setExpired(false) }} />}
     {session && manifest && <div ref={destination} className="scenario-screen" data-phase={phase} inert={phase !== 'entered'}
       onAnimationEnd={event => {
-        if (event.target === event.currentTarget && event.animationName === 'scenario-enter') setPhase(current => current === 'arriving' ? 'entered' : current)
+        if (event.animationName !== 'scenario-enter' && event.animationName !== 'scenario-zoom') return
+        setPhase(current => current === 'arriving' ? 'entered' : current)
       }}>
       {window.location.pathname === '/motion-playground'
         ? <MotionPlayground manifest={manifest} />

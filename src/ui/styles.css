@@ -39,16 +39,30 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 
 .scenario-screen { height: 100%; }
 .scenario-screen[data-phase="login"], .scenario-screen[data-phase="leaving"] { opacity: 0; }
-.scenario-screen[data-phase="arriving"] {
-  --arrival-scale: .5;
-  animation:
-    scenario-enter var(--motion-scene-enter) var(--motion-scene-brake) both,
-    motion-fade-in var(--motion-scene-fade) var(--motion-scene-fade-ease) both;
+.scenario-screen[data-phase="arriving"] > main {
+  animation: scenario-enter var(--motion-fade) ease-out both;
 }
-.scenario-screen[data-phase="arriving"] .map-viewport { overflow: visible; }
-@keyframes scenario-enter {
-  from { transform: scale(var(--arrival-scale)); }
-  to { transform: none; }
+.scenario-screen[data-phase="arriving"] > :is(.map-control, .gift-progress-region) {
+  animation: motion-fade-in var(--motion-fade) ease-out both;
+}
+@keyframes scenario-enter { from { opacity: 0; } }
+
+
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  .scenario-screen[data-phase="arriving"] > .map-viewport {
+    overflow: visible;
+    animation:
+      scenario-zoom var(--motion-scene-enter) var(--motion-scene-brake) both,
+      motion-fade-in var(--motion-scene-fade) var(--motion-scene-fade-ease) both;
+  }
+  .scenario-screen[data-phase="arriving"] > :is(.map-control, .gift-progress-region) {
+    animation: motion-fade-in calc(var(--motion-scene-enter) - var(--motion-scene-fade))
+      ease-out var(--motion-scene-fade) both;
+  }
+  @keyframes scenario-zoom {
+    from { transform: scale(.5); }
+    to { transform: none; }
+  }
 }
 .login-screen { position: fixed; inset: 0; z-index: 2; background: #141414; }
 .login-screen[data-leaving="true"] {
@@ -56,8 +70,7 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 @keyframes login-screen-exit { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .login-screen[data-leaving="true"], .scenario-screen[data-phase="arriving"] {
-    --arrival-scale: 1;
+  .login-screen[data-leaving="true"] {
     animation-duration: var(--motion-fade);
   }
 }
@@ -84,14 +97,8 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 
 /* Keep the mobile compositor bounded to the viewport during map entry. */
 @media (pointer: coarse) {
-  .scenario-screen[data-phase="arriving"] {
-    animation: scenario-enter var(--motion-fade) ease-out both;
-  }
-  .scenario-screen[data-phase="arriving"] .map-viewport { overflow: hidden; }
   .map-viewport { contain: paint; }
-  @keyframes scenario-enter { from { opacity: 0; } to { opacity: 1; } }
 }
-
 
 .telegram-loader { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--ui-accent); font: 600 16px/24px var(--ui-font); }
 .telegram-loader-content { display: flex; flex-direction: column; align-items: center; gap: 24px; }

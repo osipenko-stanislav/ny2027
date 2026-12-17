@@ -15,7 +15,7 @@
 @keyframes demo-ticket { 0%,53%,88%,100% { opacity:0; transform:translateY(12px); } 63%,78% { opacity:1; transform:translateY(0); } }
 @media (prefers-reduced-motion:reduce) { .map-help-art * { animation:none!important; } }
 @media (max-width:600px), (max-width:900px) and (max-height:500px) and (pointer:coarse) {
- .map-control, body:has(.scenario-screen[data-phase="entered"]) .sound-toggle { top:auto; bottom:max(16px, calc(env(safe-area-inset-bottom) + 8px)); }
+ .map-control, body:has(.scenario-screen:is([data-phase="arriving"], [data-phase="entered"])) .sound-toggle { top:auto; bottom:max(16px, calc(env(safe-area-inset-bottom) + 8px)); }
  .scenario-screen .gift-progress-region { bottom:max(16px, calc(env(safe-area-inset-bottom) + 8px)); left:auto; right:calc(max(16px, env(safe-area-inset-right)) + 52px); transform:none; }
  .scenario-screen .gift-progress-pill { min-height:44px; }
 }
