@@ -22,7 +22,7 @@ export function getSession(signal?: AbortSignal) {
 }
 
 export type Session = { authenticated: true; csrfToken: string; giftLabels: Record<string, string> }
-export type Gift = { description: string; code: string }
+export type Gift = { description: string; code: string; team?: string }
 
 const giftCache = new Map<string, Gift>()
 export function cachedGift(id: string) { return giftCache.get(id) }
