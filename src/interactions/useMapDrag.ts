@@ -37,6 +37,7 @@ export function useMapDrag(
     let camera = { x: world.width / 2, y: world.height / 2, scale: viewportScale(viewport, world) }
     let gesture: Drag | undefined
     let momentum: { x: number; y: number; time: number } | undefined
+    let centering: { from: typeof camera; to: typeof camera; start: number; duration: number } | undefined
     let frame = 0
     let suppressClick = false
     let lastTransform = ''
@@ -58,9 +59,21 @@ export function useMapDrag(
       if (el!.dataset.moving === 'inertia') delete el!.dataset.moving
     }
 
+    function stopCentering() {
+      centering = undefined
+      if (el!.dataset.moving === 'inertia') delete el!.dataset.moving
+    }
+
     function tick(now: number) {
       frame = 0
-      if (momentum) {
+      if (centering) {
+        const { from, to, start, duration } = centering
+        const t = Math.min(1, Math.max(0, (now - start) / duration))
+        const eased = 1 - (1 - t) ** 3
+        camera = t === 1 ? to : { x: from.x + (to.x - from.x) * eased, y: from.y + (to.y - from.y) * eased, scale: from.scale + (to.scale - from.scale) * eased }
+        if (t === 1) stopCentering()
+        else schedule()
+      } else if (momentum) {
         const dt = Math.max(0, Math.min(now - momentum.time, 48))
         const decay = Math.exp(-dt / INERTIA_TIME_CONSTANT)
         const distance = INERTIA_TIME_CONSTANT * (1 - decay)
@@ -81,6 +94,7 @@ export function useMapDrag(
 
     function start(event: PointerEvent) {
       if (gesture || !event.isPrimary || event.button !== 0) return
+      stopCentering()
       stopMomentum()
       suppressClick = false
       const point = pointerPoint(event)
@@ -150,6 +164,7 @@ export function useMapDrag(
       if (next.width === viewport.width && next.height === viewport.height) return
       cancelGesture()
       stopMomentum()
+      stopCentering()
       viewport = next
       camera = clampCamera({ ...camera, scale: viewportScale(viewport, world) }, viewport, world)
       paint()
@@ -165,6 +180,7 @@ export function useMapDrag(
         default: return
       }
       event.preventDefault()
+      stopCentering()
       stopMomentum()
       schedule()
     }
@@ -184,19 +200,28 @@ export function useMapDrag(
     }
 
     function onBlur() {
+      stopCentering()
       cancelGesture()
       stopMomentum()
     }
 
     function onMotionPreferenceChange() {
-      if (reducedMotion.matches) stopMomentum()
+      if (reducedMotion.matches) {
+        if (centering) { camera = centering.to; stopCentering(); paint() }
+        stopMomentum()
+      }
     }
 
     function recenter() {
+      if (centering) return
       cancelGesture()
       stopMomentum()
-      camera = { x: world.width / 2, y: world.height / 2, scale: viewportScale(viewport, world) }
-      paint()
+      const to = { x: world.width / 2, y: world.height / 2, scale: viewportScale(viewport, world) }
+      const distance = Math.hypot(to.x - camera.x, to.y - camera.y) * camera.scale
+      if (reducedMotion.matches || distance < 1) { camera = to; paint(); return }
+      centering = { from: { ...camera }, to, start: performance.now(), duration: Math.min(800, Math.max(450, distance * .35)) }
+      el!.dataset.moving = 'inertia'
+      schedule()
     }
     el.addEventListener('map-recenter', recenter)
     paint()
@@ -218,6 +243,7 @@ export function useMapDrag(
       el.removeEventListener('map-recenter', recenter)
       observer.disconnect()
       cancelAnimationFrame(frame)
+      stopCentering()
       cancelGesture()
       stopMomentum()
       el.removeEventListener('pointerdown', start)
