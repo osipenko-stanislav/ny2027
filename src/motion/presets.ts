@@ -25,7 +25,7 @@ export type ObjectMotion = { type: MotionType; origin: string; delay?: number; d
 // Each pivot is a point on the 7680 × 4320 map. Keep the original stacking
 // order even when the cord and the hanging decoration occupy different layers.
 const suspensions = [
-  { pivot: [5114, 2164], ids: ['0:1871', '0:1872'] }, // pearl and tassel
+  { pivot: [5000, 2206], ids: ['0:1871', '0:1872'] }, // pearl and tassel
   { pivot: [4966, 1572], ids: ['0:2318', '0:2317'] }, // globe and star
   { pivot: [4540, 335], ids: ['0:2376', '0:2371'] }, // velvet bauble and star
   { pivot: [6614, 443], ids: ['0:1884', '0:1889'] },
