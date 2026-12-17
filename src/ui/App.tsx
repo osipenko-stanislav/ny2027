@@ -1,3 +1,4 @@
+import { nonBreakingText } from '../../shared/typography.mjs'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { playObjectClick, playSound } from '../audio/player'
 import { SoundToggle } from './SoundToggle'
@@ -165,7 +166,7 @@ export default function App() {
     })
     return () => { active = false }
   }, [session])
-  if (failed) return <p role="alert">Не удалось загрузить карту. Обновите страницу.</p>
+  if (failed) return <p role="alert">{nonBreakingText('Не удалось загрузить карту. Обновите страницу.')}</p>
   return <>
     <SoundToggle />
     {session && manifest && <div ref={destination} className="scenario-screen" data-phase={phase} inert={phase !== 'entered'}
