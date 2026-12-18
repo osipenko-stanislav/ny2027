@@ -234,7 +234,7 @@ export function useMapDrag(
       const compact = viewport.width <= 900
       const min = Math.max(initial * (compact ? .75 : .6), viewport.width / world.width, viewport.height / world.height)
       const max = initial * (compact ? 1.5 : 1.75)
-      const scale = Math.max(min, Math.min(max, base * (direction > 0 ? 1.05 : 1 / 1.05)))
+      const scale = Math.max(min, Math.min(max, base * (direction > 0 ? 1.1 : 1 / 1.1)))
       const to = clampCamera({ ...camera, scale }, viewport, world)
       if (reducedMotion.matches || scale === camera.scale) { camera = to; paint(); return }
       centering = { from: { ...camera }, to, start: performance.now(), duration: 300 }
