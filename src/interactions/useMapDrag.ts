@@ -224,6 +224,22 @@ export function useMapDrag(
       el!.dataset.moving = 'inertia'
       schedule()
     }
+    function zoom(direction: number) {
+      cancelGesture()
+      stopMomentum()
+      stopCentering()
+      const initial = viewportScale(viewport, world)
+      const compact = viewport.width <= 900
+      const min = Math.max(initial * (compact ? .75 : .6), viewport.width / world.width, viewport.height / world.height)
+      const max = initial * (compact ? 1.5 : 1.75)
+      const scale = Math.max(min, Math.min(max, camera.scale * (direction > 0 ? 1.05 : 1 / 1.05)))
+      camera = clampCamera({ ...camera, scale }, viewport, world)
+      paint()
+    }
+    const zoomIn = () => zoom(1)
+    const zoomOut = () => zoom(-1)
+    el.addEventListener('map-zoom-in', zoomIn)
+    el.addEventListener('map-zoom-out', zoomOut)
     el.addEventListener('map-recenter', recenter)
     paint()
     const observer = new ResizeObserver(resize)
@@ -241,6 +257,8 @@ export function useMapDrag(
     window.addEventListener('blur', onBlur)
     reducedMotion.addEventListener('change', onMotionPreferenceChange)
     return () => {
+      el.removeEventListener('map-zoom-in', zoomIn)
+      el.removeEventListener('map-zoom-out', zoomOut)
       el.removeEventListener('map-recenter', recenter)
       observer.disconnect()
       cancelAnimationFrame(frame)
