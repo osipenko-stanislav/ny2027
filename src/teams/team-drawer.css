@@ -230,3 +230,7 @@
 .td-about-text .td-space-link { display: inline-flex; align-items: center; gap: 8px; color: #ff536a; font: 500 14px/20px var(--ui-font); }
 .td-contact-badges { gap: 8px; }
 .td-contact-badge:hover svg, .td-space-link:hover svg { background: #49252a; }
+
+/* Major sections in the team overview share the ticket heading style. */
+.td-about-text.td-contacts-section > h2, .td-structure-section > h2 { font: var(--ui-heading); margin: 0 0 16px; }
+.td-contacts-section > p + .td-contact-person { margin-top: 12px; }
