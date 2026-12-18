@@ -32,6 +32,11 @@ export interface Team extends TeamLeader {
   name: string
   category?: string
   about: string
+  outsideWork?: string
+  inspiration?: string
+  proudOf?: string
+  nextYear?: string
+  wish2027?: string
   requests: string
   superpower: string
   space: string
