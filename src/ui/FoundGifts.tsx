@@ -6,7 +6,7 @@ import { slideIn, slideOut, easeOut, layoutSpring } from '../motion/tokens'
 import { DrawerButton } from '../teams/beui-motion'
 import { playSound } from '../audio/player'
 import { cachedGift, getGift, type Gift } from '../teams/api'
-import { GiftCode, GiftIcon, GiftTitle } from './GiftDialog'
+import { GiftCode, GiftIcon, GiftTitle, giftRedeemUrl } from './GiftDialog'
 import '../teams/team-drawer.css'
 import './found-gifts.css'
 
@@ -103,7 +103,7 @@ export function FoundGifts({ ids, onClose }: { ids: string[]; onClose: () => voi
       <motion.div layoutScroll className="td-scroll-area found-gifts-list">
         {!ids.length && <p className="found-gifts-empty">{nonBreakingText('Пока нет найденных подарков. Исследуйте карту!')}</p>}
         {ids.map(id => items[id] ? <article className="td-achievement-card found-gift-item" key={id}>
-          <GiftTitle gift={items[id]} /><div className="found-gift-actions"><GiftCode code={items[id].code} /><button className="gift-redeem-icon" type="button" aria-label="Забрать подарок" disabled><GiftIcon /></button></div>
+          <GiftTitle gift={items[id]} /><div className="found-gift-actions"><GiftCode code={items[id].code} /><button className="gift-redeem-icon" type="button" aria-label="Забрать подарок" onClick={() => window.open(giftRedeemUrl, '_blank', 'noopener,noreferrer')}><GiftIcon /></button></div>
         </article> : null)}
         {ids.some(id => !items[id]) && (failed ? <DrawerButton className="td-button td-button-outline" onClick={() => { playSound('tap'); setAttempt(n => n + 1) }}>Попробовать ещё раз</DrawerButton> : <p role="status">Загружаем подарки…</p>)}
       </motion.div>
