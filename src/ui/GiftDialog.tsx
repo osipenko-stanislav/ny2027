@@ -13,7 +13,7 @@ export function GiftTitle({ gift }: { gift: Gift }) {
   </div>
 }
 
-export const giftRedeemUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdSTirv3U9OvRFsQ2AJEVgV3kmREh7NcpHlH7WYmwmBLpU9Rw/viewform?usp=header'
+export const giftRedeemUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdSTirv3U9OvRFsQ2AJEVgV3kmREh7NcpHlH7WYmwmBLpU9Rw/viewform?usp=publish-editor'
 
 export function GiftIcon() {
   return <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
