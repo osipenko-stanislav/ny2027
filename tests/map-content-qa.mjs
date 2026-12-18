@@ -35,7 +35,11 @@ try {
     assert.ok(isInfoOnlyTeam(id))
     await top.dispatchEvent('click')
     await page.getByRole('tab', { name: 'Обо мне' }).waitFor()
-    assert.equal(await page.locator('#team-drawer-team-name').textContent(), nonBreakingText(teams.find(t => t.id === id).leaderName))
+    const profile = teams.find(t => t.id === id)
+    assert.deepEqual(await page.locator('.td-ticket-title > *').allTextContents(), [
+      nonBreakingText(profile.leaderName), nonBreakingText(profile.role),
+    ])
+    assert.equal(await page.locator('.td-about-lead').count(), 0)
     await page.keyboard.press('Escape')
     await page.locator('.td-panel').waitFor({ state: 'detached' })
   }

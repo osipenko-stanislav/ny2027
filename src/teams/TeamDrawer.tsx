@@ -131,7 +131,8 @@ function TextArea({ label, value, onChange, error, size = 'regular' }: {
 }
 
 function Ticket({ team }: { team: Team }) {
-  const category = ticketGroupById.get(team.id) ?? team.category
+  const personal = isInfoOnlyTeam(team.id)
+  const category = personal ? undefined : ticketGroupById.get(team.id) ?? team.category
   return (
     <div className="td-ticket">
       <div className="td-ticket-art" aria-hidden="true">
@@ -142,7 +143,8 @@ function Ticket({ team }: { team: Team }) {
       <img className="td-sparkle td-sparkle-small" src={`${drawerAsset}sparkle-small.svg`} alt="" />
       <div className="td-ticket-title">
         {category && <span>{nonBreakingText(category)}</span>}
-        <strong id="team-drawer-team-name">{nonBreakingText(isInfoOnlyTeam(team.id) ? team.leaderName || team.name : team.name)}</strong>
+        <strong id="team-drawer-team-name">{nonBreakingText(personal ? team.leaderName || team.name : team.name)}</strong>
+        {personal && team.role && <span>{nonBreakingText(team.role)}</span>}
       </div>
     </div>
   )
@@ -272,7 +274,7 @@ function AboutView({ team }: { team: Team }) {
   const infoOnly = isInfoOnlyTeam(team.id)
   return (
     <div className="td-view-content" role="tabpanel" id="team-drawer-panel-about" aria-labelledby="team-drawer-tab-about">
-      {<div className="td-about-lead">
+      {!infoOnly && <div className="td-about-lead">
         <TeamLead team={team} />
       </div>}
       <AboutText title={infoOnly ? "За что отвечаю" : "Чем занимается команда"} value={team.about} />
