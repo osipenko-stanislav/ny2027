@@ -8,7 +8,7 @@ import { teamSchema } from '../../shared/team-schema.mjs'
 import { nonBreakingText } from '../../shared/typography.mjs'
 import { isInfoOnlyTeam } from '../../shared/team-map.mjs'
 import { ticketGroupById } from './ticket-groups'
-import type { Team, TeamNode, TeamRecord } from '../../shared/team-types.js'
+import type { Team, TeamNode, TeamRecord, ContactFields, ContactPerson } from '../../shared/team-types.js'
 import { ApiError, createBlankAchievement, createBlankTeamNode, getTeam, patchTeam } from './api'
 import './team-drawer.css'
 
@@ -26,10 +26,14 @@ function drawerTransform({ x }: { x?: string | number }, transform: string) {
   const travel = parseFloat(x) / 100
   return `translateX(calc(${x} + ${travel} * var(--viewport-gap)))`
 }
-const inputPaths: Array<{ key: 'leaderName' | 'role' | 'user'; label: string }> = [
+const inputPaths: Array<{ key: 'leaderName' | 'role' | 'user' | keyof ContactFields; label: string }> = [
   { key: 'leaderName', label: 'Имя руководителя' },
   { key: 'role', label: 'Роль' },
-  { key: 'user', label: 'Аккаунт' },
+  { key: 'user', label: 'Контакт (ранее сохранённый)' },
+  { key: 'telegram', label: 'Telegram' },
+  { key: 'time', label: 'TiMe' },
+  { key: 'email', label: 'Email' },
+  { key: 'phone', label: 'Телефон' },
 ]
 
 function cloneTeam(team: Team): Team {
@@ -195,12 +199,40 @@ function TabBar({ active, onChange }: { active: DrawerTab; onChange: (tab: Drawe
   )
 }
 
-function TeamLead({ team, compact = false }: { team: Pick<TeamNode, 'leaderName' | 'role' | 'user'>; compact?: boolean }) {
+const contactKeys = ['telegram', 'time', 'email', 'phone'] as const
+const contactLabels = { telegram: 'Telegram', time: 'TiMe', email: 'Email', phone: 'Телефон' }
+function ContactIcon({ kind }: { kind: keyof ContactFields | 'space' }) {
+  const paths = { telegram: 'M3 11 21 3l-4 18-6-6-4 3 1-6 10-7', time: 'M3 4h13v10H8l-5 4z M17 8h4v11h-5l-3 3v-5', email: 'M3 5h18v14H3z M3 6l9 7 9-7', phone: 'M7 3H4c-3 9 8 20 17 17v-3l-5-3-3 3-6-6 3-3z', space: 'M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M1 21v-3a7 7 0 0 1 14 0v3 M16 4a4 4 0 0 1 0 8 M17 14a6 6 0 0 1 6 6' }
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[kind]} /></svg>
+}
+function ContactBadge({ kind, value }: { kind: keyof ContactFields; value: string }) {
+  const [copied, setCopied] = useState(false)
+  const v = value.trim()
+  const href = kind === 'telegram' && /^@?[a-zA-Z0-9_]+$/.test(v) ? 'https://t.me/' + v.replace(/^@/, '') : kind === 'telegram' && /^https:\/\/t\.me\/[a-zA-Z0-9_]+\/?$/.test(v) ? v : kind === 'email' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'mailto:' + v : kind === 'phone' && /^\+?[\d ()-]+$/.test(v) ? 'tel:' + v.replace(/[ ()-]/g, '') : undefined
+  useEffect(() => { if (!copied) return; const timer = window.setTimeout(() => setCopied(false), 1800); return () => window.clearTimeout(timer) }, [copied])
+  const content = <><ContactIcon kind={kind} />{copied ? 'Скопировано' : value}</>
+  return href ? <a className="td-contact-badge" href={href} target={kind === 'telegram' ? '_blank' : undefined} rel="noreferrer" aria-label={contactLabels[kind] + ': ' + value}>{content}</a> : <button type="button" className="td-contact-badge" aria-label={contactLabels[kind] + ': ' + value} onClick={() => { void navigator.clipboard.writeText(value).then(() => setCopied(true)).catch(() => {}) }}>{content}</button>
+}
+function ContactBadges({ person }: { person: ContactFields }) {
+  return <div className="td-contact-badges">{contactKeys.map(key => person[key]?.trim() ? <ContactBadge key={key} kind={key} value={person[key]!} /> : null)}</div>
+}
+function TeamSpace({ team }: { team: Team }) {
+  const value = team.space || team.spaceUrl || ''
+  const url = team.spaceUrl || team.space
+  if (!value.trim()) return null
+  return <section className="td-about-text"><h2>Пространство команды</h2>{/^https?:\/\//i.test(url.trim()) ? <a className="td-space-link" href={url.trim()} target="_blank" rel="noreferrer"><ContactIcon kind="space" />{nonBreakingText(value)}</a> : <p>{nonBreakingText(value)}</p>}</section>
+}
+function ContactEditor({ person, collapsed, onToggle, onDelete, onChange }: { person: ContactPerson; collapsed: boolean; onToggle: () => void; onDelete: () => void; onChange: (person: ContactPerson) => void }) {
+  return <article className="td-team-node td-team-node-level-2"><header className="td-node-heading"><strong>{person.name || 'Контакт'}</strong><div className="td-node-actions"><ActionIconButton label="Удалить контакт" src="trash.svg" onClick={onDelete} /><ActionIconButton label={collapsed ? 'Развернуть контакт' : 'Свернуть контакт'} src="chevron-down.svg" expanded={!collapsed} onClick={onToggle} /></div></header><Disclosure open={!collapsed}><div className="td-node-fields"><TextInput label="Имя" value={person.name} onChange={name => onChange({...person, name})} />{contactKeys.map(key => <TextInput key={key} label={contactLabels[key]} value={person[key] ?? ''} onChange={value => onChange({...person, [key]: value})} />)}</div></Disclosure></article>
+}
+
+function TeamLead({ team, compact = false }: { team: Pick<TeamNode, 'leaderName' | 'role' | 'user' | keyof ContactFields>; compact?: boolean }) {
   return (
     <div className={`td-team-lead${compact ? ' is-compact' : ''}`}>
       {team.leaderName && <strong>{nonBreakingText(team.leaderName)}</strong>}
       {team.role && <span className="td-team-role">{nonBreakingText(team.role)}</span>}
       {team.user && <AccountBadge user={team.user} />}
+      <ContactBadges person={team} />
     </div>
   )
 }
@@ -213,7 +245,7 @@ function AboutText({ title, value, href }: { title: string; value: string; href?
       <h2>{nonBreakingText(title)}</h2>
       {safeHref
         ? <a href={value.trim()} target="_blank" rel="noreferrer">{nonBreakingText(value)}</a>
-        : <p>{nonBreakingText(value)}</p>}
+        : title === 'Чем занимается команда' ? <div className="td-paragraphs">{value.split(/\r?\n+/).filter(Boolean).map((part, index) => <p key={index}>{nonBreakingText(part)}</p>)}</div> : <p>{nonBreakingText(value)}</p>}
     </section>
   )
 }
@@ -245,10 +277,10 @@ function AboutView({ team }: { team: Team }) {
       <AboutText title="Чем занимается команда" value={team.about} />
       <AboutText title="С чем можно обращаться" value={team.requests} />
       <AboutText title="Суперсила" value={team.superpower} />
-      <AboutText title="Пространство команды" value={team.space} href />
-      <AboutText title="Контакты для связи" value={team.contacts} />
+      <TeamSpace team={team} />
+      {(team.contacts || team.contactPeople?.some(p => p.name || contactKeys.some(k => p[k]?.trim()))) && <section className="td-about-text"><h2>Контакты для связи</h2>{team.contacts && <p>{nonBreakingText(team.contacts)}</p>}{team.contactPeople?.filter(p => p.name || contactKeys.some(k => p[k]?.trim())).map(p => <article className="td-subteam td-contact-person" key={p.id}>{p.name && <strong>{nonBreakingText(p.name)}</strong>}<ContactBadges person={p} /></article>)}</section>}
       {!infoOnly && team.children.length > 0 && (
-        <div className="td-subteams-view" aria-label="Команды и подкоманды">
+        <div className="td-subteams-view" aria-label="Структура команды">
           {team.children.map(child => <NestedTeamView key={child.id} team={child} level={2} />)}
         </div>
       )}
@@ -288,9 +320,9 @@ function LeaderEditor({
   onChange,
   errors,
 }: {
-  value: Pick<TeamNode, 'leaderName' | 'role' | 'user'>
+  value: Pick<TeamNode, 'leaderName' | 'role' | 'user' | keyof ContactFields>
   path: string
-  onChange: (key: 'leaderName' | 'role' | 'user', value: string) => void
+  onChange: (key: 'leaderName' | 'role' | 'user' | keyof ContactFields, value: string) => void
   errors: FieldErrors
 }) {
   return (
@@ -302,7 +334,7 @@ function LeaderEditor({
             <TextInput
               label={label}
               name={fieldPath}
-              value={value[key]}
+              value={value[key] ?? ''}
               onChange={text => onChange(key, text)}
               error={errors[fieldPath]}
               autoCapitalize={key === 'user' ? 'none' : undefined}
@@ -360,7 +392,7 @@ const TeamNodeEditor = forwardRef<HTMLElement, TeamNodeEditorProps>(function Tea
   onDelete,
 }, ref) {
   const present = useIsPresent()
-  const label = depth === 2 ? 'Команда' : 'Подкоманда'
+  const label = depth === 2 ? 'Отдел' : 'Подразделение'
   const collapsed = collapsedIds.has(node.id)
   return (
     <motion.article ref={ref} layout={false} inert={!present} initial={{ opacity: 0 }}
@@ -382,7 +414,7 @@ const TeamNodeEditor = forwardRef<HTMLElement, TeamNodeEditorProps>(function Tea
       <Disclosure open={!collapsed}>
         <div className="td-node-fields">
           <div className="td-field-group">
-            <TextInput label="Название команды" value={node.name} onChange={name => onChange(current => ({ ...current, name }))} error={errors[`${path}.name`]} />
+            <TextInput label={depth === 2 ? "Название отдела" : "Название подразделения"} value={node.name} onChange={name => onChange(current => ({ ...current, name }))} error={errors[`${path}.name`]} />
           </div>
           <EditField label="Описание" value={node.description} onChange={description => onChange(current => ({ ...current, description }))} path={`${path}.description`} errors={errors} />
           <div className="td-leader-divider" />
@@ -398,7 +430,7 @@ const TeamNodeEditor = forwardRef<HTMLElement, TeamNodeEditorProps>(function Tea
               ))}
             </AnimatePresence>
           </div>}
-          {depth < 3 && <DrawerButton className="td-button td-button-outline td-add-button" type="button" onClick={() => onChange(current => ({ ...current, children: [...current.children, createBlankTeamNode()] }))}>Добавить подкоманду</DrawerButton>}
+          {depth < 3 && <DrawerButton className="td-button td-button-outline td-add-button" type="button" onClick={() => onChange(current => ({ ...current, children: [...current.children, createBlankTeamNode()] }))}>Добавить подразделение</DrawerButton>}
         </div>
       </Disclosure>
     </motion.article>
@@ -445,15 +477,15 @@ function TeamEditor({
   const updateRootText = (key: 'about' | 'requests' | 'superpower' | 'space' | 'contacts', value: string) => {
     onChange(current => ({ ...current, [key]: value }))
   }
-  const updateLeader = (key: 'leaderName' | 'role' | 'user', value: string) => {
+  const updateLeader = (key: 'leaderName' | 'role' | 'user' | keyof ContactFields, value: string) => {
     onChange(current => ({ ...current, [key]: value }))
   }
 
   return (
     <div className="td-edit-form">
       <div className="td-form-title" tabIndex={-1}>
-        <h1>{infoOnly ? 'Редактирование' : 'Редактирование команды'}</h1>
-        {!infoOnly && <p>{nonBreakingText('Обновите информацию о команде и итоги года в одной форме.')}</p>}
+        <h1>{infoOnly ? 'Редактирование' : 'Расскажите о команде'}</h1>
+        {!infoOnly && <p>{nonBreakingText('Вы можете в любой момент добавить и изменить данные о вашей команде, поделиться контактами для коллег и уточнить направления работы.')}</p>}
       </div>
       <section className="td-form-section">
         {!infoOnly && <SectionHeading title="О команде" expanded={!collapsedSections.about} onToggle={() => onToggleSection('about')} />}
@@ -464,11 +496,11 @@ function TeamEditor({
               <EditField label="Чем занимается команда" value={team.about} onChange={value => updateRootText('about', value)} path="about" errors={errors} />
               <EditField label="С чем можно обращаться" value={team.requests} onChange={value => updateRootText('requests', value)} path="requests" errors={errors} />
               <EditField label="Суперсила" value={team.superpower} onChange={value => updateRootText('superpower', value)} path="superpower" errors={errors} />
-              <EditField label="Пространство команды" value={team.space} onChange={value => updateRootText('space', value)} path="space" errors={errors} />
-              <EditField label="Контакты для связи" value={team.contacts} onChange={value => updateRootText('contacts', value)} path="contacts" errors={errors} />
+              <h3>Пространство команды</h3><TextInput label="Где находится" value={team.space} onChange={value => updateRootText('space', value)} /><TextInput label="Ссылка на пространство" value={team.spaceUrl ?? ''} onChange={spaceUrl => onChange(current => ({...current, spaceUrl}))} />
+              <h3>Контакты для связи</h3>{team.contacts && <EditField label="Ранее сохранённые контакты" value={team.contacts} onChange={value => updateRootText('contacts', value)} path="contacts" errors={errors} />}{team.contactPeople?.map(person => <ContactEditor key={person.id} person={person} collapsed={collapsedCards.has(person.id)} onToggle={() => onToggleCard(person.id)} onDelete={() => onChange(current => ({...current, contactPeople: current.contactPeople?.filter(p => p.id !== person.id)}))} onChange={updated => onChange(current => ({...current, contactPeople: current.contactPeople?.map(p => p.id === updated.id ? updated : p)}))} />)}<DrawerButton className="td-button td-button-outline td-add-button" type="button" onClick={() => onChange(current => ({...current, contactPeople: [...(current.contactPeople ?? []), {id: crypto.randomUUID(), name: ''}]}))}>Добавить контакт</DrawerButton>
             </div>
             {!infoOnly && <>
-              <div className="td-subteam-list">
+              <h3>Структура команды</h3><p>Укажите отделы и подразделения внутри команды</p><div className="td-subteam-list">
                 <AnimatePresence initial={false} mode="popLayout">
                 {team.children.map((node, index) => (
                   <TeamNodeEditor
@@ -486,7 +518,7 @@ function TeamEditor({
                 </AnimatePresence>
               </div>
             <DrawerButton className="td-button td-button-outline td-add-button" type="button" onClick={() => onChange(current => ({ ...current, children: [...current.children, createBlankTeamNode()] }))}>
-              Добавить команду
+              Добавить отдел
             </DrawerButton>
             </>}
           </div>
