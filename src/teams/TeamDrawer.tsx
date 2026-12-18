@@ -254,6 +254,7 @@ function NestedTeamView({ team, level }: { team: TeamNode; level: number }) {
   return (
     <div className="td-subteam-group">
       <article className={`td-subteam td-subteam-level-${level}`}>
+        <span className="td-subteam-icon" aria-hidden="true"><ContactIcon kind="space" /></span>
         <h3>{nonBreakingText(team.name)}</h3>
         {team.description && <p>{nonBreakingText(team.description)}</p>}
         <TeamLead team={team} compact />
