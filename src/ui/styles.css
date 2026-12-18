@@ -76,25 +76,14 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .scene [data-object="0:1656"][data-title-reveal="playing"] > img {
-    clip-path: inset(0 0 42% 0);
-    transform-origin: center top;
-    animation: title-line-in var(--motion-fold) var(--motion-out) 0ms both;
-  }
-  .scene [data-object="0:1656"][data-title-reveal="playing"]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url('/assets/ny2027/0-1656.svg') center / contain no-repeat;
-    clip-path: inset(58% 0 0 0);
-    transform-origin: center 58%;
-    animation: title-line-in var(--motion-fold) var(--motion-out) 260ms both;
-    pointer-events: none;
+  .scenario-screen:is([data-phase="arriving"], [data-phase="entered"]) [data-object="0:1656"] > img {
+    animation: motion-fade-in var(--motion-text-fade) ease-out backwards;
   }
 }
-@keyframes title-line-in {
-  from { opacity: 0; transform: perspective(700px) rotateX(-92deg); }
-  to { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+  .scenario-screen:is([data-phase="arriving"], [data-phase="entered"]) [data-object="0:1656"] > img {
+    animation-delay: calc(var(--motion-scene-enter) - var(--motion-text-fade));
+  }
 }
 
 /* Keep the mobile compositor bounded to the viewport during map entry. */
@@ -112,10 +101,6 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .telegram-sparkles img:nth-child(3) { width: 64px; height: 98px; left: 0; top: 45px; }
 @keyframes telegram-twinkle { 0%, 100% { opacity: .45; transform: scale(.85); } 35% { opacity: 1; transform: scale(1); } 70% { opacity: .45; transform: scale(.85); } }
 @media (prefers-reduced-motion: reduce) { .telegram-sparkles img { animation: none; } }
-
-@media (prefers-reduced-motion: no-preference) {
-  .scenario-screen .scene [data-object="0:1656"]:not([data-title-reveal="playing"]) > img { opacity: 0; }
-}
 
 .session-renew {
   width: 100%; height: 100%; max-width: none; max-height: none;
@@ -138,8 +123,7 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .map-viewport:not([data-moving]) [data-object="0:1656"] { pointer-events: auto; }
   .title-swap[data-playing] { display: block; }
-  .scene-placement:has(> .title-swap[data-playing]) > img,
-  .scene-placement:has(> .title-swap[data-playing])::after { visibility: hidden; }
+  .scene-placement:has(> .title-swap[data-playing]) > img { visibility: hidden; }
   .title-swap[data-playing] g { animation: letter-swap 470ms var(--motion-out) both; }
   .map-center:hover svg { animation: compass-turn 540ms var(--motion-out); }
   .map-zoom-in:hover svg { animation: zoom-pulse 450ms var(--motion-out); }

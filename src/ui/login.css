@@ -66,7 +66,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .login-intro[data-font="pending"] { opacity: 0; }
   .login-intro:not([data-font="pending"]) :is(h1, p) {
-    animation: motion-fade-in var(--motion-layout) ease-out backwards;
+    animation: motion-fade-in var(--motion-text-fade) ease-out backwards;
   }
 }
 .login form { position: relative; width: min(100%, 260px); margin: 48px auto 0; pointer-events: auto; }

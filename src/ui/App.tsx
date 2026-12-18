@@ -159,35 +159,6 @@ export default function App() {
   }, [phase])
 
   useEffect(() => {
-    if (phase !== 'entered') return
-    const viewport = destination.current?.querySelector('.map-viewport')
-    const title = viewport?.querySelector<HTMLElement>('[data-object="0:1656"]')
-    if (!viewport || !title) return
-    const image = title.querySelector('img')
-    let visible = false
-    let played = false
-    let revealTimer: number | undefined
-    title.dataset.titleReveal = 'waiting'
-    const start = () => {
-      window.clearTimeout(revealTimer)
-      if (!visible || played || !image?.complete || !image.naturalWidth) return
-      revealTimer = window.setTimeout(() => {
-        if (!visible || played) return
-        played = true
-        title.dataset.titleReveal = 'playing'
-        observer.disconnect()
-      }, 350)
-    }
-    const observer = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .45)
-      start()
-    }, { root: viewport, threshold: [.45] })
-    observer.observe(title)
-    image?.addEventListener('load', start)
-    return () => { window.clearTimeout(revealTimer); observer.disconnect(); image?.removeEventListener('load', start) }
-  }, [phase])
-
-  useEffect(() => {
     if (phase === 'entered') destination.current?.querySelector<HTMLElement>('.map-viewport')?.focus({ preventScroll: true })
   }, [phase])
 

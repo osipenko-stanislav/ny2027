@@ -31,7 +31,7 @@ export function TitleSwap() {
     }
     function play() {
       const layer = ref.current!
-      if (!media.matches || !lines.length || title.dataset.titleReveal !== 'playing' ||
+      if (!media.matches || !lines.length || !title.closest('[data-phase="entered"]') ||
           title.closest('[data-moving]') || title.querySelector('img')?.getAnimations().some(a => a.playState === 'running') ||
           layer.hasAttribute('data-playing')) return
       layer.setAttribute('data-playing', '')
@@ -39,17 +39,12 @@ export function TitleSwap() {
       void Promise.allSettled(animations.map(a => a.finished)).then(() => layer.removeAttribute('data-playing'))
     }
     title.addEventListener('pointerenter', play)
-    title.addEventListener('animationend', onReveal)
-    function onReveal(event: AnimationEvent) {
-      if (event.pseudoElement === '::after' && title.matches(':hover')) play()
-    }
     void prepare()
     media.addEventListener('change', prepare)
     return () => {
       controller.abort()
       media.removeEventListener('change', prepare)
       title.removeEventListener('pointerenter', play)
-      title.removeEventListener('animationend', onReveal)
     }
   }, [lines])
   return <div ref={ref} className="title-swap" aria-hidden="true">
