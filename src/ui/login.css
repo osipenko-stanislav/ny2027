@@ -63,7 +63,12 @@
 .login-copy p { margin: 0; }
 .login-copy p + p { margin-top: 18px; }
 .login-wish { color: #f2364f; margin: 0; font-size: 16px; line-height: 1.1; font-weight: 600; text-transform: uppercase; }
-.login-word { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .login-intro[data-font="pending"] { opacity: 0; }
+  .login-intro:not([data-font="pending"]) :is(h1, p) {
+    animation: motion-fade-in var(--motion-layout) ease-out backwards;
+  }
+}
 .login form { position: relative; width: min(100%, 260px); margin: 48px auto 0; pointer-events: auto; }
 .login form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* Keep the composition anchored to the stage center as the viewport changes. */
@@ -117,7 +122,4 @@
   .login-copy p + p { margin-top: 14px; }
   .login-envelope { width: 60px; bottom: 23px; }
   .login-bell-group { width: 88px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .login-word { transform: none !important; filter: none !important; }
 }

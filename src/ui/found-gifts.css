@@ -10,7 +10,6 @@
 .found-gifts-dialog .gift-code strong { color: var(--ui-accent); text-shadow: 0 0 64px var(--ui-accent-glow); flex: 1; text-align: left; font: 600 18px/22px var(--ui-font); overflow-wrap: anywhere; }
 .found-gifts-dialog .gift-copy { flex: 0 0 46px; width: 46px; height: 46px; margin: 0; padding: 0; border: 0; border-radius: var(--ui-control-radius); background: transparent; appearance: none; cursor: pointer; }
 .found-gifts-dialog .gift-copy:focus-visible { outline: 2px solid white; outline-offset: -2px; }
-.found-gifts-dialog .gift-copy:active { background: #ffffff14; }
 
 .found-gifts-dialog .td-close-button { width: 44px; height: 44px; flex: none; }
 .found-gifts-heading h1 { min-width: 0; overflow-wrap: anywhere; }
@@ -19,5 +18,14 @@
 .found-gift-actions .gift-code { min-width:0; }
 .gift-redeem-icon { display:grid; place-items:center; width:48px; height:48px; padding:0; border:0; border-radius:var(--ui-control-radius); background:white; color:#141414; opacity:1; -webkit-text-fill-color:currentColor; }
 .found-gift-actions .gift-copy-error { grid-column:1/-1; grid-row:2; }
-.gift-redeem-icon { grid-column:2; grid-row:1; }
+.gift-redeem-icon { grid-column:2; grid-row:1; cursor:pointer; }
+.found-gift-actions :is(.gift-copy, .gift-redeem-icon) {
+  transition: background-color var(--motion-fast) ease-out;
+}
+@media (hover: hover) {
+  .found-gift-actions .gift-copy:enabled:hover { background-color: var(--ui-hover); }
+  .found-gift-actions .gift-redeem-icon:enabled:hover { background-color: #e1e1e1; }
+}
+.found-gift-actions .gift-copy:enabled:active { background-color: var(--ui-pressed); }
+.found-gift-actions .gift-redeem-icon:enabled:active { background-color: #c9c9c9; }
 
