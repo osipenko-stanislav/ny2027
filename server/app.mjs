@@ -97,6 +97,24 @@ function initializeDatabase(db) {
       }
       db.prepare('INSERT INTO schema_migrations (version, applied_at) VALUES (4, ?)').run(seedDate)
     }
+    if (!db.prepare('SELECT version FROM schema_migrations WHERE version = 5').get()) {
+      const contacts = {"0:1756":{"contacts":"","contactPeople":[{"id":"0:1756:extra:1","name":"Екатерина Процко, руководитель команды","telegram":"@eprotsko"}]},"0:2063":{"contacts":"","contactPeople":[{"id":"0:2063:extra:1","name":"Алина Балашева","telegram":"@Alishayay"}]},"0:2426":{"contacts":"","contactPeople":[{"id":"0:2426:extra:1","name":"Иван Сорокин, руководитель издательства","telegram":"@ivnsrkn"},{"id":"0:2426:extra:2","name":"Мария Грибова, ведущий редактор","telegram":"@mgrib"},{"id":"0:2426:extra:3","name":"Фира Четырина, управляющий редактор","telegram":"@ggglafira"}]},"it-platform":{"contacts":"","contactPeople":[{"id":"it-platform:contact:1","name":"Филипп Нехаев, технический директор","telegram":"@fnehaev"},{"id":"it-platform:contact:2","name":"Станислав Осипенко, руководитель команды","telegram":"@StWasp"},{"id":"it-platform:extra:1","name":"Канал команды","time":"~cu-platform-ask"},{"id":"it-platform:extra:2","name":"Павел Мирошниченко","telegram":"@pavelmir1"},{"id":"it-platform:extra:3","name":"Канал для заказчиков аналитики","time":"https://time.tbank.ru/tinkoff/channels/tsu_analitika"},{"id":"it-platform:extra:4","name":"Канал по вопросам данных и инфраструктуры","time":"https://time.tbank.ru/tinkoff/channels/cu-data-delivery"}]}};
+      const read = db.prepare('SELECT data_json, revision FROM teams WHERE id = ?')
+      const update = db.prepare('UPDATE teams SET data_json = ?, revision = ?, updated_at = ? WHERE id = ?')
+      const history = db.prepare('INSERT INTO team_history (team_id, revision, old_json, new_json, changed_at) VALUES (?, ?, ?, ?, ?)')
+      for (const original of seed) {
+        const row = read.get(original.id)
+        if (!row) continue
+        const current = JSON.parse(row.data_json)
+        const fields = contacts[original.id]
+        if (!fields) continue
+        const serialized = JSON.stringify({ ...current, ...fields })
+        if (serialized === row.data_json) continue
+        update.run(serialized, row.revision + 1, seedDate, original.id)
+        history.run(original.id, row.revision + 1, row.data_json, serialized, seedDate)
+      }
+      db.prepare('INSERT INTO schema_migrations (version, applied_at) VALUES (5, ?)').run(seedDate)
+    }
     db.exec('COMMIT')
   } catch (error) {
     db.exec('ROLLBACK')
