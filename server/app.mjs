@@ -115,6 +115,28 @@ function initializeDatabase(db) {
       }
       db.prepare('INSERT INTO schema_migrations (version, applied_at) VALUES (5, ?)').run(seedDate)
     }
+    if (!db.prepare('SELECT version FROM schema_migrations WHERE version = 6').get()) {
+      const row = db.prepare('SELECT data_json, revision FROM teams WHERE id = ?').get('it-platform')
+      if (row) {
+        const current = JSON.parse(row.data_json)
+        const fields = { time: '@st.osipenko', email: 'st.osipenko@tbank.ru' }
+        const isStas = name => /Станислав Осипенко|Осипенко Станислав/i.test(name ?? '')
+        for (const person of current.contactPeople ?? []) {
+          if (isStas(person.name)) Object.assign(person, fields)
+        }
+        const visit = node => {
+          if (isStas(node.leaderName)) Object.assign(node, fields)
+          for (const child of node.children ?? []) visit(child)
+        }
+        visit(current)
+        const serialized = JSON.stringify(current)
+        if (serialized !== row.data_json) {
+          db.prepare('UPDATE teams SET data_json = ?, revision = ?, updated_at = ? WHERE id = ?').run(serialized, row.revision + 1, seedDate, 'it-platform')
+          db.prepare('INSERT INTO team_history (team_id, revision, old_json, new_json, changed_at) VALUES (?, ?, ?, ?, ?)').run('it-platform', row.revision + 1, row.data_json, serialized, seedDate)
+        }
+      }
+      db.prepare('INSERT INTO schema_migrations (version, applied_at) VALUES (6, ?)').run(seedDate)
+    }
     db.exec('COMMIT')
   } catch (error) {
     db.exec('ROLLBACK')
