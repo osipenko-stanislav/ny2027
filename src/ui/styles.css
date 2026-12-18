@@ -27,6 +27,18 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   .map-viewport [data-hover] { pointer-events: auto; }
 }
 .scene-placement { -webkit-tap-highlight-color: transparent; }
+.watch-previous { position: absolute; pointer-events: none; }
+[data-watch-fade="loading"] { opacity: 0; }
+[data-watch-fade="playing"],
+.watch-previous:has(+ [data-watch-fade="playing"]) {
+  animation: motion-fade-in var(--motion-morph-enter) ease-in-out both;
+}
+.watch-previous:has(+ [data-watch-fade="playing"]) { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) {
+  [data-watch-fade="playing"], .watch-previous:has(+ [data-watch-fade="playing"]) {
+    animation-duration: var(--motion-fade);
+  }
+}
 .scene-placement:focus { outline: none; }
 
 .scene [data-team-id] > .scene-motion {

@@ -1,6 +1,6 @@
 import { DotResponse } from '../ui/DotResponse'
 import { TitleSwap } from './TitleSwap'
-import { Fragment, useLayoutEffect, type RefObject } from 'react'
+import { Fragment, useLayoutEffect, useState, type RefObject } from 'react'
 import { assetBase, type SceneManifest } from './manifest'
 import { motionForObject, suspensionById } from '../motion/presets'
 import { giftAtPoint } from '../interactions/useSceneHover'
@@ -43,6 +43,8 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift, 
   onOpenGift: (id: string) => void
   onOpenTeam?: (teamId: string) => void
 }) {
+  const [closingWatch, setClosingWatch] = useState<SceneManifest['objects'][number]>()
+  const [watchReady, setWatchReady] = useState(false)
   const mobile = matchMedia('(pointer: coarse)').matches
   useLayoutEffect(() => {
     const scene = sceneRef.current
@@ -79,7 +81,10 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift, 
         const giftTrigger = giftId === object.id
         const interactive = Boolean(teamId || giftTrigger || (motion && !giftId && !object.envelope))
         function activate() {
-          if (object.openVariant) onOpenWatch()
+          if (object.openVariant && object.asset !== object.openVariant.asset) {
+            setClosingWatch(object)
+            onOpenWatch()
+          }
           if (teamId) onOpenTeam?.(teamId)
           else if (giftId) onOpenGift(giftId)
         }
@@ -88,6 +93,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift, 
           : undefined
         const localClip = mobile && !movingClip && object.clipIds.length === 1
           ? localClipPolygon(manifest.clips[object.clipIds[0]], object) : undefined
+        const fading = closingWatch?.id === object.id
         const placed = (
           <div
             className="scene-placement"
@@ -98,6 +104,10 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift, 
             data-envelope={object.envelope}
             data-gift-id={giftId}
             data-watch={object.openVariant ? true : undefined}
+            data-watch-fade={fading ? (watchReady ? 'playing' : 'loading') : undefined}
+            onAnimationEnd={fading ? event => {
+              if (event.target === event.currentTarget) setClosingWatch(undefined)
+            } : undefined}
             data-matrix={motion ? `matrix(${object.transform.join(', ')})` : undefined}
             style={{
               left: x, top: y, width, height,
@@ -123,7 +133,9 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift, 
               else event.currentTarget.click()
             } : undefined}
           >
-            <img key={object.asset.file} className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (/\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
+            <img key={object.asset.file} className="scene-motion"
+              onLoad={fading ? () => setWatchReady(true) : undefined}
+              style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (/\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
             {isTitle && <TitleSwap />}
           </div>
         )
@@ -131,7 +143,20 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift, 
           (child, id) => <div className="scene-clip" style={{ clipPath: clipPolygon(manifest.clips[id]) }}>{child}</div>,
           placed,
         )
-        return <Fragment key={object.id}>{clipped}</Fragment>
+        return <Fragment key={object.id}>
+          {fading && closingWatch.placement && closingWatch.asset && (
+            <img className="watch-previous" alt="" draggable={false}
+              src={assetBase + (mobile ? 'mobile/' : '') + closingWatch.asset.file}
+              style={{
+                left: closingWatch.placement.x, top: closingWatch.placement.y,
+                width: closingWatch.placement.width, height: closingWatch.placement.height,
+                transformOrigin: `${-closingWatch.placement.x}px ${-closingWatch.placement.y}px`,
+                transform: `matrix(${closingWatch.transform.join(',')})`,
+                clipPath: localClipPolygon(manifest.clips[closingWatch.clipIds[0]], closingWatch),
+              }} />
+          )}
+          {clipped}
+        </Fragment>
       })}
     </div>
   )
