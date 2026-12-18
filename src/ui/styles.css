@@ -148,19 +148,6 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   .map-help:hover svg, .sound-toggle:hover svg { animation: icon-nod 520ms ease-in-out; }
   :is(.td-close-button,.gift-close):hover :is(img,svg) { animation: compass-turn 430ms var(--motion-out); }
   .sound-toggle[aria-pressed=true]:hover path:last-child { animation: sound-wave 520ms ease-out; }
-
-  :is(.gift-progress-pill,.gift-action,.td-button) { isolation: isolate; position: relative; }
-  :is(.gift-progress-pill,.gift-action,.td-button):enabled::before {
-    content: ''; position: absolute; inset: -1px; border-radius: inherit; z-index: -1; pointer-events: none;
-    background: var(--td-button-hover, #393939); clip-path: circle(0% at center);
-    transition: clip-path var(--motion-fill), transform var(--motion-fill);
-  }
-  .gift-action:enabled::before { background: #e0e0e0; }
-  :is(.gift-progress-pill,.gift-action,.td-button):enabled:hover::before {
-    clip-path: circle(72% at center); transform: scale(1.035, 1.09);
-  }
-  :is(.gift-progress-pill,.gift-action,.td-button):enabled:active::before { transform: none; background: var(--td-button-pressed,#555); }
-  .gift-action:enabled:active::before { background: #ccc; }
 }
 @keyframes letter-swap { to { transform: translateY(-100%); } }
 @keyframes compass-turn { to { transform: rotate(90deg); } }
@@ -170,7 +157,4 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .dot-response { display: none; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .td-icon-button:hover :is(img,svg) { animation: icon-nod 520ms ease-in-out; }
-  .gift-panel .gift-action:enabled:hover:not(:active),
-  .td-panel .td-button.td-button-light:enabled:hover:not(:active) { background-color: white; }
-  .td-panel .td-button.td-button-outline:enabled:hover:not(:active) { background-color: transparent; }
 }
