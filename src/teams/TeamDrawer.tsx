@@ -278,11 +278,14 @@ function AboutView({ team }: { team: Team }) {
       <AboutText title="С чем можно обращаться" value={team.requests} />
       <AboutText title="Суперсила" value={team.superpower} />
       <TeamSpace team={team} />
-      {(team.contacts || team.contactPeople?.some(p => p.name || contactKeys.some(k => p[k]?.trim()))) && <section className="td-about-text"><h2>Контакты для связи</h2>{team.contacts && <p>{nonBreakingText(team.contacts)}</p>}{team.contactPeople?.filter(p => p.name || contactKeys.some(k => p[k]?.trim())).map(p => <article className="td-subteam td-contact-person" key={p.id}>{p.name && <strong>{nonBreakingText(p.name)}</strong>}<ContactBadges person={p} /></article>)}</section>}
+      {(team.contacts || team.contactPeople?.some(p => p.name || contactKeys.some(k => p[k]?.trim()))) && <section className="td-about-text td-contacts-section"><h2>Контакты для связи</h2>{team.contacts && <p>{nonBreakingText(team.contacts)}</p>}{team.contactPeople?.filter(p => p.name || contactKeys.some(k => p[k]?.trim())).map(p => <article className="td-subteam td-contact-person" key={p.id}>{p.name && <strong>{nonBreakingText(p.name)}</strong>}<ContactBadges person={p} /></article>)}</section>}
       {!infoOnly && team.children.length > 0 && (
-        <div className="td-subteams-view" aria-label="Структура команды">
-          {team.children.map(child => <NestedTeamView key={child.id} team={child} level={2} />)}
-        </div>
+        <section className="td-structure-section" aria-label="Структура команды">
+          <h2>Команда</h2>
+          <div className="td-subteams-view">
+            {team.children.map(child => <NestedTeamView key={child.id} team={child} level={2} />)}
+          </div>
+        </section>
       )}
     </div>
   )
