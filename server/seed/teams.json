@@ -1929,5 +1929,47 @@
       }
     ],
     "name": "ИТ-платформа"
+  },
+  {
+    "id": "0:1747",
+    "name": "Ректор",
+    "leaderName": "Евгений Ивашкевич",
+    "role": "Ректор",
+    "user": "",
+    "about": "",
+    "requests": "",
+    "superpower": "",
+    "space": "",
+    "contacts": "",
+    "children": [],
+    "achievements": []
+  },
+  {
+    "id": "0:1805",
+    "name": "СРО ЦУ",
+    "leaderName": "Иван Стельмах",
+    "role": "Директор по продукту",
+    "user": "",
+    "about": "",
+    "requests": "",
+    "superpower": "",
+    "space": "",
+    "contacts": "",
+    "children": [],
+    "achievements": []
+  },
+  {
+    "id": "7:93",
+    "name": "Алексей Кузнецов",
+    "leaderName": "Алексей Кузнецов",
+    "role": "Операционный директор",
+    "user": "",
+    "about": "",
+    "requests": "",
+    "superpower": "",
+    "space": "",
+    "contacts": "",
+    "children": [],
+    "achievements": []
   }
 ]

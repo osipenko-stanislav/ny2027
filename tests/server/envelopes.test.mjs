@@ -9,13 +9,13 @@ const read = path => JSON.parse(readFileSync(new URL('../../' + path, import.met
 const teams = read('server/seed/teams.json')
 const scene = read('public/assets/ny2027/manifest.json')
 
-test('each active team has one envelope, with three additional executive decorations', () => {
+test('all 42 envelopes resolve to unique teams including the three executive profiles', () => {
   const cards = scene.objects.filter(o => o.envelope)
   assert.equal(new Set(cards.map(o => o.envelope)).size, 42)
   assert.equal(cards.length, 42)
-  assert.deepEqual(cards.filter(o => !teamIdForMapObject(o)).map(o => o.envelope), ['E01', 'E02', 'E03'])
+  assert.deepEqual(['E01', 'E02', 'E03'].map(code => teamIdForMapObject(cards.find(o => o.envelope === code))), ['0:1747', '0:1805', '7:93'])
   assert.deepEqual(scene.objects.map(teamIdForMapObject).filter(Boolean).sort(), teams.map(t => t.id).sort())
-  assert.equal(new Set(teams.map(t => t.id)).size, 39)
+  assert.equal(new Set(teams.map(t => t.id)).size, 42)
   for (const team of teams) teamSchema.parse(team)
   for (const team of teams.filter(t => ['industry', 'development-school', 'stem', 'management-lab'].includes(t.id))) {
     assert.ok(Object.entries(team).every(([key, value]) => ['name', 'id'].includes(key) || !value.length))

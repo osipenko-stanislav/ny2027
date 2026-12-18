@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { chromium } from 'playwright'
 import { createApp } from '../server/app.mjs'
+import { isInfoOnlyTeam } from '../shared/team-map.mjs'
 import { nonBreakingText } from '../shared/typography.mjs'
 
 const dataDir = mkdtempSync(path.join(tmpdir(), 'ny-map-check-'))
@@ -27,12 +28,16 @@ try {
   await page.locator('#login-code').fill('1234')
   await page.locator('[data-phase=entered]').waitFor()
   assert.equal(await page.locator('[data-envelope]').count(), 42)
-  assert.equal(await page.locator('[data-team-id]').count(), 39)
+  assert.equal(await page.locator('[data-team-id]').count(), 42)
   for (const code of ['E01', 'E02', 'E03']) {
     const top = page.locator(`[data-envelope="${code}"]`)
-    assert.equal(await top.getAttribute('data-team-id'), null)
+    const id = await top.getAttribute('data-team-id')
+    assert.ok(isInfoOnlyTeam(id))
     await top.dispatchEvent('click')
-    assert.equal(await page.getByRole('dialog').count(), 0)
+    await page.getByRole('tab', { name: 'Обо мне' }).waitFor()
+    assert.equal(await page.locator('#team-drawer-team-name').textContent(), nonBreakingText(teams.find(t => t.id === id).leaderName))
+    await page.keyboard.press('Escape')
+    await page.locator('.td-panel').waitFor({ state: 'detached' })
   }
   const checkWidth = async (selector, id) => {
     const overflow = await page.locator(selector).evaluate(el => el.scrollWidth - el.clientWidth)
@@ -64,7 +69,7 @@ try {
     await page.locator(`[data-team-id="${team.id}"]`).press('Enter')
     const title = page.locator('#team-drawer-team-name')
     await title.waitFor()
-    assert.equal(await title.textContent(), nonBreakingText(team.name))
+    assert.equal(await title.textContent(), nonBreakingText(isInfoOnlyTeam(team.id) ? team.leaderName : team.name))
     await checkWidth('.td-scroll-area', team.id)
     if (await page.getByRole('tab').count()) {
       await page.getByRole('tab').nth(1).tap()
