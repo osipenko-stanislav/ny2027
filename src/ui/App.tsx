@@ -79,6 +79,11 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
       <button className="map-control map-center" type="button" aria-label="Вернуться в центр" title="Вернуться в центр" onClick={() => { playSound('tap'); viewportRef.current?.dispatchEvent(new Event('map-recenter')) }}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
       </button>
+      {(['out', 'in'] as const).map(direction => (
+        <button key={direction} className={`map-control map-zoom-${direction}`} type="button" aria-label={direction === 'in' ? 'Приблизить карту' : 'Отдалить карту'} title={direction === 'in' ? 'Приблизить карту' : 'Отдалить карту'} onClick={() => { playSound('tap'); viewportRef.current?.dispatchEvent(new Event(`map-zoom-${direction}`)) }}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d={direction === 'in' ? 'M5 12h14M12 5v14' : 'M5 12h14'} /></svg>
+        </button>
+      ))}
       <button className="map-control map-help" type="button" aria-label="Как искать подарки" title="Как искать подарки" aria-haspopup="dialog" onClick={() => setOverlay({ kind: 'help' })}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M8.5 8a3.5 3.5 0 1 1 5.2 3.1c-1.2.7-1.7 1.4-1.7 3"/><circle cx="12" cy="18" r=".8" fill="currentColor"/></svg>
       </button>
