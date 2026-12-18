@@ -13,6 +13,8 @@ export function GiftTitle({ gift }: { gift: Gift }) {
   </div>
 }
 
+export const giftRedeemUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdSTirv3U9OvRFsQ2AJEVgV3kmREh7NcpHlH7WYmwmBLpU9Rw/viewform?usp=header'
+
 export function GiftIcon() {
   return <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="8" width="18" height="4" rx="1" />
@@ -169,7 +171,7 @@ export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id:
             setAttempt(value => value + 1)
           }}>Повторить</button>
         ) : (
-          <button className="gift-action" type="button" disabled><GiftIcon />Забрать подарок</button>
+          <button className="gift-action" type="button" onClick={() => window.open(giftRedeemUrl, '_blank', 'noopener,noreferrer')}><GiftIcon />Забрать подарок</button>
         )}
         </div>
       </div>
