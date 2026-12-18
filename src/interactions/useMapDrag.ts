@@ -214,17 +214,19 @@ export function useMapDrag(
     }
 
     function recenter() {
-      if (centering) return
+      const scale = centering?.to.scale ?? camera.scale
       cancelGesture()
       stopMomentum()
-      const to = { x: world.width / 2, y: world.height / 2, scale: viewportScale(viewport, world) }
+      stopCentering()
+      const to = clampCamera({ x: world.width / 2, y: world.height / 2, scale }, viewport, world)
       const distance = Math.hypot(to.x - camera.x, to.y - camera.y) * camera.scale
-      if (reducedMotion.matches || distance < 1) { camera = to; paint(); return }
+      if (reducedMotion.matches || (distance < 1 && scale === camera.scale)) { camera = to; paint(); return }
       centering = { from: { ...camera }, to, start: performance.now(), duration: Math.min(800, Math.max(450, distance * .35)) }
       el!.dataset.moving = 'inertia'
       schedule()
     }
     function zoom(direction: number) {
+      const base = centering?.to.scale ?? camera.scale
       cancelGesture()
       stopMomentum()
       stopCentering()
@@ -232,9 +234,12 @@ export function useMapDrag(
       const compact = viewport.width <= 900
       const min = Math.max(initial * (compact ? .75 : .6), viewport.width / world.width, viewport.height / world.height)
       const max = initial * (compact ? 1.5 : 1.75)
-      const scale = Math.max(min, Math.min(max, camera.scale * (direction > 0 ? 1.05 : 1 / 1.05)))
-      camera = clampCamera({ ...camera, scale }, viewport, world)
-      paint()
+      const scale = Math.max(min, Math.min(max, base * (direction > 0 ? 1.05 : 1 / 1.05)))
+      const to = clampCamera({ ...camera, scale }, viewport, world)
+      if (reducedMotion.matches || scale === camera.scale) { camera = to; paint(); return }
+      centering = { from: { ...camera }, to, start: performance.now(), duration: 300 }
+      el!.dataset.moving = 'inertia'
+      schedule()
     }
     const zoomIn = () => zoom(1)
     const zoomOut = () => zoom(-1)
