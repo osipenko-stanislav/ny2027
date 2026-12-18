@@ -142,17 +142,17 @@ function Ticket({ team }: { team: Team }) {
       <img className="td-sparkle td-sparkle-small" src={`${drawerAsset}sparkle-small.svg`} alt="" />
       <div className="td-ticket-title">
         {category && <span>{nonBreakingText(category)}</span>}
-        <strong id="team-drawer-team-name">{nonBreakingText(team.name)}</strong>
+        <strong id="team-drawer-team-name">{nonBreakingText(isInfoOnlyTeam(team.id) ? team.leaderName || team.name : team.name)}</strong>
       </div>
     </div>
   )
 }
 
-function TabBar({ active, onChange }: { active: DrawerTab; onChange: (tab: DrawerTab) => void }) {
+function TabBar({ active, onChange, personal = false }: { active: DrawerTab; onChange: (tab: DrawerTab) => void; personal?: boolean }) {
   const reduce = useReducedMotion()
   const refs = useRef<Array<HTMLButtonElement | null>>([])
   const tabs: Array<{ id: DrawerTab; label: string }> = [
-    { id: 'about', label: 'О команде' },
+    { id: 'about', label: personal ? 'Обо мне' : 'О команде' },
     { id: 'goals', label: 'Итоги года' },
   ]
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -168,7 +168,7 @@ function TabBar({ active, onChange }: { active: DrawerTab; onChange: (tab: Drawe
     refs.current[next]?.focus()
   }
   return (
-    <div className="td-tabs" role="tablist" aria-label="Информация о команде" onKeyDown={onKeyDown}>
+    <div className="td-tabs" role="tablist" aria-label={personal ? "Информация о руководителе" : "Информация о команде"} onKeyDown={onKeyDown}>
       <motion.span className="td-tab-indicator" aria-hidden="true" initial={false}
         animate={{ x: active === 'about' ? 'calc(0% + 0px)' : 'calc(100% + 4px)' }}
         transition={reduce ? { duration: 0 } : layoutSpring} />
@@ -238,7 +238,7 @@ function TeamLead({ team, compact = false }: { team: Pick<TeamNode, 'leaderName'
 }
 
 function AboutText({ title, value, href }: { title: string; value: string; href?: boolean }) {
-  if (!value) return null
+  if (!value.trim()) return null
   const safeHref = href && /^https:\/\//i.test(value.trim())
   return (
     <section className="td-about-text">
@@ -910,7 +910,7 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
                 /></LayoutGroup>
               ) : (
                 <>
-                  <TabBar active={activeTab} onChange={tab => {
+                  <TabBar personal={isInfoOnlyTeam(current.id)} active={activeTab} onChange={tab => {
                     if (tab !== activeTab) playSound('select')
                     setActiveTab(tab)
                   }} />
