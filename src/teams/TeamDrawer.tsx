@@ -788,7 +788,7 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
     } catch (error) {
       playSound('error')
       if (error instanceof ApiError && error.status === 401) {
-        setMessage('Сессия завершилась. После входа нажмите «Сохранить изменения» ещё раз.')
+        setMessage('Сессия завершилась. После входа нажмите «Сохранить» ещё раз.')
       } else if (error instanceof ApiError && error.status === 409) {
         setMessage('Команду изменили в другой сессии. Ваш черновик сохранён. Загрузите актуальную версию, чтобы сравнить изменения.')
       } else if (error instanceof ApiError && error.status === 400) {
@@ -927,10 +927,10 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
         </motion.div>
         {editing && (
           <footer className="td-edit-footer" inert={Boolean(confirmAction)}>
-            <DrawerButton className="td-button td-button-outline" type="button" onClick={event => cancelEdit(event.currentTarget)} disabled={saving}>Отмена</DrawerButton>
+            <DrawerButton className="td-button td-button-outline" type="button" onClick={event => cancelEdit(event.currentTarget)} disabled={saving}>Отменить</DrawerButton>
             <DrawerButton className="td-button td-button-light" type="button" onClick={() => void save()} disabled={saving} aria-busy={saving}>
               {saving && <span className="td-button-spinner" aria-hidden="true" />}
-              {saving ? 'Сохраняем…' : 'Сохранить изменения'}
+              {saving ? 'Сохраняем…' : 'Сохранить'}
             </DrawerButton>
           </footer>
         )}
@@ -940,9 +940,9 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
               <h2 id="td-confirm-title">Несохранённые изменения</h2>
               <p id="td-confirm-copy">{nonBreakingText('Черновик останется только в этой форме. Продолжить без него?')}</p>
               <div className="td-confirm-actions">
-                <DrawerButton className="td-button td-button-outline" type="button" onClick={() => setConfirmAction(null)}>Продолжить редактирование</DrawerButton>
+                <DrawerButton className="td-button td-button-outline" type="button" onClick={() => setConfirmAction(null)}>Продолжить</DrawerButton>
                 <DrawerButton className="td-button td-button-light" type="button" onClick={confirmDiscard}>
-                  {confirmAction === 'reload-latest' ? 'Загрузить' : 'Отменить изменения'}
+                  {confirmAction === 'reload-latest' ? 'Загрузить' : 'Не сохранять'}
                 </DrawerButton>
               </div>
             </section>
