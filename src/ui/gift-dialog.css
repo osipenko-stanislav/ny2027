@@ -154,11 +154,12 @@
 .gift-ticket .gift-action { margin-top: 0; }
 .gift-ticket p { text-align: left; font: var(--ui-body); text-wrap: initial; }
 
-.gift-ticket .gift-title, .found-gift-item .gift-title {
+.gift-copy-block {
+  display: grid;
+  gap: 8px;
   min-width: 0;
-  margin: 0;
-  font: var(--ui-heading);
-  white-space: pre-line;
   overflow-wrap: anywhere;
   text-align: left;
 }
+.gift-copy-block .gift-title { margin: 0; font: var(--ui-heading); }
+.gift-copy-block .gift-description { margin: 0; font: var(--ui-body); white-space: pre-line; }

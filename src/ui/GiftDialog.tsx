@@ -7,7 +7,15 @@ import { cachedGift, getGift, type Gift } from '../teams/api'
 import './gift-dialog.css'
 
 export function GiftTitle({ gift }: { gift: Gift }) {
-  return <p className="gift-title">{nonBreakingText(gift.description)}</p>
+  const text = gift.description.trim()
+  // Three single-line entries end with a presenter or team credit.
+  const split = text.includes('\n') ? text.indexOf('\n') : text.search(/ (?=(?:от|с) (?:[А-ЯЁ]|команды ))/u)
+  const title = split < 0 ? text : text.slice(0, split).trimEnd()
+  const description = split < 0 ? '' : text.slice(split + 1).trim()
+  return <div className="gift-copy-block">
+    <h3 className="gift-title">{nonBreakingText(title)}</h3>
+    {description && <p className="gift-description">{nonBreakingText(description)}</p>}
+  </div>
 }
 
 export const giftRedeemUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdSTirv3U9OvRFsQ2AJEVgV3kmREh7NcpHlH7WYmwmBLpU9Rw/viewform?usp=publish-editor'
