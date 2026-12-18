@@ -234,3 +234,12 @@
 /* Major sections in the team overview share the ticket heading style. */
 .td-about-text.td-contacts-section > h2, .td-structure-section > h2 { font: var(--ui-heading); margin: 0 0 16px; }
 .td-contacts-section > p + .td-contact-person { margin-top: 12px; }
+
+/* Equal typography for departments and subdivisions. */
+.td-structure-section .td-subteam { padding: 20px; }
+.td-structure-section .td-subteam h3 { font: 600 18px/24px var(--ui-font); margin: 0 0 16px; }
+.td-structure-section .td-subteam .td-team-lead strong { font: 600 16px/20px var(--ui-font); }
+.td-structure-section .td-subteam > p + .td-team-lead:not(:empty) { margin-top: 16px; }
+.td-structure-section .td-subteam-children { margin-top: 12px; gap: 12px; }
+.td-subteam-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #381e21; color: #ff536a; margin-bottom: 16px; }
+.td-subteam-icon svg { width: 24px; height: 24px; }
