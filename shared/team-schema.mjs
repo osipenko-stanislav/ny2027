@@ -2,7 +2,19 @@ import { z } from 'zod'
 
 const plainText = z.string().max(20000)
 const user = z.string().trim().max(64)
+const contactFields = {
+  telegram: plainText.optional(),
+  time: plainText.optional(),
+  email: plainText.optional(),
+  phone: plainText.optional(),
+}
+const contactSchema = z.object({
+  id: z.string().min(1).max(80),
+  name: z.string().max(160),
+  ...contactFields,
+}).strict()
 const leaderFields = {
+  ...contactFields,
   leaderName: z.string().max(160),
   role: z.string().max(160),
   user,
@@ -32,6 +44,8 @@ export const teamSchema = z.object({
   superpower: plainText,
   space: plainText,
   contacts: plainText,
+  spaceUrl: plainText.optional(),
+  contactPeople: z.array(contactSchema).max(100).optional(),
   children: z.array(teamNodeSchema).max(100),
   achievements: z.array(achievementSchema).max(250),
 }).strict().superRefine((team, context) => {
