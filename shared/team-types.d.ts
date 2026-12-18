@@ -1,4 +1,14 @@
-export interface TeamLeader {
+export interface ContactFields {
+  telegram?: string
+  time?: string
+  email?: string
+  phone?: string
+}
+export interface ContactPerson extends ContactFields {
+  id: string
+  name: string
+}
+export interface TeamLeader extends ContactFields {
   leaderName: string
   role: string
   user: string
@@ -26,6 +36,8 @@ export interface Team extends TeamLeader {
   superpower: string
   space: string
   contacts: string
+  spaceUrl?: string
+  contactPeople?: ContactPerson[]
   children: TeamNode[]
   achievements: Achievement[]
 }
