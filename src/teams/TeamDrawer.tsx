@@ -220,7 +220,7 @@ function TeamSpace({ team }: { team: Team }) {
   const value = team.space || team.spaceUrl || ''
   const url = team.spaceUrl || team.space
   if (!value.trim()) return null
-  return <section className="td-about-text"><h2>Пространство команды</h2>{/^https?:\/\//i.test(url.trim()) ? <a className="td-space-link" href={url.trim()} target="_blank" rel="noreferrer"><ContactIcon kind="space" />{nonBreakingText(value)}</a> : <p>{nonBreakingText(value)}</p>}</section>
+  return <section className="td-about-text"><h2>Пространство команды</h2>{/^https?:\/\//i.test(url.trim()) ? <a className="td-space-link" href={url.trim()} target="_blank" rel="noreferrer"><ContactIcon kind="space" />{nonBreakingText(value)}</a>}</section>
 }
 function ContactEditor({ person, collapsed, onToggle, onDelete, onChange }: { person: ContactPerson; collapsed: boolean; onToggle: () => void; onDelete: () => void; onChange: (person: ContactPerson) => void }) {
   return <article className="td-team-node td-team-node-level-2"><header className="td-node-heading"><strong>{person.name || 'Контакт'}</strong><div className="td-node-actions"><ActionIconButton label="Удалить контакт" src="trash.svg" onClick={onDelete} /><ActionIconButton label={collapsed ? 'Развернуть контакт' : 'Свернуть контакт'} src="chevron-down.svg" expanded={!collapsed} onClick={onToggle} /></div></header><Disclosure open={!collapsed}><div className="td-node-fields"><TextInput label="Имя" value={person.name} onChange={name => onChange({...person, name})} />{contactKeys.map(key => <TextInput key={key} label={contactLabels[key]} value={person[key] ?? ''} onChange={value => onChange({...person, [key]: value})} />)}</div></Disclosure></article>
@@ -245,7 +245,7 @@ function AboutText({ title, value, href }: { title: string; value: string; href?
       <h2>{nonBreakingText(title)}</h2>
       {safeHref
         ? <a href={value.trim()} target="_blank" rel="noreferrer">{nonBreakingText(value)}</a>
-        : title === 'Чем занимается команда' ? <div className="td-paragraphs">{value.split(/\r?\n+/).filter(Boolean).map((part, index) => <p key={index}>{nonBreakingText(part)}</p>)}</div> : <p>{nonBreakingText(value)}</p>}
+        : <div className="td-paragraphs">{value.split(/\r?\n+/).filter(Boolean).map((part, index) => <p key={index}>{nonBreakingText(part)}</p>)}</div> : <p>{nonBreakingText(value)}</p>}
     </section>
   )
 }
@@ -256,7 +256,7 @@ function NestedTeamView({ team, level }: { team: TeamNode; level: number }) {
       <article className={`td-subteam td-subteam-level-${level}`}>
         <span className="td-subteam-icon" aria-hidden="true"><ContactIcon kind="space" /></span>
         <h3>{nonBreakingText(team.name)}</h3>
-        {team.description && <p>{nonBreakingText(team.description)}</p>}
+        {team.description && <div className="td-paragraphs">{team.description.split(/\r?\n+/).filter(Boolean).map((part, index) => <p key={index}>{nonBreakingText(part)}</p>)}</div>}
         <TeamLead team={team} compact />
       </article>
       {level < 3 && team.children.length > 0 && (
