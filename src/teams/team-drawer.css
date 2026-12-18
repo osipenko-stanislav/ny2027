@@ -227,7 +227,7 @@
 /* Contact rows: separate icon tile, shared clickable surface. */
 .td-about-text .td-contact-person .td-contact-badge, .td-team-lead .td-contact-badge, .td-contact-badge { display: inline-flex; align-items: center; gap: 8px; padding: 0; background: transparent; color: #ff536a; font: 500 14px/20px var(--ui-font); min-height: 32px; }
 .td-contact-badge svg, .td-about-text .td-space-link svg { box-sizing: border-box; width: 32px; height: 32px; flex: 0 0 32px; padding: 8px; border-radius: 8px; background: #381e21; color: #ff536a; }
-.td-about-text .td-space-link { display: inline-flex; align-items: center; gap: 8px; color: #ff536a; font: 500 14px/20px var(--ui-font); }
+.td-about-text .td-space-link { display: inline-flex; align-items: flex-start; gap: 8px; color: #ff536a; font: 500 14px/20px var(--ui-font); }
 .td-contact-badges { gap: 8px; }
 .td-contact-badge:hover svg, .td-space-link:hover svg { background: #49252a; }
 
