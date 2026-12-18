@@ -35,42 +35,7 @@
   .login-code[data-phase="type"]:focus-within .login-caret[data-visible="true"] { animation: none; }
 }
 .login form p { margin: 10px 0 0; color: #ff8799; }
-.login button[type="submit"] { width: 100%; min-height: 48px; margin-top: 20px; border: 0; border-radius: 8px; background: #fff; color: #151515; cursor: pointer; font: inherit; }
-.login-hint { position: absolute; top: 0; left: calc(50% + 86px); }
-.login-hint button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, #333 11px, transparent 12px);
-  color: #ccc;
-  font: 500 15px/1 Graphik, sans-serif;
-  cursor: pointer;
-  transition: color var(--motion-fast), scale var(--motion-press) var(--motion-press-ease, var(--motion-out));
-}
-.login-hint button:is(:hover, :focus-visible) { color: white; }
-.login-hint button:focus-visible { outline: 2px solid white; outline-offset: -7px; }
-@media (prefers-reduced-motion: no-preference) {
-  .login-hint button:active { scale: var(--motion-press-scale); }
-}
-.login-hint [role="tooltip"] {
-  position: absolute;
-  z-index: 2;
-  right: 4px;
-  bottom: 100%;
-  width: max-content;
-  padding: 4px 12px;
-  border-bottom: 4px solid transparent;
-  border-radius: 13px 13px 17px 17px;
-  background: #333 padding-box;
-  color: white;
-  font-size: 14px;
-  line-height: 18px;
-  animation: motion-fade-in var(--motion-fast) var(--motion-out);
-}
+.login button { width: 100%; min-height: 48px; margin-top: 20px; border: 0; border-radius: 8px; background: #fff; color: #151515; cursor: pointer; font: inherit; }
 .login button:disabled { opacity: .45; cursor: default; }
 
 .login {

@@ -24,6 +24,9 @@ export const LoginIntro = memo(function LoginIntro() {
     <div className="login-copy">
       {paragraphs.map((text, i) => <p key={text} style={{ animationDelay: `calc(var(--motion-text-stagger) * ${i + 1})` }}>{nonBreakingText(text)}</p>)}
     </div>
-    <p className="login-wish" style={{ animationDelay: `calc(var(--motion-text-stagger) * ${paragraphs.length + 1})` }}>Удачных поисков!</p>
+    <p className="login-wish" style={{ animationDelay: `calc(var(--motion-text-stagger) * ${paragraphs.length + 1})` }}>
+      Удачных поисков!<br />
+      <span id="login-password-tip">Пароль: следующий&nbsp;год</span>
+    </p>
   </header>
 })

@@ -26,42 +26,6 @@ const easterEggs: Record<string, string> = {
 }
 type Phase = 'type' | 'check' | 'ok' | 'no'
 
-function CodeHint() {
-  const [mode, setMode] = useState<'closed' | 'preview' | 'pinned'>('closed')
-  const open = mode !== 'closed'
-  const anchor = useRef<HTMLSpanElement>(null)
-  const hintId = useId()
-
-  useEffect(() => {
-    if (!open) return
-    function dismiss(event: PointerEvent | KeyboardEvent) {
-      if (event instanceof KeyboardEvent ? event.key === 'Escape' : !anchor.current?.contains(event.target as Node)) {
-        setMode('closed')
-      }
-    }
-    document.addEventListener('keydown', dismiss)
-    document.addEventListener('pointerdown', dismiss)
-    return () => {
-      document.removeEventListener('keydown', dismiss)
-      document.removeEventListener('pointerdown', dismiss)
-    }
-  }, [open])
-
-  return (
-    <span ref={anchor} className="login-hint"
-      onPointerEnter={event => { if (event.pointerType === 'mouse' && !open) setMode('preview') }}
-      onPointerLeave={event => { if (event.pointerType === 'mouse' && mode === 'preview') setMode('closed') }}
-    >
-      <button type="button" aria-label="Подсказка к коду доступа" aria-describedby={hintId}
-        onFocus={event => { if (event.currentTarget.matches(':focus-visible')) setMode('preview') }}
-        onBlur={() => setMode('closed')}
-        onClick={() => setMode(mode === 'pinned' ? 'closed' : 'pinned')}
-      >?</button>
-      <span role="tooltip" id={hintId} hidden={!open}>Какой следующий год?</span>
-    </span>
-  )
-}
-
 export function Login({ onSuccess }: {
   onSuccess: (session: Session) => void
 }) {
@@ -194,7 +158,7 @@ export function Login({ onSuccess }: {
                 value={code}
                 readOnly={phase !== 'type'}
                 aria-invalid={Boolean(error)}
-                aria-describedby={error ? 'login-error' : undefined}
+                aria-describedby={error ? 'login-error login-password-tip' : 'login-password-tip'}
                 onSelect={event => setCursor(event.currentTarget.selectionStart ?? code.length)}
                 onChange={event => {
                   const { value, selectionStart } = event.currentTarget
@@ -226,7 +190,6 @@ export function Login({ onSuccess }: {
                 </>}
               </span>
             </div>
-            {phase !== 'ok' && <CodeHint />}
             {error && <p id="login-error" role="alert">{nonBreakingText(error)}</p>}
             {phase === 'type' && code.length === codeLength && <button type="submit">Повторить вход</button>}
           </form>
