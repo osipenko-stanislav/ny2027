@@ -1,5 +1,5 @@
 import { nonBreakingText } from '../../shared/typography.mjs'
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { playObjectClick, playSound } from '../audio/player'
 import { SoundToggle } from './SoundToggle'
 import { Scene } from '../scene/Scene'
@@ -34,7 +34,23 @@ function RenewSession({ onSuccess }: { onSuccess: (session: Session) => void }) 
   </dialog>
 }
 
-function Map({ manifest, session }: { manifest: SceneManifest; session: Session }) {
+const watchSessionKey = 'ny2027-watch-open'
+
+function Map({ manifest: source, session }: { manifest: SceneManifest; session: Session }) {
+  const [watchOpen, setWatchOpen] = useState(() => {
+    try { return sessionStorage.getItem(watchSessionKey) === '1' } catch { return false }
+  })
+  const manifest = useMemo(() => watchOpen ? {
+    ...source,
+    objects: source.objects.map(object => object.openVariant ? { ...object, ...object.openVariant } : object),
+  } : source, [source, watchOpen])
+
+  function openWatch() {
+    if (watchOpen) return
+    setWatchOpen(true)
+    try { sessionStorage.setItem(watchSessionKey, '1') } catch { /* Keep the in-memory state. */ }
+  }
+
   const [foundGifts, setFoundGifts] = useState<string[]>(() => {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem('ny2027-found-gifts') ?? '[]')
@@ -70,7 +86,7 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
     <>
       <main ref={viewportRef} className="map-viewport" tabIndex={0} aria-label="Новогодний бал Центрального университета. Перемещение по карте клавишами со стрелками">
         <Scene sceneRef={sceneRef} manifest={manifest} giftLabels={session.giftLabels}
-          onOpenGift={openGift} onOpenTeam={openTeam} />
+          onOpenWatch={openWatch} onOpenGift={openGift} onOpenTeam={openTeam} />
       </main>
       {giftId && <GiftDialog id={giftId} alreadyFound={foundGifts.includes(giftId)} onClose={closeOverlay} onFound={id => setFoundGifts(previous => previous.includes(id) ? previous : [...previous, id])} />}
       <Suspense fallback={null}>

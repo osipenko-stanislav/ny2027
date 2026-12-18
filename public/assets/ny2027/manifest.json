@@ -2113,7 +2113,8 @@
       "transformOrigin": [
         0,
         0
-      ]
+      ],
+      "assetNodeId": "117:3124"
     },
     {
       "id": "0:1648",
@@ -7397,7 +7398,34 @@
       "transformOrigin": [
         0,
         0
-      ]
+      ],
+      "openVariant": {
+        "assetNodeId": "117:3128",
+        "transform": [
+          0.9889533345248275,
+          0.1482271976805362,
+          -0.1482271976805362,
+          0.9889533345248275,
+          4790.262992454938,
+          1545.6600269721687
+        ],
+        "clipIds": [],
+        "placement": {
+          "x": 0,
+          "y": 0,
+          "width": 359.5,
+          "height": 566.5
+        },
+        "asset": {
+          "format": "webp",
+          "file": "watch-open.webp",
+          "pixels": [
+            719,
+            1133
+          ],
+          "pixelsPerWorldUnit": 2
+        }
+      }
     },
     {
       "id": "0:2318",

@@ -6,6 +6,7 @@ type SceneObject = {
   name: string
   teamId?: string
   envelope?: string
+  openVariant?: Pick<SceneObject, 'transform' | 'clipIds' | 'placement' | 'asset'>
   hover: boolean
   transform: Matrix
   transformOrigin: [number, number]

@@ -26,15 +26,15 @@ function maskFor(image: HTMLImageElement) {
   return mask
 }
 
-const inverseTransforms = new WeakMap<HTMLElement, DOMMatrix>()
+const inverseTransforms = new WeakMap<HTMLImageElement, DOMMatrix>()
 
 function hitsObject(element: HTMLElement, worldX: number, worldY: number, tolerance = 0) {
   const image = element.firstElementChild
   if (!(image instanceof HTMLImageElement) || !image.complete || !image.naturalWidth) return false
-  let inverse = inverseTransforms.get(element)
+  let inverse = inverseTransforms.get(image)
   if (!inverse) {
     inverse = new DOMMatrix(element.dataset.matrix).inverse()
-    inverseTransforms.set(element, inverse)
+    inverseTransforms.set(image, inverse)
   }
   const point = inverse.transformPoint({ x: worldX, y: worldY })
   const u = (point.x - parseFloat(element.style.left)) / parseFloat(element.style.width)
@@ -59,8 +59,8 @@ export function giftAtPoint(scene: HTMLElement, x: number, y: number) {
     if (!(element instanceof HTMLElement) || !scene.contains(element)) continue
     if (element.dataset.teamId) return undefined
     // Thin outlines can fall between samples when the mask is downscaled.
-    if (element.dataset.giftId && hitsObject(element, (x - rect.left) / scale, (y - rect.top) / scale, 2)) {
-      return element.dataset.giftId
+    if ((element.dataset.giftId || element.dataset.watch) && hitsObject(element, (x - rect.left) / scale, (y - rect.top) / scale, 2)) {
+      return element.dataset.giftId ?? element.dataset.object
     }
   }
 }

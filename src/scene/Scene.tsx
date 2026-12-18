@@ -35,10 +35,11 @@ function SceneGrid({ grid }: { grid: SceneManifest['grid'] }) {
   }}><DotResponse step={grid.step} radius={grid.radius} color={grid.color} x={x} y={y} /></div>
 }
 
-export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }: {
+export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift, onOpenWatch }: {
   sceneRef: RefObject<HTMLDivElement | null>
   manifest: SceneManifest
   giftLabels: Record<string, string>
+  onOpenWatch: () => void
   onOpenGift: (id: string) => void
   onOpenTeam?: (teamId: string) => void
 }) {
@@ -78,6 +79,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
         const giftTrigger = giftId === object.id
         const interactive = Boolean(teamId || giftTrigger || (motion && !giftId && !object.envelope))
         function activate() {
+          if (object.openVariant) onOpenWatch()
           if (teamId) onOpenTeam?.(teamId)
           else if (giftId) onOpenGift(giftId)
         }
@@ -95,6 +97,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
             data-team-id={teamId}
             data-envelope={object.envelope}
             data-gift-id={giftId}
+            data-watch={object.openVariant ? true : undefined}
             data-matrix={motion ? `matrix(${object.transform.join(', ')})` : undefined}
             style={{
               left: x, top: y, width, height,
@@ -106,20 +109,21 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
             tabIndex={interactive ? 0 : undefined}
             aria-label={teamId ? `Открыть команду: ${object.name.replace(/^(Карточка •|Конверт •)\s*/, '')}` : giftLabels[object.id] ?? object.name}
             aria-hidden={!interactive}
-            onClick={teamId || giftId ? event => {
+            onClick={teamId || giftId || object.openVariant ? event => {
               if (teamId || event.detail === 0) return activate()
               if (!sceneRef.current) return
               const hit = giftAtPoint(sceneRef.current, event.clientX, event.clientY)
-              if (hit) onOpenGift(hit)
+              if (hit === object.id) activate()
+              else if (hit && giftLabels[hit]) onOpenGift(hit)
             } : undefined}
             onKeyDown={interactive ? event => {
               if (event.key !== 'Enter' && event.key !== ' ') return
               event.preventDefault()
-              if (teamId || giftId) activate()
+              if (teamId || giftId || object.openVariant) activate()
               else event.currentTarget.click()
             } : undefined}
           >
-            <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (/\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
+            <img key={object.asset.file} className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (/\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
             {isTitle && <TitleSwap />}
           </div>
         )
