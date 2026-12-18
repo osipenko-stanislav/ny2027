@@ -45,15 +45,15 @@ export function GiftCode({ code }: { code: string }) {
   return <>
     <div className="gift-code">
       <strong ref={value}>{code}</strong>
-      <button className="ui-icon-button gift-copy" type="button" aria-label="Скопировать промокод"
-        title={state === 'copied' ? 'Скопировано' : 'Скопировать промокод'} onClick={copy}>
+      <button className="ui-icon-button gift-copy" type="button" aria-label="Скопировать секретный код"
+        title={state === 'copied' ? 'Скопировано' : 'Скопировать секретный код'} onClick={copy}>
         {state === 'copied'
           ? <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
               <path d="M3 10l5 5 9-10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           : <img src="/assets/gift-copy.svg" width="20" height="20" alt="" />}
       </button>
-      {state === 'copied' && <span className="gift-copy-status">Промокод скопирован</span>}
+      {state === 'copied' && <span className="gift-copy-status">Секретный код скопирован</span>}
     </div>
     {state === 'failed' && <small className="gift-copy-error">{nonBreakingText('Не удалось скопировать. Скопируйте код вручную.')}</small>}
   </>
@@ -71,7 +71,7 @@ const repeatHeadings = [
 ]
 
 export function GiftDialog({ id, onClose, onFound, alreadyFound = false }: { id: string; onClose: () => void; onFound: (id: string) => void; alreadyFound?: boolean }) {
-  const [heading] = useState(() => alreadyFound ? repeatHeadings[Math.floor(Math.random() * repeatHeadings.length)] : 'Промокод найден!')
+  const [heading] = useState(() => alreadyFound ? repeatHeadings[Math.floor(Math.random() * repeatHeadings.length)] : 'Секретный код найден!')
   const foundCallback = useRef(onFound)
   foundCallback.current = onFound
   const dialog = useRef<HTMLDialogElement>(null)
