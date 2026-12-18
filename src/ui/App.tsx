@@ -101,6 +101,11 @@ function Map({ manifest, session }: { manifest: SceneManifest; session: Session 
   )
 }
 
+function ShimmerWave({ text }: { text: string }) {
+  return <><span className="loader-copy">{text}</span><span aria-hidden="true">{Array.from(text, (letter, i) =>
+    <span className="loader-letter" key={i} style={{ animationDelay: i * 36 + 'ms' }}>{letter === ' ' ? '\u00a0' : letter}</span>)}</span></>
+}
+
 export default function App() {
   const [manifest, setManifest] = useState<SceneManifest>()
   const [failed, setFailed] = useState(false)
@@ -221,7 +226,7 @@ export default function App() {
           {[1, 2, 3].map(index => <img key={index} src={assetBase + `0-2354-${index}.svg`} alt="" />)}
         </div>
         <span key={phase === 'leaving' ? 'welcome' : manifest ? 'telegram' : 'connection'} style={{ animation: 'motion-fade-in var(--motion-swap) var(--motion-out) both' }}>
-          {phase === 'leaving' ? 'Прячем последние подарки' : manifest ? 'Запечатываем конверты' : 'Зажигаем свечи'}
+          <ShimmerWave text={phase === 'leaving' ? 'Прячем последние подарки' : manifest ? 'Запечатываем конверты' : 'Зажигаем свечи'} />
         </span>
         </div>
       </div> : <Login onSuccess={setSession} />}

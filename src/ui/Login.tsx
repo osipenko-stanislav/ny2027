@@ -1,3 +1,4 @@
+import { DotResponse } from './DotResponse'
 import { nonBreakingText } from '../../shared/typography.mjs'
 import { playSound } from '../audio/player'
 import { useEffect, useId, useRef, useState } from 'react'
@@ -126,6 +127,7 @@ export function Login({ onSuccess }: {
   return (
     <main className="login">
       <div className="login-stage">
+        <DotResponse step={42} radius={2.5} color="#303030" />
         <LoginArt />
         <div className="login-content">
           <LoginIntro />

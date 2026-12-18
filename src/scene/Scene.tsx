@@ -1,3 +1,5 @@
+import { DotResponse } from '../ui/DotResponse'
+import { TitleSwap } from './TitleSwap'
 import { Fragment, useLayoutEffect, type RefObject } from 'react'
 import { assetBase, type SceneManifest } from './manifest'
 import { motionForObject, suspensionById } from '../motion/presets'
@@ -30,7 +32,7 @@ function SceneGrid({ grid }: { grid: SceneManifest['grid'] }) {
     inset: 0,
     backgroundImage: `radial-gradient(circle at ${x}px ${y}px, ${grid.color} ${grid.radius - 0.5}px, transparent ${grid.radius + 0.5}px)`,
     backgroundSize: `${grid.step}px ${grid.step}px`,
-  }} />
+  }}><DotResponse step={grid.step} radius={grid.radius} color={grid.color} x={x} y={y} /></div>
 }
 
 export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }: {
@@ -68,7 +70,8 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
         const [originX, originY] = object.transformOrigin
         const left = tx + a * originX + c * originY - originX
         const top = ty + b * originX + d * originY - originY
-        const motion = motionForObject(object)
+        const isTitle = object.id === '0:1656'
+        const motion = isTitle ? undefined : motionForObject(object)
         const teamId = teamIdForMapObject(object)
         const group = suspensionById.get(object.id)
         const giftId = group ? group.ids.find(id => giftLabels[id]) : giftLabels[object.id] && object.id
@@ -117,6 +120,7 @@ export function Scene({ sceneRef, manifest, onOpenTeam, giftLabels, onOpenGift }
             } : undefined}
           >
             <img className="scene-motion" style={movingClip ? { clipPath: localClipPolygon(movingClip, object) } : undefined} src={mobile ? undefined : assetBase + object.asset.file} data-mobile-src={mobile ? assetBase + (/\.(webp|png)$/i.test(object.asset.file) ? 'mobile/' : '') + object.asset.file : undefined} onError={mobile ? event => { const image = event.currentTarget; const original = assetBase + object.asset!.file; if (image.src !== new URL(original, document.baseURI).href) image.src = original } : undefined} alt="" draggable={false} decoding="async" />
+            {isTitle && <TitleSwap />}
           </div>
         )
         const clipped = (movingClip || localClip ? [] : object.clipIds).reduceRight(
