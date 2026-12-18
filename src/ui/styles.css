@@ -129,7 +129,8 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .title-swap svg { display: block; width: 100%; overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .login-word { transform-origin: center top; animation: title-line-in var(--motion-fold) var(--motion-out) backwards; }
+  .login-intro[data-font="pending"] { opacity: 0; }
+  .login-intro:not([data-font="pending"]) .login-word { transform-origin: center top; animation: title-line-in var(--motion-fold) var(--motion-out) backwards; }
   .loader-letter { display: inline-block; animation: shimmer-wave 1.65s ease-in-out infinite; }
 }
 @keyframes shimmer-wave {

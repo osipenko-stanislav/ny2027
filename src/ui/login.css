@@ -57,6 +57,7 @@
   background-position: center center;
 }
 .login-content { text-align: center; width: min(100%, 813px); pointer-events: none; }
+.login-intro[data-font="fallback"] { font-family: sans-serif; }
 .login-intro h1 { margin: 0; font-weight: 600; font-size: clamp(36px, 3.75vw, 54px); line-height: 1.19; }
 .login-copy { max-width: 600px; margin: 24px auto; color: #b0b0b0; font-size: 16px; line-height: 18px; }
 .login-copy p { margin: 0; }
