@@ -204,12 +204,16 @@ export function createApp({
   if (!sessionSecret || Buffer.byteLength(sessionSecret) < 32) throw new Error('SESSION_SECRET must contain at least 32 bytes')
   const availableGifts = new Map()
   const usedCodes = new Set()
-  for (const [id, code] of Object.entries(giftCodes)) {
-    if (!Object.hasOwn(gifts, id) || typeof code !== 'string' || !code.trim() || usedCodes.has(code)) {
+  // Keep the legacy string format working until the paired catalog is deployed.
+  for (const [id, assignment] of Object.entries(giftCodes)) {
+    const code = typeof assignment === 'string' ? assignment : assignment?.code
+    const description = typeof assignment === 'string' ? gifts[id]?.description : assignment?.description
+    if (!Object.hasOwn(gifts, id) || typeof code !== 'string' || !code.trim() || usedCodes.has(code) ||
+        typeof description !== 'string' || !description.trim()) {
       throw new Error('Invalid gift assignment in GIFT_CODES')
     }
     usedCodes.add(code)
-    availableGifts.set(id, { description: gifts[id].description, ...(gifts[id].team ? { team: gifts[id].team } : {}), code })
+    availableGifts.set(id, { description, code })
   }
   const giftLabels = Object.fromEntries(Array.from(availableGifts.keys(), id => [id, gifts[id].label]))
   const sessionKey = crypto.createHmac('sha256', sessionSecret).update(password).digest()

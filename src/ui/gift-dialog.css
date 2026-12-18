@@ -154,6 +154,11 @@
 .gift-ticket .gift-action { margin-top: 0; }
 .gift-ticket p { text-align: left; font: var(--ui-body); text-wrap: initial; }
 
-.gift-title { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; min-width: 0; }
-.gift-title .gift-team-badge { background: #381e21; color: #ff536a; border-radius: 4px; padding: 4px 6px; font: 600 12px/16px var(--ui-font); overflow-wrap: anywhere; max-width: 100%; }
-.gift-ticket .gift-title p, .found-gift-item .gift-title p { margin: 0; font: var(--ui-heading); overflow-wrap: anywhere; text-align: left; }
+.gift-ticket .gift-title, .found-gift-item .gift-title {
+  min-width: 0;
+  margin: 0;
+  font: var(--ui-heading);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  text-align: left;
+}

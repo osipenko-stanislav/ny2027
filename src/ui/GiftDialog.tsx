@@ -7,10 +7,7 @@ import { cachedGift, getGift, type Gift } from '../teams/api'
 import './gift-dialog.css'
 
 export function GiftTitle({ gift }: { gift: Gift }) {
-  return <div className="gift-title">
-    {gift.team && <span className="gift-team-badge">{nonBreakingText(gift.team)}</span>}
-    <p>{nonBreakingText(gift.description)}</p>
-  </div>
+  return <p className="gift-title">{nonBreakingText(gift.description)}</p>
 }
 
 export const giftRedeemUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdSTirv3U9OvRFsQ2AJEVgV3kmREh7NcpHlH7WYmwmBLpU9Rw/viewform?usp=publish-editor'
