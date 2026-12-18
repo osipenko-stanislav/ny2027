@@ -271,14 +271,15 @@ function NestedTeamView({ team, level }: { team: TeamNode; level: number }) {
 function AboutView({ team }: { team: Team }) {
   const infoOnly = isInfoOnlyTeam(team.id)
   return (
-    <div className="td-view-content" role={infoOnly ? undefined : 'tabpanel'} id={infoOnly ? undefined : 'team-drawer-panel-about'} aria-labelledby={infoOnly ? undefined : 'team-drawer-tab-about'}>
-      {!infoOnly && <div className="td-about-lead">
+    <div className="td-view-content" role="tabpanel" id="team-drawer-panel-about" aria-labelledby="team-drawer-tab-about">
+      {<div className="td-about-lead">
         <TeamLead team={team} />
       </div>}
-      <AboutText title="Чем занимается команда" value={team.about} />
+      <AboutText title={infoOnly ? "За что отвечаю" : "Чем занимается команда"} value={team.about} />
       <AboutText title="С чем можно обращаться" value={team.requests} />
-      <AboutText title="Суперсила" value={team.superpower} />
-      <TeamSpace team={team} />
+      <AboutText title={infoOnly ? "Моя суперсила" : "Суперсила"} value={team.superpower} />
+      {!infoOnly && <TeamSpace team={team} />}
+      {infoOnly && <><AboutText title="За пределами работы" value={team.outsideWork ?? ""} /><AboutText title="Что вдохновляет меня" value={team.inspiration ?? ""} /></>}
       {(team.contacts || team.contactPeople?.some(p => p.name || contactKeys.some(k => p[k]?.trim()))) && <section className="td-about-text td-contacts-section"><h2>Контакты для связи</h2>{team.contacts && <p>{nonBreakingText(team.contacts)}</p>}{team.contactPeople?.filter(p => p.name || contactKeys.some(k => p[k]?.trim())).map(p => <article className="td-subteam td-contact-person" key={p.id}>{p.name && <strong>{nonBreakingText(p.name)}</strong>}<ContactBadges person={p} /></article>)}</section>}
       {!infoOnly && team.children.length > 0 && (
         <section className="td-structure-section" aria-label="Структура команды">
@@ -301,6 +302,8 @@ function GoalsView({ team }: { team: Team }) {
           {achievement.description && <p>{nonBreakingText(achievement.description)}</p>}
         </article>
       ))}
+      {isInfoOnlyTeam(team.id) && <><AboutText title="Чем горжусь в 2026 году" value={team.proudOf ?? ""} /><AboutText title="Чего жду от 2027 года" value={team.nextYear ?? ""} /></>}
+      <AboutText title="Пожелание коллегам на 2027 год" value={team.wish2027 ?? ""} />
     </div>
   )
 }
@@ -478,7 +481,7 @@ function TeamEditor({
   onChange: (update: (team: Team) => Team) => void
 }) {
   const infoOnly = isInfoOnlyTeam(team.id)
-  const updateRootText = (key: 'about' | 'requests' | 'superpower' | 'space' | 'contacts', value: string) => {
+  const updateRootText = (key: 'about' | 'requests' | 'superpower' | 'space' | 'contacts' | 'outsideWork' | 'inspiration' | 'proudOf' | 'nextYear' | 'wish2027', value: string) => {
     onChange(current => ({ ...current, [key]: value }))
   }
   const updateLeader = (key: 'leaderName' | 'role' | 'user' | keyof ContactFields, value: string) => {
@@ -488,19 +491,20 @@ function TeamEditor({
   return (
     <div className="td-edit-form">
       <div className="td-form-title" tabIndex={-1}>
-        <h1>{infoOnly ? 'Редактирование' : 'Расскажите о команде'}</h1>
+        <h1>{infoOnly ? 'Расскажите о себе' : 'Расскажите о команде'}</h1>
         {!infoOnly && <p>{nonBreakingText('Вы можете в любой момент добавить и изменить данные о вашей команде, поделиться контактами для коллег и уточнить направления работы.')}</p>}
       </div>
       <section className="td-form-section">
-        {!infoOnly && <SectionHeading title="О команде" expanded={!collapsedSections.about} onToggle={() => onToggleSection('about')} />}
-        <Disclosure open={infoOnly || !collapsedSections.about}>
+        {<SectionHeading title={infoOnly ? "Обо мне" : "О команде"} expanded={!collapsedSections.about} onToggle={() => onToggleSection('about')} />}
+        <Disclosure open={!collapsedSections.about}>
           <div className="td-root-team-card">
-            {!infoOnly && <LeaderEditor value={team} path="" errors={errors} onChange={updateLeader} />}
+            {<LeaderEditor value={team} path="" errors={errors} onChange={updateLeader} />}
             <div className="td-edit-copy-fields">
-              <EditField label="Чем занимается команда" value={team.about} onChange={value => updateRootText('about', value)} path="about" errors={errors} />
+              <EditField label={infoOnly ? "За что отвечаю" : "Чем занимается команда"} value={team.about} onChange={value => updateRootText('about', value)} path="about" errors={errors} />
               <EditField label="С чем можно обращаться" value={team.requests} onChange={value => updateRootText('requests', value)} path="requests" errors={errors} />
-              <EditField label="Суперсила" value={team.superpower} onChange={value => updateRootText('superpower', value)} path="superpower" errors={errors} />
-              <h3>Пространство команды</h3><TextInput label="Где находится" value={team.space} onChange={value => updateRootText('space', value)} /><TextInput label="Ссылка на пространство" value={team.spaceUrl ?? ''} onChange={spaceUrl => onChange(current => ({...current, spaceUrl}))} />
+              <EditField label={infoOnly ? "Моя суперсила" : "Суперсила"} value={team.superpower} onChange={value => updateRootText('superpower', value)} path="superpower" errors={errors} />
+              {!infoOnly && <><h3>Пространство команды</h3><TextInput label="Где находится" value={team.space} onChange={value => updateRootText('space', value)} /><TextInput label="Ссылка на пространство" value={team.spaceUrl ?? ''} onChange={spaceUrl => onChange(current => ({...current, spaceUrl}))} /></>}
+              {infoOnly && <><EditField label="За пределами работы" value={team.outsideWork ?? ""} onChange={value => updateRootText("outsideWork", value)} path="outsideWork" errors={errors} /><EditField label="Что вдохновляет меня" value={team.inspiration ?? ""} onChange={value => updateRootText("inspiration", value)} path="inspiration" errors={errors} /></>}
               <h3>Контакты для связи</h3>{team.contacts && <EditField label="Ранее сохранённые контакты" value={team.contacts} onChange={value => updateRootText('contacts', value)} path="contacts" errors={errors} />}{team.contactPeople?.map(person => <ContactEditor key={person.id} person={person} collapsed={collapsedCards.has(person.id)} onToggle={() => onToggleCard(person.id)} onDelete={() => onChange(current => ({...current, contactPeople: current.contactPeople?.filter(p => p.id !== person.id)}))} onChange={updated => onChange(current => ({...current, contactPeople: current.contactPeople?.map(p => p.id === updated.id ? updated : p)}))} />)}<DrawerButton className="td-button td-button-outline td-add-button" type="button" onClick={() => onChange(current => ({...current, contactPeople: [...(current.contactPeople ?? []), {id: crypto.randomUUID(), name: ''}]}))}>Добавить контакт</DrawerButton>
             </div>
             {!infoOnly && <>
@@ -528,7 +532,7 @@ function TeamEditor({
           </div>
         </Disclosure>
       </section>
-      {!infoOnly && <section className="td-form-section">
+      {<section className="td-form-section">
         <SectionHeading title="Итоги года" expanded={!collapsedSections.goals} onToggle={() => onToggleSection('goals')} />
         <Disclosure open={!collapsedSections.goals}>
           <div className="td-achievement-list td-achievement-list-edit">
@@ -578,6 +582,8 @@ function TeamEditor({
             <DrawerButton className="td-button td-button-outline td-add-button" type="button" onClick={() => onChange(current => ({ ...current, achievements: [...current.achievements, createBlankAchievement()] }))}>
               Добавить достижение
             </DrawerButton>
+            {infoOnly && <><EditField label="Чем горжусь в 2026 году" value={team.proudOf ?? ""} onChange={value => updateRootText("proudOf", value)} path="proudOf" errors={errors} /><EditField label="Чего жду от 2027 года" value={team.nextYear ?? ""} onChange={value => updateRootText("nextYear", value)} path="nextYear" errors={errors} /></>}
+            <EditField label="Пожелание коллегам на 2027 год" value={team.wish2027 ?? ""} onChange={value => updateRootText("wish2027", value)} path="wish2027" errors={errors} />
           </div>
         </Disclosure>
       </section>}
@@ -902,7 +908,7 @@ export function TeamDrawer({ teamId, csrfToken, trigger, onClose, onSaved }: {
                   onToggleCard={id => setCollapsedCards(value => toggleSetValue(value, id))}
                   onChange={changeDraft}
                 /></LayoutGroup>
-              ) : isInfoOnlyTeam(current.id) ? <AboutView team={current} /> : (
+              ) : (
                 <>
                   <TabBar active={activeTab} onChange={tab => {
                     if (tab !== activeTab) playSound('select')
